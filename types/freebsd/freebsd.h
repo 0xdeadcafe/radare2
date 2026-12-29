@@ -146,8 +146,8 @@ struct kevent {
 int kqueue(void);
 int kevent_wait(int kq, struct kevent *changelist, int nchanges, struct kevent *eventlist, int nevents, void *timeout);
 
-/* BSD sendfile (different prototype from Linux) */
-int sendfile(int fd, int s, long long offset, int nbytes, void *hdtr, void *sbytes, int flags);
+/* FreeBSD AMD64: status return, offset by value and separate bytes-sent output. */
+int sendfile(int fd, int s, off_t offset, size_t nbytes, struct sf_hdtr *hdtr, off_t *sbytes, int flags);
 
 /* BSD sysctl */
 int sysctl(int *name, int namelen, void *oldp, void *oldlenp, void *newp, int newlen);

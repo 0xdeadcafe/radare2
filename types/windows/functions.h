@@ -10,30 +10,31 @@
  * File Operations
  * ============================================================================ */
 
-long CreateFileA(char *lpFileName, int dwDesiredAccess, int dwShareMode, void *lpSecurityAttributes, int dwCreationDisposition, int dwFlagsAndAttributes, long hTemplateFile);
-long CreateFileW(void *lpFileName, int dwDesiredAccess, int dwShareMode, void *lpSecurityAttributes, int dwCreationDisposition, int dwFlagsAndAttributes, long hTemplateFile);
-int ReadFile(long hFile, void *lpBuffer, int nNumberOfBytesToRead, void *lpNumberOfBytesRead, void *lpOverlapped);
-int WriteFile(long hFile, void *lpBuffer, int nNumberOfBytesToWrite, void *lpNumberOfBytesWritten, void *lpOverlapped);
-int CloseHandle(long hObject);
+void *CreateFileA(char *lpFileName, int dwDesiredAccess, int dwShareMode, void *lpSecurityAttributes, int dwCreationDisposition, int dwFlagsAndAttributes, void *hTemplateFile);
+void *CreateFileW(void *lpFileName, int dwDesiredAccess, int dwShareMode, void *lpSecurityAttributes, int dwCreationDisposition, int dwFlagsAndAttributes, void *hTemplateFile);
+int ReadFile(void *hFile, void *lpBuffer, int nNumberOfBytesToRead, void *lpNumberOfBytesRead, void *lpOverlapped);
+int WriteFile(void *hFile, void *lpBuffer, int nNumberOfBytesToWrite, void *lpNumberOfBytesWritten, void *lpOverlapped);
+int CloseHandle(void *hObject);
 int DeleteFileA(char *lpFileName);
 int DeleteFileW(void *lpFileName);
 int CopyFileA(char *lpExistingFileName, char *lpNewFileName, int bFailIfExists);
 int MoveFileA(char *lpExistingFileName, char *lpNewFileName);
-long SetFilePointer(long hFile, int lDistanceToMove, void *lpDistanceToMoveHigh, int dwMoveMethod);
-int SetEndOfFile(long hFile);
-int FlushFileBuffers(long hFile);
-int GetFileSize(long hFile, void *lpFileSizeHigh);
+long SetFilePointer(void *hFile, long lDistanceToMove, void *lpDistanceToMoveHigh, int dwMoveMethod);
+int SetEndOfFile(void *hFile);
+int FlushFileBuffers(void *hFile);
+int GetFileSize(void *hFile, void *lpFileSizeHigh);
 int GetFileAttributesA(char *lpFileName);
 int SetFileAttributesA(char *lpFileName, int dwFileAttributes);
-long FindFirstFileA(char *lpFileName, void *lpFindFileData);
-int FindNextFileA(long hFindFile, void *lpFindFileData);
-int FindClose(long hFindFile);
+void *FindFirstFileA(char *lpFileName, void *lpFindFileData);
+int FindNextFileA(void *hFindFile, void *lpFindFileData);
+int FindClose(void *hFindFile);
 
 /* ============================================================================
  * Memory Operations
  * ============================================================================ */
 
-/* Windows SIZE_T follows pointer width; long and DWORD remain 32-bit. */
+/* Windows SIZE_T and HANDLE follow pointer width; use size_t/void * in shared declarations.
+ * DWORD and LONG stay 32-bit; `long` is not used for handles here. */
 struct MEMORY_BASIC_INFORMATION;
 void *VirtualAlloc(void *lpAddress, size_t dwSize, unsigned long flAllocationType, unsigned long flProtect);
 int VirtualFree(void *lpAddress, size_t dwSize, unsigned long dwFreeType);
@@ -45,19 +46,19 @@ int VirtualProtectEx(void *hProcess, void *lpAddress, size_t dwSize, unsigned lo
 int ReadProcessMemory(void *hProcess, const void *lpBaseAddress, void *lpBuffer, size_t nSize, size_t *lpNumberOfBytesRead);
 int WriteProcessMemory(void *hProcess, void *lpBaseAddress, const void *lpBuffer, size_t nSize, size_t *lpNumberOfBytesWritten);
 
-long HeapCreate(int flOptions, long dwInitialSize, long dwMaximumSize);
-int HeapDestroy(long hHeap);
-void *HeapAlloc(long hHeap, int dwFlags, long dwBytes);
-void *HeapReAlloc(long hHeap, int dwFlags, void *lpMem, long dwBytes);
-int HeapFree(long hHeap, int dwFlags, void *lpMem);
-long HeapSize(long hHeap, int dwFlags, void *lpMem);
-long GetProcessHeap(void);
+void *HeapCreate(int flOptions, size_t dwInitialSize, size_t dwMaximumSize);
+int HeapDestroy(void *hHeap);
+void *HeapAlloc(void *hHeap, int dwFlags, size_t dwBytes);
+void *HeapReAlloc(void *hHeap, int dwFlags, void *lpMem, size_t dwBytes);
+int HeapFree(void *hHeap, int dwFlags, void *lpMem);
+size_t HeapSize(void *hHeap, int dwFlags, void *lpMem);
+void *GetProcessHeap(void);
 
-void *LocalAlloc(int uFlags, long uBytes);
-void *LocalReAlloc(void *hMem, long uBytes, int uFlags);
+void *LocalAlloc(int uFlags, size_t uBytes);
+void *LocalReAlloc(void *hMem, size_t uBytes, int uFlags);
 void *LocalFree(void *hMem);
-void *GlobalAlloc(int uFlags, long uBytes);
-void *GlobalReAlloc(void *hMem, long uBytes, int uFlags);
+void *GlobalAlloc(int uFlags, size_t uBytes);
+void *GlobalReAlloc(void *hMem, size_t uBytes, int uFlags);
 void *GlobalFree(void *hMem);
 
 /* ============================================================================
@@ -65,21 +66,21 @@ void *GlobalFree(void *hMem);
  * ============================================================================ */
 
 int CreateProcessA(char *lpApplicationName, char *lpCommandLine, void *lpProcessAttributes, void *lpThreadAttributes, int bInheritHandles, int dwCreationFlags, void *lpEnvironment, char *lpCurrentDirectory, void *lpStartupInfo, void *lpProcessInformation);
-long OpenProcess(int dwDesiredAccess, int bInheritHandle, int dwProcessId);
-int TerminateProcess(long hProcess, int uExitCode);
-int GetExitCodeProcess(long hProcess, void *lpExitCode);
+void *OpenProcess(int dwDesiredAccess, int bInheritHandle, int dwProcessId);
+int TerminateProcess(void *hProcess, int uExitCode);
+int GetExitCodeProcess(void *hProcess, void *lpExitCode);
 int GetCurrentProcessId(void);
-long GetCurrentProcess(void);
+void *GetCurrentProcess(void);
 
-long CreateThread(void *lpThreadAttributes, long dwStackSize, void *lpStartAddress, void *lpParameter, int dwCreationFlags, void *lpThreadId);
-long OpenThread(int dwDesiredAccess, int bInheritHandle, int dwThreadId);
-int TerminateThread(long hThread, int dwExitCode);
-int SuspendThread(long hThread);
-int ResumeThread(long hThread);
-int GetThreadContext(long hThread, void *lpContext);
-int SetThreadContext(long hThread, void *lpContext);
+void *CreateThread(void *lpThreadAttributes, size_t dwStackSize, void *lpStartAddress, void *lpParameter, int dwCreationFlags, void *lpThreadId);
+void *OpenThread(int dwDesiredAccess, int bInheritHandle, int dwThreadId);
+int TerminateThread(void *hThread, int dwExitCode);
+int SuspendThread(void *hThread);
+int ResumeThread(void *hThread);
+int GetThreadContext(void *hThread, void *lpContext);
+int SetThreadContext(void *hThread, void *lpContext);
 int GetCurrentThreadId(void);
-long GetCurrentThread(void);
+void *GetCurrentThread(void);
 void ExitThread(int dwExitCode);
 void ExitProcess(int uExitCode);
 
@@ -87,15 +88,15 @@ void ExitProcess(int uExitCode);
  * Synchronization
  * ============================================================================ */
 
-int WaitForSingleObject(long hHandle, int dwMilliseconds);
+int WaitForSingleObject(void *hHandle, int dwMilliseconds);
 int WaitForMultipleObjects(int nCount, void *lpHandles, int bWaitAll, int dwMilliseconds);
-long CreateMutexA(void *lpMutexAttributes, int bInitialOwner, char *lpName);
-int ReleaseMutex(long hMutex);
-long CreateEventA(void *lpEventAttributes, int bManualReset, int bInitialState, char *lpName);
-int SetEvent(long hEvent);
-int ResetEvent(long hEvent);
-long CreateSemaphoreA(void *lpSemaphoreAttributes, int lInitialCount, int lMaximumCount, char *lpName);
-int ReleaseSemaphore(long hSemaphore, int lReleaseCount, void *lpPreviousCount);
+void *CreateMutexA(void *lpMutexAttributes, int bInitialOwner, char *lpName);
+int ReleaseMutex(void *hMutex);
+void *CreateEventA(void *lpEventAttributes, int bManualReset, int bInitialState, char *lpName);
+int SetEvent(void *hEvent);
+int ResetEvent(void *hEvent);
+void *CreateSemaphoreA(void *lpSemaphoreAttributes, int lInitialCount, int lMaximumCount, char *lpName);
+int ReleaseSemaphore(void *hSemaphore, int lReleaseCount, void *lpPreviousCount);
 void InitializeCriticalSection(void *lpCriticalSection);
 void DeleteCriticalSection(void *lpCriticalSection);
 void EnterCriticalSection(void *lpCriticalSection);
@@ -107,40 +108,40 @@ void Sleep(int dwMilliseconds);
  * Module Operations
  * ============================================================================ */
 
-long LoadLibraryA(char *lpLibFileName);
-long LoadLibraryW(void *lpLibFileName);
-long LoadLibraryExA(char *lpLibFileName, long hFile, int dwFlags);
-int FreeLibrary(long hLibModule);
-void *GetProcAddress(long hModule, char *lpProcName);
-long GetModuleHandleA(char *lpModuleName);
-long GetModuleHandleW(void *lpModuleName);
-int GetModuleFileNameA(long hModule, char *lpFilename, int nSize);
+void *LoadLibraryA(char *lpLibFileName);
+void *LoadLibraryW(void *lpLibFileName);
+void *LoadLibraryExA(char *lpLibFileName, void *hFile, int dwFlags);
+int FreeLibrary(void *hLibModule);
+void *GetProcAddress(void *hModule, char *lpProcName);
+void *GetModuleHandleA(char *lpModuleName);
+void *GetModuleHandleW(void *lpModuleName);
+int GetModuleFileNameA(void *hModule, char *lpFilename, int nSize);
 
 /* ============================================================================
  * Registry Operations
  * ============================================================================ */
 
-int RegOpenKeyExA(long hKey, char *lpSubKey, int ulOptions, int samDesired, void *phkResult);
-int RegCloseKey(long hKey);
-int RegQueryValueExA(long hKey, char *lpValueName, void *lpReserved, void *lpType, void *lpData, void *lpcbData);
-int RegSetValueExA(long hKey, char *lpValueName, int Reserved, int dwType, void *lpData, int cbData);
-int RegCreateKeyExA(long hKey, char *lpSubKey, int Reserved, char *lpClass, int dwOptions, int samDesired, void *lpSecurityAttributes, void *phkResult, void *lpdwDisposition);
-int RegDeleteKeyA(long hKey, char *lpSubKey);
-int RegDeleteValueA(long hKey, char *lpValueName);
-int RegEnumKeyExA(long hKey, int dwIndex, char *lpName, void *lpcchName, void *lpReserved, char *lpClass, void *lpcchClass, void *lpftLastWriteTime);
-int RegEnumValueA(long hKey, int dwIndex, char *lpValueName, void *lpcchValueName, void *lpReserved, void *lpType, void *lpData, void *lpcbData);
+int RegOpenKeyExA(void *hKey, char *lpSubKey, int ulOptions, int samDesired, void *phkResult);
+int RegCloseKey(void *hKey);
+int RegQueryValueExA(void *hKey, char *lpValueName, void *lpReserved, void *lpType, void *lpData, void *lpcbData);
+int RegSetValueExA(void *hKey, char *lpValueName, int Reserved, int dwType, void *lpData, int cbData);
+int RegCreateKeyExA(void *hKey, char *lpSubKey, int Reserved, char *lpClass, int dwOptions, int samDesired, void *lpSecurityAttributes, void *phkResult, void *lpdwDisposition);
+int RegDeleteKeyA(void *hKey, char *lpSubKey);
+int RegDeleteValueA(void *hKey, char *lpValueName);
+int RegEnumKeyExA(void *hKey, int dwIndex, char *lpName, void *lpcchName, void *lpReserved, char *lpClass, void *lpcchClass, void *lpftLastWriteTime);
+int RegEnumValueA(void *hKey, int dwIndex, char *lpValueName, void *lpcchValueName, void *lpReserved, void *lpType, void *lpData, void *lpcbData);
 
 /* ============================================================================
  * Security Operations
  * ============================================================================ */
 
-int OpenProcessToken(long ProcessHandle, int DesiredAccess, void *TokenHandle);
-int OpenThreadToken(long ThreadHandle, int DesiredAccess, int OpenAsSelf, void *TokenHandle);
-int GetTokenInformation(long TokenHandle, int TokenInformationClass, void *TokenInformation, int TokenInformationLength, void *ReturnLength);
-int SetTokenInformation(long TokenHandle, int TokenInformationClass, void *TokenInformation, int TokenInformationLength);
-int AdjustTokenPrivileges(long TokenHandle, int DisableAllPrivileges, void *NewState, int BufferLength, void *PreviousState, void *ReturnLength);
+int OpenProcessToken(void *ProcessHandle, int DesiredAccess, void *TokenHandle);
+int OpenThreadToken(void *ThreadHandle, int DesiredAccess, int OpenAsSelf, void *TokenHandle);
+int GetTokenInformation(void *TokenHandle, int TokenInformationClass, void *TokenInformation, int TokenInformationLength, void *ReturnLength);
+int SetTokenInformation(void *TokenHandle, int TokenInformationClass, void *TokenInformation, int TokenInformationLength);
+int AdjustTokenPrivileges(void *TokenHandle, int DisableAllPrivileges, void *NewState, int BufferLength, void *PreviousState, void *ReturnLength);
 int LookupPrivilegeValueA(char *lpSystemName, char *lpName, void *lpLuid);
-int ImpersonateLoggedOnUser(long hToken);
+int ImpersonateLoggedOnUser(void *hToken);
 int RevertToSelf(void);
 
 /* ============================================================================

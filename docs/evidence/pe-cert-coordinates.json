@@ -1,0 +1,40 @@
+{
+  "x64": {
+    "machine": "0x8664",
+    "security_file_offset": 811008,
+    "security_size": 16920,
+    "reloc_rva": 811008,
+    "reloc_file_offset": 806912,
+    "reloc_size": 1020,
+    "records": [
+      {
+        "file_offset": 811008,
+        "length": 16920,
+        "revision": "0x200",
+        "type": "0x2"
+      }
+    ],
+    "directory_field_file_offset": 408,
+    "sha256": "0ef1d5fbf26da8daa38abc232340bb8c63f370896e8b910f4eb2e6b1c9e07d4a",
+    "negative_controls": 5
+  },
+  "x86": {
+    "machine": "0x14c",
+    "security_file_offset": 663552,
+    "security_size": 15592,
+    "reloc_rva": 917504,
+    "reloc_file_offset": 643072,
+    "reloc_size": 19176,
+    "records": [
+      {
+        "file_offset": 663552,
+        "length": 15592,
+        "revision": "0x200",
+        "type": "0x2"
+      }
+    ],
+    "directory_field_file_offset": 392,
+    "sha256": "02947a75d9a1bc642bff61e48e6cc3dd081bf687ee7971036e0eecdb3fe7202b",
+    "negative_controls": 5
+  }
+}

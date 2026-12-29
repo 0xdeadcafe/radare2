@@ -256,8 +256,7 @@ int inotify_init(void);
 int inotify_init1(int flags);
 int inotify_add_watch(int fd, char *pathname, int mask);
 int inotify_rm_watch(int fd, int wd);
-int sendfile(int out_fd, int in_fd, void *offset, int count);
-int splice(int fd_in, void *off_in, int fd_out, void *off_out, int len, int flags);
+/* Linux sendfile/splice declarations are in provider-specific I/O overlays. */
 int tee(int fd_in, int fd_out, int len, int flags);
 
 /* Process management (extended) */
@@ -309,12 +308,7 @@ int munlock(void *addr, int len);
 int mlockall(int flags);
 int munlockall(void);
 
-/* Event / timer file descriptors */
-int eventfd(int initval, int flags);
-int signalfd(int fd, void *mask, int flags);
-int timerfd_create(int clockid, int flags);
-int timerfd_settime(int fd, int flags, void *new_value, void *old_value);
-int timerfd_gettime(int fd, void *curr_value);
+/* Checked Linux descriptor declarations are in descriptor.h. */
 
 /* POSIX regex */
 int regcomp(void *preg, char *regex, int cflags);

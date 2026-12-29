@@ -1,0 +1,131 @@
+{
+  "bpi-r3-sd": {
+    "files": {
+      "etc/openwrt_release": {
+        "inode_block": 0,
+        "inode_offset": 7399,
+        "file_bytes": 226,
+        "extents": [],
+        "fragment": {
+          "file_offset": 295936,
+          "stored_bytes": 137940,
+          "decoded_bytes": 261384,
+          "uncompressed": false,
+          "index": 2,
+          "decoded_offset": 1823,
+          "metadata_file_offset": 5949084
+        },
+        "sha256": "9621e6dcb24c4476fb54335277133bcaf143233496155d78b7176a459b43faf8"
+      },
+      "bin/busybox": {
+        "inode_block": 0,
+        "inode_offset": 63,
+        "file_bytes": 458773,
+        "extents": [
+          {
+            "file_offset": 96,
+            "stored_bytes": 119900,
+            "decoded_bytes": 262144,
+            "uncompressed": false
+          },
+          {
+            "file_offset": 119996,
+            "stored_bytes": 71464,
+            "decoded_bytes": 196629,
+            "uncompressed": false
+          }
+        ],
+        "fragment": null,
+        "sha256": "68590b4c242c3bf33ad3cf3307697907df499b26999f0f1e9f40b3c24f4c969f"
+      }
+    },
+    "bytes_used": 5951388,
+    "negative_controls": 4
+  },
+  "bpi-r3-mini-nand": {
+    "files": {
+      "etc/openwrt_release": {
+        "inode_block": 0,
+        "inode_offset": 7282,
+        "file_bytes": 226,
+        "extents": [],
+        "fragment": {
+          "file_offset": 295936,
+          "stored_bytes": 137720,
+          "decoded_bytes": 261120,
+          "uncompressed": false,
+          "index": 2,
+          "decoded_offset": 1767,
+          "metadata_file_offset": 5984584
+        },
+        "sha256": "9621e6dcb24c4476fb54335277133bcaf143233496155d78b7176a459b43faf8"
+      },
+      "bin/busybox": {
+        "inode_block": 0,
+        "inode_offset": 63,
+        "file_bytes": 458773,
+        "extents": [
+          {
+            "file_offset": 96,
+            "stored_bytes": 119900,
+            "decoded_bytes": 262144,
+            "uncompressed": false
+          },
+          {
+            "file_offset": 119996,
+            "stored_bytes": 71464,
+            "decoded_bytes": 196629,
+            "uncompressed": false
+          }
+        ],
+        "fragment": null,
+        "sha256": "68590b4c242c3bf33ad3cf3307697907df499b26999f0f1e9f40b3c24f4c969f"
+      }
+    },
+    "bytes_used": 5986912,
+    "negative_controls": 4
+  },
+  "acer-w6": {
+    "files": {
+      "etc/openwrt_release": {
+        "inode_block": 0,
+        "inode_offset": 7160,
+        "file_bytes": 226,
+        "extents": [],
+        "fragment": {
+          "file_offset": 295932,
+          "stored_bytes": 137904,
+          "decoded_bytes": 261297,
+          "uncompressed": false,
+          "index": 2,
+          "decoded_offset": 1736,
+          "metadata_file_offset": 6518664
+        },
+        "sha256": "9621e6dcb24c4476fb54335277133bcaf143233496155d78b7176a459b43faf8"
+      },
+      "bin/busybox": {
+        "inode_block": 0,
+        "inode_offset": 63,
+        "file_bytes": 458773,
+        "extents": [
+          {
+            "file_offset": 96,
+            "stored_bytes": 119900,
+            "decoded_bytes": 262144,
+            "uncompressed": false
+          },
+          {
+            "file_offset": 119996,
+            "stored_bytes": 71464,
+            "decoded_bytes": 196629,
+            "uncompressed": false
+          }
+        ],
+        "fragment": null,
+        "sha256": "68590b4c242c3bf33ad3cf3307697907df499b26999f0f1e9f40b3c24f4c969f"
+      }
+    },
+    "bytes_used": 6520980,
+    "negative_controls": 4
+  }
+}

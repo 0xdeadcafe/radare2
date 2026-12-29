@@ -1,0 +1,217 @@
+{
+  "glibc": {
+    "sha256": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+    "class_bits": 64,
+    "endian": "little",
+    "tables": {
+      "GNU_HASH": {
+        "va": "0x3e8",
+        "file_offset": 1000,
+        "bytes": 20816
+      }
+    },
+    "sampled_exports": {
+      "malloc": {
+        "GNU_HASH": 1825
+      },
+      "read": {
+        "GNU_HASH": 1255
+      },
+      "eventfd": {
+        "GNU_HASH": 2317
+      }
+    },
+    "section_oracle": "passed"
+  },
+  "rg": {
+    "sha256": "d5176268d4015a67063d00c3b4844c2daf9a775550565c05115945d514680822",
+    "class_bits": 64,
+    "endian": "little",
+    "tables": {
+      "GNU_HASH": {
+        "va": "0x1430",
+        "file_offset": 5168,
+        "bytes": 28
+      }
+    },
+    "sampled_exports": {},
+    "section_oracle": "passed"
+  },
+  "arm_sdk": {
+    "sha256": "b0721dc35cb7b507f1b86d7bd9e96d63d54d6e45ccf481cb3c2e1e84a5561621",
+    "class_bits": 64,
+    "endian": "little",
+    "tables": {
+      "HASH": {
+        "va": "0x190",
+        "file_offset": 400,
+        "bytes": 10724
+      },
+      "GNU_HASH": {
+        "va": "0x2b78",
+        "file_offset": 11128,
+        "bytes": 12768
+      }
+    },
+    "sampled_exports": {
+      "malloc": {
+        "HASH": 242,
+        "GNU_HASH": 242
+      },
+      "read": {
+        "HASH": 445,
+        "GNU_HASH": 445
+      },
+      "eventfd": {
+        "HASH": 981,
+        "GNU_HASH": 981
+      }
+    },
+    "section_oracle": "passed"
+  },
+  "mips_sdk": {
+    "sha256": "85f2cc7619506766eb23608719f34a24d6e50361fd48b764d29823b5adf31f12",
+    "class_bits": 32,
+    "endian": "big",
+    "tables": {
+      "HASH": {
+        "va": "0x4ff4",
+        "file_offset": 20468,
+        "bytes": 11004
+      },
+      "MIPS_XHASH": {
+        "va": "0x150",
+        "file_offset": 336,
+        "bytes": 19908
+      }
+    },
+    "sampled_exports": {
+      "malloc": {
+        "HASH": 1714,
+        "MIPS_XHASH": 1714
+      },
+      "read": {
+        "HASH": 872,
+        "MIPS_XHASH": 872
+      },
+      "eventfd": {
+        "HASH": 517,
+        "MIPS_XHASH": 517
+      }
+    },
+    "section_oracle": "passed"
+  },
+  "arm_release": {
+    "sha256": "0b969c17c907ade793c1c78027ebbde89147f11ca1b72c237cbc11280d1f2ecb",
+    "class_bits": 64,
+    "endian": "little",
+    "tables": {
+      "HASH": {
+        "va": "0x190",
+        "file_offset": 400,
+        "bytes": 10724
+      },
+      "GNU_HASH": {
+        "va": "0x2b78",
+        "file_offset": 11128,
+        "bytes": 12768
+      }
+    },
+    "sampled_exports": {
+      "malloc": {
+        "HASH": 242,
+        "GNU_HASH": 242
+      },
+      "read": {
+        "HASH": 445,
+        "GNU_HASH": 445
+      },
+      "eventfd": {
+        "HASH": 981,
+        "GNU_HASH": 981
+      }
+    },
+    "section_oracle": "skipped: no section headers"
+  },
+  "mips_release": {
+    "sha256": "ef143152643796cebb1826de3a1ebaf70e0b8050d0b958a827077a8b6f8e813b",
+    "class_bits": 32,
+    "endian": "big",
+    "tables": {
+      "HASH": {
+        "va": "0x4ff4",
+        "file_offset": 20468,
+        "bytes": 11004
+      },
+      "MIPS_XHASH": {
+        "va": "0x150",
+        "file_offset": 336,
+        "bytes": 19908
+      }
+    },
+    "sampled_exports": {
+      "malloc": {
+        "HASH": 1714,
+        "MIPS_XHASH": 1714
+      },
+      "read": {
+        "HASH": 872,
+        "MIPS_XHASH": 872
+      },
+      "eventfd": {
+        "HASH": 517,
+        "MIPS_XHASH": 517
+      }
+    },
+    "section_oracle": "skipped: no section headers"
+  },
+  "fixture": {
+    "sha256": "20413e1c3d44e691f36467de2c4f999b3410850ce89c6d4e423b0934942ee637",
+    "class_bits": 64,
+    "endian": "little",
+    "tables": {
+      "HASH": {
+        "va": "0x2d0",
+        "file_offset": 720,
+        "bytes": 20
+      },
+      "GNU_HASH": {
+        "va": "0x2e8",
+        "file_offset": 744,
+        "bytes": 36
+      }
+    },
+    "sampled_exports": {
+      "hash_fixture": {
+        "HASH": 1,
+        "GNU_HASH": 1
+      }
+    },
+    "section_oracle": "passed"
+  },
+  "sectionless": {
+    "sha256": "d3e44e188ad0991034f9fbaa0e9a1a742127d15155a3b87183fe8ae9430b75ec",
+    "class_bits": 64,
+    "endian": "little",
+    "tables": {
+      "HASH": {
+        "va": "0x2d0",
+        "file_offset": 720,
+        "bytes": 20
+      },
+      "GNU_HASH": {
+        "va": "0x2e8",
+        "file_offset": 744,
+        "bytes": 36
+      }
+    },
+    "sampled_exports": {
+      "hash_fixture": {
+        "HASH": 1,
+        "GNU_HASH": 1
+      }
+    },
+    "section_oracle": "skipped: no section headers"
+  },
+  "negative_controls": 6
+}

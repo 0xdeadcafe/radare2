@@ -92,7 +92,9 @@ production BPI-R3 graphs and all eight payload digests agree.
   and a one-byte-short selected payload were also rejected.
 
 No boot selection, overlay application, or device compatibility was
-asserted. [Evidence](evidence/fit-config-graph.json). From the corpus root:
+asserted. [Historical graph evidence](evidence/fit-config-graph.json).
+The same reproducer now also validates scoped stored CRC32/SHA1 nodes; see
+[the follow-up evidence](hash-cert-fit-validation.md). From the corpus root:
 
 ```sh
 w=/tmp/r2corpus-sd-fit.XGuQtN

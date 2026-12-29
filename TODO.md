@@ -9,8 +9,15 @@ bd list --status open
 ```
 
 The database is workspace-local. It is separate from any AETHER or vault tracker.
-The completed [resolver, ELF version, and CPIO pass](docs/resolver-versions-cpio-validation.md)
-(`r2corpus-8de`) records the latest binary and firmware results. The completed
+The completed [ELF lookup, PE certificate-coordinate, and FIT payload-hash pass](docs/hash-cert-fit-validation.md)
+(`r2corpus-7nk`) records the latest independently checked binary and firmware
+claims. The completed
+[descriptor ABI, ELF RELRO and partial GPT pass](docs/descriptor-relro-gpt-validation.md)
+(`r2corpus-a93`) records the latest bounded binary and firmware checks. The completed
+[file-transfer, ELF note, and SquashFS file-data pass](docs/transfer-notes-fragments-validation.md)
+(`r2corpus-5sm`) records the latest binary and firmware validation. The completed
+[resolver, ELF version, and CPIO pass](docs/resolver-versions-cpio-validation.md)
+(`r2corpus-8de`) records earlier binary and firmware results. The completed
 [MIPS, PE resource, and FIT configuration pass](docs/mips-pe-fit-validation.md)
 (`r2corpus-9e3`) records earlier binary and firmware results. The completed
 [readiness, unwind, and kernel Image pass](docs/readiness-unwind-image-validation.md)

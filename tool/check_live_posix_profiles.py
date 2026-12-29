@@ -189,7 +189,7 @@ if args.toolchain_libc:
         comparison[script] = len(field_exports)
 mips_exports = exports(mips)
 mips_sites = {name: mips_exports[name] for name in ('open','read','mmap','accept','send','snprintf')}
-sockets, stdio, files, threads, tls, readiness, resolver = {}, {}, {}, {}, {}, {}, {}
+sockets, stdio, files, threads, tls, readiness, resolver, transfer, descriptors = {}, {}, {}, {}, {}, {}, {}, {}, {}
 if args.abi_headers:
     from check_file_abi import check_file_abi
     from check_socket_layouts import check_sockets
@@ -197,6 +197,8 @@ if args.abi_headers:
     from check_thread_abi import check_threads
     from check_readiness_abi import check_readiness
     from check_resolver_abi import check_resolver
+    from check_transfer_abi import check_linux_transfer
+    from check_descriptor_abi import check_descriptors
     from check_tls_coordinates import inspect_tls, tls_fixture
     tls['fixture'] = tls_fixture(r2)
     mips_sdk, arm_sdk = args.toolchain_libc or (None,None)
@@ -212,8 +214,10 @@ if args.abi_headers:
         tls[abi] = inspect_tls(image,r2)
         readiness[abi] = check_readiness(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
         resolver[abi] = check_resolver(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
+        transfer[abi] = check_linux_transfer(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
+        descriptors[abi] = check_descriptors(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
 print(json.dumps(dict(socket_layouts=sockets, stdio=stdio, file_abi=files, thread_abi=threads, tls=tls, readiness=readiness,
-                      mips_abi=mips_abi, resolver=resolver, go_sites=go_sites, go_candidates=go_out, non_go_rank_control=c_out,
+                      mips_abi=mips_abi, resolver=resolver, transfer=transfer, descriptors=descriptors, go_sites=go_sites, go_candidates=go_out, non_go_rank_control=c_out,
                       glibc_exports=len(POSIX), rg_profile_control='rejected before load (not Go)',
                       mips_sites=mips_sites, mips_candidates=rank(mips, profile, POSIX, mips_sites),
                       mips_profile_settings=settings, aarch64_profile_control='rejected before load (ELF64 LE ARM)',

@@ -1,0 +1,23 @@
+{
+  "ls": {
+    "sha256": "8dbd8e6147992dfde2d00c68583c0b1b9073f91aff1e080bea74f742eb18279b",
+    "table": 42016,
+    "records": 44,
+    "names": [
+      "all",
+      "escape",
+      "directory"
+    ]
+  },
+  "rm": {
+    "sha256": "a5b7ff8da17e0b79e161d8fc912c92ad1b38dc6181e2b5d7c787f9590a78da65",
+    "table": 76160,
+    "records": 11,
+    "names": [
+      "force",
+      "interactive",
+      "one-file-system"
+    ]
+  },
+  "source_tar_sha256": "7a0124327b398fd9eb1a6abde583389821422c744ffa10734b24f557610d3283"
+}

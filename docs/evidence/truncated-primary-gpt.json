@@ -1,0 +1,75 @@
+{
+  "actual_bytes": 78905348,
+  "complete_sectors": 154112,
+  "trailing_bytes": 4,
+  "primary_header_crc": "0x33e591ed",
+  "entry_array_crc": "0x7d44e2ba",
+  "backup_lba": 1048608,
+  "backup_header_present": false,
+  "protective": {
+    "start_lba": 1,
+    "sectors": 1048607,
+    "legacy_second_type": "0x83"
+  },
+  "partitions": [
+    {
+      "name": "bl2",
+      "start_lba": 34,
+      "end_lba": 8191,
+      "declared_end": 4194304,
+      "stored_bytes": 4176896
+    },
+    {
+      "name": "ubootenv",
+      "start_lba": 8192,
+      "end_lba": 9215,
+      "declared_end": 4718592,
+      "stored_bytes": 524288
+    },
+    {
+      "name": "factory",
+      "start_lba": 9216,
+      "end_lba": 13311,
+      "declared_end": 6815744,
+      "stored_bytes": 2097152
+    },
+    {
+      "name": "fip",
+      "start_lba": 13312,
+      "end_lba": 21503,
+      "declared_end": 11010048,
+      "stored_bytes": 4194304
+    },
+    {
+      "name": "recovery",
+      "start_lba": 24576,
+      "end_lba": 90111,
+      "declared_end": 46137344,
+      "stored_bytes": 33554432
+    },
+    {
+      "name": "install",
+      "start_lba": 90112,
+      "end_lba": 131071,
+      "declared_end": 67108864,
+      "stored_bytes": 20971520
+    },
+    {
+      "name": "production",
+      "start_lba": 131072,
+      "end_lba": 1048575,
+      "declared_end": 536870912,
+      "stored_bytes": 11796484
+    }
+  ],
+  "fit": {
+    "disk_offset": 67108864,
+    "declared_totalsize": 4096
+  },
+  "reader_observations": {
+    "fdisk": "DOS/PMBR fallback",
+    "sfdisk": "DOS/PMBR fallback",
+    "parted": "unknown; end-of-file error"
+  },
+  "negative_controls": 6
+}

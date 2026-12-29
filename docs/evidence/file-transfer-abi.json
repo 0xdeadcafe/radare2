@@ -1,0 +1,54 @@
+{
+  "glibc_lp64": {
+    "aliases": {
+      "default": {
+        "sendfile": 1122256,
+        "splice": 1185872
+      },
+      "largefile": {
+        "sendfile64": 1122256,
+        "splice": 1185872
+      }
+    },
+    "size_t_bytes": 8,
+    "off_t_bytes": 8,
+    "rejected_declarations": 3
+  },
+  "musl_o32": {
+    "aliases": {
+      "default": {
+        "splice": 184096,
+        "sendfile": 183176
+      },
+      "largefile": {
+        "splice": 184096,
+        "sendfile": 183176
+      }
+    },
+    "size_t_bytes": 4,
+    "off_t_bytes": 8,
+    "rejected_declarations": 3
+  },
+  "musl_arm64": {
+    "aliases": {
+      "default": {
+        "sendfile": 151464,
+        "splice": 151912
+      },
+      "largefile": {
+        "sendfile": 151464,
+        "splice": 151912
+      }
+    },
+    "size_t_bytes": 8,
+    "off_t_bytes": 8,
+    "rejected_declarations": 3
+  },
+  "freebsd_amd64": {
+    "export": "sendfile@@FBSD_1.0",
+    "image_va": 1282272,
+    "off_t_bytes": 8,
+    "size_t_bytes": 8,
+    "rejected_declarations": 2
+  }
+}

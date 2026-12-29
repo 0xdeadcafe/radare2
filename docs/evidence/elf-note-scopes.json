@@ -1,0 +1,161 @@
+{
+  "glibc": {
+    "sha256": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+    "build_id": "6961407ef2e7877eabf5ed8c5a39aea9de7194c1",
+    "build_id_note_span": [
+      960,
+      996
+    ],
+    "unique_notes": 3,
+    "segment_views": [
+      [
+        "NOTE",
+        960,
+        960,
+        36
+      ],
+      [
+        "NOTE",
+        2181576,
+        2181576,
+        80
+      ],
+      [
+        "NOTE",
+        2181656,
+        2181656,
+        32
+      ],
+      [
+        "GNU_PROPERTY",
+        2181576,
+        2181576,
+        80
+      ]
+    ],
+    "property": {
+      "file_span": [
+        2181576,
+        2181656
+      ],
+      "views": [
+        "NOTE",
+        "GNU_PROPERTY"
+      ],
+      "words": {
+        "0xc0000002": 3,
+        "0xc0008002": 1,
+        "0xc0010001": 2107,
+        "0xc0010002": 15
+      }
+    }
+  },
+  "rg": {
+    "sha256": "d5176268d4015a67063d00c3b4844c2daf9a775550565c05115945d514680822",
+    "build_id": "e1ec27ddfb2fd4759674d5f98bb07435b6884255",
+    "build_id_note_span": [
+      796,
+      832
+    ],
+    "unique_notes": 2,
+    "segment_views": [
+      [
+        "NOTE",
+        764,
+        764,
+        68
+      ]
+    ],
+    "property": null
+  },
+  "fixture": {
+    "sha256": "e8f7fd42a890cbd3bec5cf68f81a5d0e55394e0f52f1becd1e7aa6910324435b",
+    "build_id": "092e6bbcd8b3324b748f10d2af5d556f23ae0167",
+    "build_id_note_span": [
+      680,
+      716
+    ],
+    "unique_notes": 2,
+    "segment_views": [
+      [
+        "NOTE",
+        680,
+        680,
+        36
+      ],
+      [
+        "NOTE",
+        8272,
+        8272,
+        64
+      ],
+      [
+        "GNU_PROPERTY",
+        8272,
+        8272,
+        64
+      ]
+    ],
+    "property": {
+      "file_span": [
+        8272,
+        8336
+      ],
+      "views": [
+        "NOTE",
+        "GNU_PROPERTY"
+      ],
+      "words": {
+        "0xc0000002": 3,
+        "0xc0010001": 1,
+        "0xc0010002": 1
+      }
+    }
+  },
+  "sectionless": {
+    "sha256": "5c833892a09bfe7fbb3b6a21fe19fd8188935d66a95b89ed9604e8ce8230a453",
+    "build_id": "092e6bbcd8b3324b748f10d2af5d556f23ae0167",
+    "build_id_note_span": [
+      680,
+      716
+    ],
+    "unique_notes": 2,
+    "segment_views": [
+      [
+        "NOTE",
+        680,
+        680,
+        36
+      ],
+      [
+        "NOTE",
+        8272,
+        8272,
+        64
+      ],
+      [
+        "GNU_PROPERTY",
+        8272,
+        8272,
+        64
+      ]
+    ],
+    "property": {
+      "file_span": [
+        8272,
+        8336
+      ],
+      "views": [
+        "NOTE",
+        "GNU_PROPERTY"
+      ],
+      "words": {
+        "0xc0000002": 3,
+        "0xc0010001": 1,
+        "0xc0010002": 1
+      }
+    },
+    "section_note_oracles": "skipped by scope; raw PHDR/r2 segments checked"
+  },
+  "negative_controls": 4
+}

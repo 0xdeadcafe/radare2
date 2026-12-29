@@ -97,7 +97,12 @@ O_TRUNC = 512
 `fcntl-arm32.h` remains a compatibility name for `fcntl.h`, not an ARM32
 layout. The common flag set omits values that varied across the tested
 headers. `stat` and `dirent` declarations leave pointed-to data opaque.
-See the [file ABI evidence](../../docs/file-abi-validation.md) and
+`descriptor.h` supplies scoped Linux event/signal/timer descriptor
+prototypes after `readiness.h`; MIPS o32 additionally loads
+`../musl/descriptor-time64-o32.h`. Generic `functions.h` does not promise
+these interfaces on other providers. See the
+[descriptor ABI evidence](../../docs/descriptor-relro-gpt-validation.md),
+[file ABI evidence](../../docs/file-abi-validation.md) and
 [socket ABI evidence](../../docs/socket-layout-validation.md) for usable
 `pf` views and their precise scope.
 

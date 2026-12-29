@@ -1,0 +1,83 @@
+{
+  "glibc": {
+    "sha256": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+    "file_span": [
+      2182040,
+      2195456
+    ],
+    "linked_memory_span": [
+      2186136,
+      2199552
+    ],
+    "file_bytes": 13416,
+    "memory_bytes": 13416,
+    "declared_now": true,
+    "r2_static_relro": "full",
+    "dynamic_section_oracle": "passed"
+  },
+  "rg": {
+    "sha256": "d5176268d4015a67063d00c3b4844c2daf9a775550565c05115945d514680822",
+    "file_span": [
+      4045136,
+      4263104
+    ],
+    "linked_memory_span": [
+      4053328,
+      4272128
+    ],
+    "file_bytes": 217968,
+    "memory_bytes": 218800,
+    "declared_now": true,
+    "r2_static_relro": "full",
+    "dynamic_section_oracle": "passed"
+  },
+  "now": {
+    "sha256": "23aa40f7baae9a3a4ff850c922dbc2c29a8eb50bfbc6f09da144b09c6d4445a4",
+    "file_span": [
+      12056,
+      12288
+    ],
+    "linked_memory_span": [
+      16152,
+      16384
+    ],
+    "file_bytes": 232,
+    "memory_bytes": 232,
+    "declared_now": true,
+    "r2_static_relro": "full",
+    "dynamic_section_oracle": "passed"
+  },
+  "lazy": {
+    "sha256": "edca693d1c41470f65d3e43f055119942a2ef603496ad73c7559b80eb7f3b58b",
+    "file_span": [
+      12088,
+      12288
+    ],
+    "linked_memory_span": [
+      16184,
+      16384
+    ],
+    "file_bytes": 200,
+    "memory_bytes": 200,
+    "declared_now": false,
+    "r2_static_relro": "partial",
+    "dynamic_section_oracle": "passed"
+  },
+  "sectionless": {
+    "sha256": "5c5e7632cc6955317941e36f6079c76a652aba99d89a08e6e057a70d81569340",
+    "file_span": [
+      12088,
+      12288
+    ],
+    "linked_memory_span": [
+      16184,
+      16384
+    ],
+    "file_bytes": 200,
+    "memory_bytes": 200,
+    "declared_now": false,
+    "r2_static_relro": "partial",
+    "dynamic_section_oracle": "skipped: section headers absent"
+  },
+  "negative_controls": 3
+}

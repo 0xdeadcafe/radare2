@@ -1,0 +1,38 @@
+{
+  "glibc_lp64": {
+    "exports": {
+      "timerfd_create": 1188560,
+      "timerfd_gettime": 1186288,
+      "timerfd_settime": 1186336,
+      "signalfd": 1185808,
+      "eventfd": 1183840
+    },
+    "selected_time64": false,
+    "pointer_bytes": 8,
+    "negative_declarations": 5
+  },
+  "musl_o32": {
+    "exports": {
+      "__timerfd_settime64": 185096,
+      "eventfd": 179364,
+      "signalfd": 183876,
+      "__timerfd_gettime64": 185524,
+      "timerfd_create": 185044
+    },
+    "selected_time64": true,
+    "pointer_bytes": 4,
+    "negative_declarations": 5
+  },
+  "musl_arm64": {
+    "exports": {
+      "timerfd_settime": 152448,
+      "timerfd_gettime": 152484,
+      "signalfd": 151868,
+      "eventfd": 149436,
+      "timerfd_create": 152412
+    },
+    "selected_time64": false,
+    "pointer_bytes": 8,
+    "negative_declarations": 5
+  }
+}

@@ -107,8 +107,10 @@ The optional `--abi-headers` lane checks [socket layouts](socket-layout-validati
 [stdio declarations](stdio-abi-validation.md), [file ABI](file-abi-validation.md),
 [thread ABI and ELF TLS](thread-tls-fdt-validation.md),
 [poll/epoll ABI](readiness-unwind-image-validation.md#poll-and-epoll),
-[MIPS ABI records](mips-pe-fit-validation.md#mips-soft-float-preflight), and
-[resolver prototypes](resolver-versions-cpio-validation.md#resolver-declarations).
+[MIPS ABI records](mips-pe-fit-validation.md#mips-soft-float-preflight),
+[resolver prototypes](resolver-versions-cpio-validation.md#resolver-declarations), and
+[Linux file-transfer prototypes](transfer-notes-fragments-validation.md#file-transfer-interfaces),
+and [event/signal/timer descriptor prototypes](descriptor-relro-gpt-validation.md).
 It uses Clang;
 the TLS comparison additionally uses `cc` and `llvm-readelf`.
 `--socket-headers` remains an alias.

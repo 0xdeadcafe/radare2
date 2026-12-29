@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate a scoped FIT reference graph and payload positions on pinned OpenWrt releases."""
-from hashlib import sha256
+from hashlib import sha1, sha256
+from zlib import crc32
 import json
 from pathlib import Path
 import re
@@ -74,6 +75,21 @@ def payload(data,tree_end,props,name):
     return at,data[at:at+n]
 
 
+def hashes(props,name,raw):
+    node = '/images/'+name
+    members = sorted(p for p,k in props if p.startswith(node+'/') and p.count('/')==3 and k=='algo')
+    need(len(members)==2 and all((p,'value') in props for p in members),'missing FIT hash node')
+    out = {}
+    for path in members:
+        algo = props[path,'algo'][1]
+        need(algo in (b'crc32\0',b'sha1\0'),'unknown FIT hash algorithm')
+        expected = crc32(raw).to_bytes(4,'big') if algo==b'crc32\0' else sha1(raw).digest()
+        need(props[path,'value'][1]==expected,'FIT payload hash mismatch')
+        out[algo[:-1].decode()] = expected.hex()
+    need(set(out)=={'crc32','sha1'},'missing FIT hash algorithm')
+    return out
+
+
 def reject(fn,args,reason):
     try:
         fn(*args)
@@ -120,13 +136,25 @@ def check(path,outer,base,digest=None):
         graph_offsets[':'.join(key)] = base+rel
     payloads = {}
     for name in dict.fromkeys(n for row in edges.values() for refs in row.values() for n in refs):
+        node = '/images/'+name
         at,raw = payload(data,end,props,name)
         out = Path('payload')
         run('/dumpimage','-T','flat_dt','-p',str(images.index(name)),'-o',out,path)
         assert bounded(out,16<<20)==raw
         prefix = run('r2','-NN','-nq','-e','scr.color=0','-c',f'p8 {min(16,len(raw))} @ {base+at}',outer)
         assert bytes.fromhex(prefix)==raw[:16]
-        payloads[name] = dict(fit_offset=at,outer_offset=base+at,size=len(raw),sha256=sha256(raw).hexdigest())
+        digests = hashes(props,name,raw)
+        shown = re.search(r'^ Image '+str(images.index(name))+r' \('+re.escape(name)+r'\)\n(.*?)(?=^ Image |^ Default Configuration:|\Z)',
+                          listing,re.M|re.S)
+        assert shown
+        assert dict(re.findall(r'^  Hash algo: +([^\n]+)\n  Hash value: +([^\n]+)',shown[1],re.M))==digests
+        for hash_path in (node+'/hash-1',node+'/hash-2'):
+            label = props[hash_path,'algo'][1][:-1].decode()
+            assert run('/fdtget','-ts',path,hash_path,'algo').strip()==label
+            assert b''.join(int(x,16).to_bytes(4,'big') for x in run('/fdtget','-tx',path,hash_path,'value').split())==bytes.fromhex(digests[label])
+        at_hash,stored = props[node+'/hash-2','value']
+        assert bytes.fromhex(run('r2','-NN','-nq','-e','scr.color=0','-c',f'p8 {len(stored)} @ {base+at_hash}',outer))==stored
+        payloads[name] = dict(fit_offset=at,outer_offset=base+at,size=len(raw),sha256=sha256(raw).hexdigest(),hashes=digests)
         if name.startswith('fdt-') and name!='fdt-1':
             fragments = run('/fdtget','-l',out,'/').split()
             assert any(x.startswith('fragment@') for x in fragments) and '__symbols__' in fragments
@@ -140,7 +168,16 @@ def check(path,outer,base,digest=None):
     wrong = ('/configurations/'+default,'fdt')
     reject(graph,(props | {default_key:(0,(('config-mt7986a-bananapi-bpi-r3' if not has_sd else MINI)+'\0').encode())},),'default config does not exist')
     reject(graph,(props | {wrong:(0,b'no-image\0')},),'dangling FIT fdt reference')
-    return dict(default=default,fit_start=base,edges=edges,graph_offsets=graph_offsets,payloads=payloads,negative_controls=4)
+    key = '/images/kernel-1/hash-1'
+    h = props[key,'value'][1]
+    kernel_at,kernel_raw = payload(data,end,props,'kernel-1')
+    reject(hashes,(props,'kernel-1',kernel_raw[1:]),'FIT payload hash mismatch')
+    reject(hashes,(props,'kernel-1',kernel_raw[:-1]),'FIT payload hash mismatch')
+    reject(hashes,(props | {(key,'value'):(0,h[::-1])},'kernel-1',kernel_raw),'FIT payload hash mismatch')
+    reject(hashes,(props | {(key,'value'):(0,bytes([h[0]^1])+h[1:])},'kernel-1',kernel_raw),'FIT payload hash mismatch')
+    reject(hashes,({k:v for k,v in props.items() if k!=(key,'value')},'kernel-1',kernel_raw),'missing FIT hash node')
+    reject(hashes,(props | {(key,'algo'):(0,b'sha256\0')},'kernel-1',kernel_raw),'unknown FIT hash algorithm')
+    return dict(default=default,fit_start=base,edges=edges,graph_offsets=graph_offsets,payloads=payloads,negative_controls=10)
 
 
 if __name__=='__main__':
