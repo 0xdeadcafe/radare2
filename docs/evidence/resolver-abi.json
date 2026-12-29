@@ -1,0 +1,50 @@
+{
+  "glibc_lp64": {
+    "exports": {
+      "freeaddrinfo": 1385248,
+      "getaddrinfo": 1375968,
+      "getnameinfo": 1390208,
+      "gai_strerror": 967584
+    },
+    "addrinfo_size": 48,
+    "pointer_offsets": [
+      24,
+      32,
+      40
+    ],
+    "pointer_bytes": 8,
+    "rejected_declarations": 3
+  },
+  "musl_o32": {
+    "exports": {
+      "freeaddrinfo": 382596,
+      "getnameinfo": 388360,
+      "gai_strerror": 382780,
+      "getaddrinfo": 382880
+    },
+    "addrinfo_size": 32,
+    "pointer_offsets": [
+      20,
+      24,
+      28
+    ],
+    "pointer_bytes": 4,
+    "rejected_declarations": 3
+  },
+  "musl_arm64": {
+    "exports": {
+      "getaddrinfo": 269204,
+      "gai_strerror": 269132,
+      "freeaddrinfo": 269000,
+      "getnameinfo": 273928
+    },
+    "addrinfo_size": 48,
+    "pointer_offsets": [
+      24,
+      32,
+      40
+    ],
+    "pointer_bytes": 8,
+    "rejected_declarations": 3
+  }
+}

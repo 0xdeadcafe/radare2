@@ -156,9 +156,7 @@ ssize_t recvfrom(int sockfd, void *buf, size_t len, int flags, struct sockaddr *
 int setsockopt(int sockfd, int level, int optname, const void *optval, unsigned int optlen);
 int getsockopt(int sockfd, int level, int optname, void *optval, unsigned int *optlen);
 int shutdown(int sockfd, int how);
-int getaddrinfo(char *node, char *service, void *hints, void *res);
-void freeaddrinfo(void *res);
-int getnameinfo(void *addr, int addrlen, char *host, int hostlen, char *serv, int servlen, int flags);
+/* Scoped resolver prototypes are in resolver.h. */
 void *gethostbyname(char *name);
 int inet_aton(char *cp, void *inp);
 char *inet_ntoa(void *in);

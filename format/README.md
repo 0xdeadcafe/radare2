@@ -34,6 +34,9 @@ Scope data-header decoding separately from code analysis. The
 and file offsets for its toggling formats and LE/BE controls, starting from
 both ambient modes. The separate [UBI layout check](../docs/ubi-volume-validation.md)
 exercises EC/VID coordinates. These fixtures do not certify field layouts.
+For a verified MIPS BE ELF ABI record, load `format/mips-elf.pf` and scope
+`pfj.mips_abiflags_v0` to `@e:cfg.bigendian=true` at the program header's
+file offset. See the [live MIPS check](../docs/mips-pe-fit-validation.md#mips-soft-float-preflight).
 
 ## Quick Triage Workflow
 

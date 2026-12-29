@@ -1,0 +1,182 @@
+{
+  "sha256": "d5176268d4015a67063d00c3b4844c2daf9a775550565c05115945d514680822",
+  "needed": [
+    "libpcre2-8.so.0",
+    "libgcc_s.so.1",
+    "libc.so.6"
+  ],
+  "version_requirements": {
+    "6": [
+      "libpcre2-8.so.0",
+      "PCRE2_10.47",
+      0
+    ],
+    "4": [
+      "libgcc_s.so.1",
+      "GCC_3.0",
+      0
+    ],
+    "12": [
+      "libgcc_s.so.1",
+      "GCC_3.3",
+      0
+    ],
+    "10": [
+      "libgcc_s.so.1",
+      "GCC_4.2.0",
+      0
+    ],
+    "3": [
+      "libc.so.6",
+      "GLIBC_2.2.5",
+      0
+    ],
+    "13": [
+      "libc.so.6",
+      "GLIBC_2.3",
+      0
+    ],
+    "15": [
+      "libc.so.6",
+      "GLIBC_2.3.4",
+      0
+    ],
+    "21": [
+      "libc.so.6",
+      "GLIBC_2.9",
+      0
+    ],
+    "5": [
+      "libc.so.6",
+      "GLIBC_2.14",
+      0
+    ],
+    "20": [
+      "libc.so.6",
+      "GLIBC_2.15",
+      0
+    ],
+    "17": [
+      "libc.so.6",
+      "GLIBC_2.16",
+      0
+    ],
+    "9": [
+      "libc.so.6",
+      "GLIBC_2.17",
+      0
+    ],
+    "16": [
+      "libc.so.6",
+      "GLIBC_2.18",
+      2
+    ],
+    "22": [
+      "libc.so.6",
+      "GLIBC_2.25",
+      2
+    ],
+    "14": [
+      "libc.so.6",
+      "GLIBC_2.28",
+      2
+    ],
+    "19": [
+      "libc.so.6",
+      "GLIBC_2.29",
+      2
+    ],
+    "11": [
+      "libc.so.6",
+      "GLIBC_2.30",
+      2
+    ],
+    "8": [
+      "libc.so.6",
+      "GLIBC_2.32",
+      0
+    ],
+    "7": [
+      "libc.so.6",
+      "GLIBC_2.33",
+      0
+    ],
+    "2": [
+      "libc.so.6",
+      "GLIBC_2.34",
+      0
+    ],
+    "18": [
+      "libc.so.6",
+      "GLIBC_2.39",
+      2
+    ]
+  },
+  "versioned_undef": 147,
+  "r2_versym_present": 68,
+  "r2_versym_missing": 79,
+  "r2_versym_mismatches": {},
+  "sample": {
+    "__libc_start_main": {
+      "symbol_index": 1,
+      "version_index": 2,
+      "needed_file": "libc.so.6",
+      "version": "GLIBC_2.34",
+      "flags": 0,
+      "r2_versym_row": [
+        2,
+        "GLIBC_2.34"
+      ]
+    },
+    "_Unwind_Resume": {
+      "symbol_index": 7,
+      "version_index": 4,
+      "needed_file": "libgcc_s.so.1",
+      "version": "GCC_3.0",
+      "flags": 0,
+      "r2_versym_row": [
+        4,
+        "GCC_3.0"
+      ]
+    },
+    "memcpy": {
+      "symbol_index": 11,
+      "version_index": 5,
+      "needed_file": "libc.so.6",
+      "version": "GLIBC_2.14",
+      "flags": 0,
+      "r2_versym_row": [
+        5,
+        "GLIBC_2.14"
+      ]
+    },
+    "pcre2_compile_8": {
+      "symbol_index": 34,
+      "version_index": 6,
+      "needed_file": "libpcre2-8.so.0",
+      "version": "PCRE2_10.47",
+      "flags": 0,
+      "r2_versym_row": null
+    },
+    "__cxa_thread_atexit_impl": {
+      "symbol_index": 84,
+      "version_index": 16,
+      "needed_file": "libc.so.6",
+      "version": "GLIBC_2.18",
+      "flags": 2,
+      "r2_versym_row": [
+        16,
+        "GLIBC_2.18"
+      ]
+    },
+    "pthread_create": {
+      "symbol_index": 95,
+      "version_index": 2,
+      "needed_file": "libc.so.6",
+      "version": "GLIBC_2.34",
+      "flags": 0,
+      "r2_versym_row": null
+    }
+  },
+  "negative_controls": 4
+}

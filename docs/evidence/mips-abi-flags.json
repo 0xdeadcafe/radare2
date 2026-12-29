@@ -1,0 +1,81 @@
+{
+  "busybox": {
+    "elf_flags": 1946161157,
+    "offset": 368,
+    "image_va": 4194672,
+    "interpreter": "/lib/ld-musl-mips-sf.so.1",
+    "abi": {
+      "version": 0,
+      "isa_level": 32,
+      "isa_revision": 2,
+      "gpr_size": 1,
+      "cpr1_size": 0,
+      "cpr2_size": 0,
+      "fp_abi": 3,
+      "isa_ext": 0,
+      "ases": 1024,
+      "flags1": 1,
+      "flags2": 0
+    }
+  },
+  "release_libc": {
+    "elf_flags": 1879052295,
+    "offset": 312,
+    "image_va": 312,
+    "interpreter": null,
+    "abi": {
+      "version": 0,
+      "isa_level": 32,
+      "isa_revision": 2,
+      "gpr_size": 1,
+      "cpr1_size": 0,
+      "cpr2_size": 0,
+      "fp_abi": 3,
+      "isa_ext": 0,
+      "ases": 0,
+      "flags1": 1,
+      "flags2": 0
+    }
+  },
+  "sdk_libc": {
+    "elf_flags": 1879052295,
+    "offset": 312,
+    "image_va": 312,
+    "interpreter": null,
+    "abi": {
+      "version": 0,
+      "isa_level": 32,
+      "isa_revision": 2,
+      "gpr_size": 1,
+      "cpr1_size": 0,
+      "cpr2_size": 0,
+      "fp_abi": 3,
+      "isa_ext": 0,
+      "ases": 0,
+      "flags1": 1,
+      "flags2": 0
+    }
+  },
+  "controls": {
+    "soft": {
+      "fp_abi": 3,
+      "metadata": [
+        "mips",
+        32,
+        "big",
+        "0x70001007"
+      ]
+    },
+    "hard": {
+      "fp_abi": 5,
+      "metadata": [
+        "mips",
+        32,
+        "big",
+        "0x70001007"
+      ]
+    }
+  },
+  "rejected_inputs": 3,
+  "wrong_interpreter_rejected": true
+}

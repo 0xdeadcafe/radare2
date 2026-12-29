@@ -1,0 +1,3 @@
+# ELF32 MIPS PT_MIPS_ABIFLAGS version 0. Seek to the verified record file offset.
+# Scope cfg.bigendian=true for the checked MIPS BE artifacts.
+pf.mips_abiflags_v0=wbbbbbbdddd version isa_level isa_revision gpr_size cpr1_size cpr2_size fp_abi isa_ext ases flags1 flags2

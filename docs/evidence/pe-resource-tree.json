@@ -1,0 +1,74 @@
+{
+  "x64": {
+    "sha256": "0ef1d5fbf26da8daa38abc232340bb8c63f370896e8b910f4eb2e6b1c9e07d4a",
+    "directory_rva": 806912,
+    "directory_file_offset": 802816,
+    "resources": {
+      "MUI": {
+        "relative_entry": 128,
+        "rva": 808024,
+        "image_va": 6443258968,
+        "file_offset": 803928,
+        "bytes": 200,
+        "sha256": "885bd8c3be4d52cd530522f3a119ddbfb8f258903f52acd58b27b24397130bb8"
+      },
+      "VERSION": {
+        "relative_entry": 144,
+        "rva": 807088,
+        "image_va": 6443258032,
+        "file_offset": 802992,
+        "bytes": 932,
+        "sha256": "d62a94dd61f81efd41abc656ae5f08bc14913fcf287644abaf0fc4d837c81162",
+        "version_root_bytes": 928
+      }
+    },
+    "fixed_version": {
+      "Signature": 4277077181,
+      "StrucVersion": 65536,
+      "FileVersion": "10.0.26100.1882",
+      "ProductVersion": "10.0.26100.1882",
+      "FileFlagsMask": 63,
+      "FileFlags": 0,
+      "FileOS": 262148,
+      "FileType": 2,
+      "FileSubType": 0
+    },
+    "negative_controls": 7
+  },
+  "x86": {
+    "sha256": "02947a75d9a1bc642bff61e48e6cc3dd081bf687ee7971036e0eecdb3fe7202b",
+    "directory_rva": 851968,
+    "directory_file_offset": 638976,
+    "resources": {
+      "MUI": {
+        "relative_entry": 128,
+        "rva": 853080,
+        "image_va": 1804403800,
+        "file_offset": 640088,
+        "bytes": 200,
+        "sha256": "885bd8c3be4d52cd530522f3a119ddbfb8f258903f52acd58b27b24397130bb8"
+      },
+      "VERSION": {
+        "relative_entry": 144,
+        "rva": 852144,
+        "image_va": 1804402864,
+        "file_offset": 639152,
+        "bytes": 932,
+        "sha256": "d62a94dd61f81efd41abc656ae5f08bc14913fcf287644abaf0fc4d837c81162",
+        "version_root_bytes": 928
+      }
+    },
+    "fixed_version": {
+      "Signature": 4277077181,
+      "StrucVersion": 65536,
+      "FileVersion": "10.0.26100.1882",
+      "ProductVersion": "10.0.26100.1882",
+      "FileFlagsMask": 63,
+      "FileFlags": 0,
+      "FileOS": 262148,
+      "FileType": 2,
+      "FileSubType": 0
+    },
+    "negative_controls": 7
+  }
+}

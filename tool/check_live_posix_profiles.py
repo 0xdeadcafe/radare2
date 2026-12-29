@@ -164,6 +164,13 @@ for image, spec in ((mips, ('mips', 32, 'big')), (arm, ('arm', 64, 'little'))):
     assert f'ELF{spec[1]}' in elf and f'{spec[2]} endian' in elf
     machine = re.search(r'^\s*Machine:\s+(.*)$', elf, re.M)[1]
     assert machine.startswith('MIPS' if spec[0] == 'mips' else 'AArch64'), machine
+mips_abi = {}
+if args.abi_headers:
+    from check_mips_abi import check_mips
+    mips_sdk = args.toolchain_libc[0] if args.toolchain_libc else None
+    if mips_sdk:
+        pinned(mips_sdk,16<<20,'85f2cc7619506766eb23608719f34a24d6e50361fd48b764d29823b5adf31f12')
+    mips_abi = check_mips(ROOT,busybox,mips,mips_sdk,arm)
 profile = 'openwrt-mips_24kc.r2'
 settings = r2(mips, f'. {ROOT}/profiles/{profile}; e asm.arch; e asm.bits; e cfg.bigendian; zk~?').splitlines()
 assert settings[:3] == ['mips','32','true'] and int(settings[3]) > 0
@@ -182,13 +189,14 @@ if args.toolchain_libc:
         comparison[script] = len(field_exports)
 mips_exports = exports(mips)
 mips_sites = {name: mips_exports[name] for name in ('open','read','mmap','accept','send','snprintf')}
-sockets, stdio, files, threads, tls, readiness = {}, {}, {}, {}, {}, {}
+sockets, stdio, files, threads, tls, readiness, resolver = {}, {}, {}, {}, {}, {}, {}
 if args.abi_headers:
     from check_file_abi import check_file_abi
     from check_socket_layouts import check_sockets
     from check_stdio_abi import check_stdio
     from check_thread_abi import check_threads
     from check_readiness_abi import check_readiness
+    from check_resolver_abi import check_resolver
     from check_tls_coordinates import inspect_tls, tls_fixture
     tls['fixture'] = tls_fixture(r2)
     mips_sdk, arm_sdk = args.toolchain_libc or (None,None)
@@ -203,7 +211,9 @@ if args.abi_headers:
         threads[abi] = check_threads(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
         tls[abi] = inspect_tls(image,r2)
         readiness[abi] = check_readiness(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
-print(json.dumps(dict(socket_layouts=sockets, stdio=stdio, file_abi=files, thread_abi=threads, tls=tls, readiness=readiness, go_sites=go_sites, go_candidates=go_out, non_go_rank_control=c_out,
+        resolver[abi] = check_resolver(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
+print(json.dumps(dict(socket_layouts=sockets, stdio=stdio, file_abi=files, thread_abi=threads, tls=tls, readiness=readiness,
+                      mips_abi=mips_abi, resolver=resolver, go_sites=go_sites, go_candidates=go_out, non_go_rank_control=c_out,
                       glibc_exports=len(POSIX), rg_profile_control='rejected before load (not Go)',
                       mips_sites=mips_sites, mips_candidates=rank(mips, profile, POSIX, mips_sites),
                       mips_profile_settings=settings, aarch64_profile_control='rejected before load (ELF64 LE ARM)',

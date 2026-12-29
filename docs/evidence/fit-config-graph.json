@@ -1,0 +1,251 @@
+{
+  "standalone": {
+    "default": "config-mt7986a-bananapi-bpi-r3",
+    "fit_start": 0,
+    "edges": {
+      "config-mt7986a-bananapi-bpi-r3": {
+        "kernel": [
+          "kernel-1"
+        ],
+        "fdt": [
+          "fdt-1"
+        ],
+        "loadables": [
+          "rootfs-1"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-emmc": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-emmc"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-nand": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-nand"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-nor": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-nor"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-sd": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-sd"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-respeaker-2mics": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-respeaker-2mics"
+        ]
+      }
+    },
+    "graph_offsets": {
+      "/configurations:default": 2868,
+      "/configurations/config-mt7986a-bananapi-bpi-r3:fdt": 3008,
+      "/configurations/mt7986a-bananapi-bpi-r3-sd:fdt": 3640
+    },
+    "payloads": {
+      "kernel-1": {
+        "fit_offset": 4096,
+        "outer_offset": 4096,
+        "size": 5648604,
+        "sha256": "4f7f286a2646b6185ac3869542aaa6d32c1e740e8f4b4a5068e50f3a22d724cd"
+      },
+      "fdt-1": {
+        "fit_offset": 5656576,
+        "outer_offset": 5656576,
+        "size": 31935,
+        "sha256": "102a110ef29fd328bc59033c352c464047f22f7374a76b2c5b1e56c6ff0ad781"
+      },
+      "rootfs-1": {
+        "fit_offset": 5709824,
+        "outer_offset": 5709824,
+        "size": 5951488,
+        "sha256": "56ac69e2401bd1e024d0a765fa80d4dd8f2feac4f162486ead4fcada6dae8287"
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-emmc": {
+        "fit_offset": 5689344,
+        "outer_offset": 5689344,
+        "size": 990,
+        "sha256": "af9b019e694bda0f333c8af0505e89933e84b0b5143f4c1197570e5d59b8a1e1",
+        "overlay": true
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-nand": {
+        "fit_offset": 5693440,
+        "outer_offset": 5693440,
+        "size": 1166,
+        "sha256": "4b07d84929a1f903772827f8b9ea941b9608f94b4cd937b9c7115d22224d3cef",
+        "overlay": true
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-nor": {
+        "fit_offset": 5697536,
+        "outer_offset": 5697536,
+        "size": 1214,
+        "sha256": "d2aa7481f394c1680bd56e740ad827ecf207afaf54084fd273bde119924df483",
+        "overlay": true
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-sd": {
+        "fit_offset": 5701632,
+        "outer_offset": 5701632,
+        "size": 836,
+        "sha256": "5c1a962b8c3d67765bb0860e39fb6458a0af6ce280a0cc0d456942fad9474cae",
+        "overlay": true
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-respeaker-2mics": {
+        "fit_offset": 5705728,
+        "outer_offset": 5705728,
+        "size": 1366,
+        "sha256": "52a63d8252fc7d476d228f5bf7f529df95ac447a5af1dd0ca7fa37825189bbaf",
+        "overlay": true
+      }
+    },
+    "negative_controls": 4
+  },
+  "production": {
+    "default": "config-mt7986a-bananapi-bpi-r3",
+    "fit_start": 67108864,
+    "edges": {
+      "config-mt7986a-bananapi-bpi-r3": {
+        "kernel": [
+          "kernel-1"
+        ],
+        "fdt": [
+          "fdt-1"
+        ],
+        "loadables": [
+          "rootfs-1"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-emmc": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-emmc"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-nand": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-nand"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-nor": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-nor"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-sd": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-sd"
+        ]
+      },
+      "mt7986a-bananapi-bpi-r3-respeaker-2mics": {
+        "fdt": [
+          "fdt-mt7986a-bananapi-bpi-r3-respeaker-2mics"
+        ]
+      }
+    },
+    "graph_offsets": {
+      "/configurations:default": 67111732,
+      "/configurations/config-mt7986a-bananapi-bpi-r3:fdt": 67111872,
+      "/configurations/mt7986a-bananapi-bpi-r3-sd:fdt": 67112504
+    },
+    "payloads": {
+      "kernel-1": {
+        "fit_offset": 4096,
+        "outer_offset": 67112960,
+        "size": 5648604,
+        "sha256": "4f7f286a2646b6185ac3869542aaa6d32c1e740e8f4b4a5068e50f3a22d724cd"
+      },
+      "fdt-1": {
+        "fit_offset": 5656576,
+        "outer_offset": 72765440,
+        "size": 31935,
+        "sha256": "102a110ef29fd328bc59033c352c464047f22f7374a76b2c5b1e56c6ff0ad781"
+      },
+      "rootfs-1": {
+        "fit_offset": 5709824,
+        "outer_offset": 72818688,
+        "size": 5951488,
+        "sha256": "56ac69e2401bd1e024d0a765fa80d4dd8f2feac4f162486ead4fcada6dae8287"
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-emmc": {
+        "fit_offset": 5689344,
+        "outer_offset": 72798208,
+        "size": 990,
+        "sha256": "af9b019e694bda0f333c8af0505e89933e84b0b5143f4c1197570e5d59b8a1e1",
+        "overlay": true
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-nand": {
+        "fit_offset": 5693440,
+        "outer_offset": 72802304,
+        "size": 1166,
+        "sha256": "4b07d84929a1f903772827f8b9ea941b9608f94b4cd937b9c7115d22224d3cef",
+        "overlay": true
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-nor": {
+        "fit_offset": 5697536,
+        "outer_offset": 72806400,
+        "size": 1214,
+        "sha256": "d2aa7481f394c1680bd56e740ad827ecf207afaf54084fd273bde119924df483",
+        "overlay": true
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-sd": {
+        "fit_offset": 5701632,
+        "outer_offset": 72810496,
+        "size": 836,
+        "sha256": "5c1a962b8c3d67765bb0860e39fb6458a0af6ce280a0cc0d456942fad9474cae",
+        "overlay": true
+      },
+      "fdt-mt7986a-bananapi-bpi-r3-respeaker-2mics": {
+        "fit_offset": 5705728,
+        "outer_offset": 72814592,
+        "size": 1366,
+        "sha256": "52a63d8252fc7d476d228f5bf7f529df95ac447a5af1dd0ca7fa37825189bbaf",
+        "overlay": true
+      }
+    },
+    "negative_controls": 4
+  },
+  "mini": {
+    "default": "config-mt7986a-bananapi-bpi-r3-mini",
+    "fit_start": 0,
+    "edges": {
+      "config-mt7986a-bananapi-bpi-r3-mini": {
+        "kernel": [
+          "kernel-1"
+        ],
+        "fdt": [
+          "fdt-1"
+        ],
+        "ramdisk": [
+          "initrd-1"
+        ]
+      }
+    },
+    "graph_offsets": {
+      "/configurations:default": 9349032,
+      "/configurations/config-mt7986a-bananapi-bpi-r3-mini:fdt": 9349188,
+      "/configurations/config-mt7986a-bananapi-bpi-r3-mini:ramdisk": 9349208
+    },
+    "payloads": {
+      "kernel-1": {
+        "fit_offset": 232,
+        "outer_offset": 232,
+        "size": 4136083,
+        "sha256": "8bcf0d34a77e831fba0a75e56ca37680e4df0ff47773a18fbb3993f98d517a6b"
+      },
+      "fdt-1": {
+        "fit_offset": 9319212,
+        "outer_offset": 9319212,
+        "size": 29582,
+        "sha256": "5c0eba6d7c63ea420c112294758af278f6fbc575b6ee18565734ab3699c19db4"
+      },
+      "initrd-1": {
+        "fit_offset": 4136636,
+        "outer_offset": 4136636,
+        "size": 5182304,
+        "sha256": "b768c2408020d9c6e764f35a244e88b08a0a6a9befca54b5bf7c5615f871fc44"
+      }
+    },
+    "negative_controls": 4
+  }
+}

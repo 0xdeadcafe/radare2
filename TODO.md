@@ -9,8 +9,12 @@ bd list --status open
 ```
 
 The database is workspace-local. It is separate from any AETHER or vault tracker.
-The completed [readiness, unwind, and kernel Image pass](docs/readiness-unwind-image-validation.md)
-(`r2corpus-svy`) records the latest verified binary and firmware results. The completed
+The completed [resolver, ELF version, and CPIO pass](docs/resolver-versions-cpio-validation.md)
+(`r2corpus-8de`) records the latest binary and firmware results. The completed
+[MIPS, PE resource, and FIT configuration pass](docs/mips-pe-fit-validation.md)
+(`r2corpus-9e3`) records earlier binary and firmware results. The completed
+[readiness, unwind, and kernel Image pass](docs/readiness-unwind-image-validation.md)
+(`r2corpus-svy`) records the previous binary and firmware results. The completed
 [thread, TLS, and device-tree pass](docs/thread-tls-fdt-validation.md)
 (`r2corpus-lll`) records the previous binary and firmware validation. The completed
 [semantic validation pass](docs/semantic-validation-plan.md) (`r2corpus-88p`)

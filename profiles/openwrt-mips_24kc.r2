@@ -53,6 +53,7 @@ to \~/.local/share/radare2/types/musl/thread-handle.h
 to \~/.local/share/radare2/types/libc/threads.h
 to \~/.local/share/radare2/types/musl/thread-time64-o32.h
 to \~/.local/share/radare2/types/libc/readiness.h
+to \~/.local/share/radare2/types/libc/resolver.h
 to \~/.local/share/radare2/types/musl/readiness-time64-o32.h
 to \~/.local/share/radare2/types/libc/socket-layout.h
 to \~/.local/share/radare2/types/musl/socket-o32.h
