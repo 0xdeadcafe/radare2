@@ -29,7 +29,7 @@ e anal.cc=arm             ; # ARM EABI5 calling convention
 
 # ── Analysis tuning ───────────────────────────────────────────────────────────
 e anal.hasnext=true
-e anal.jmp.tbl=true       ; # JSON command dispatch table (~60 COMMAND handler entries
+e anal.jmptbl=true       ; # JSON command dispatch table (~60 COMMAND handler entries
                            ;   in nxagent.cgi); SBUS/UIF dispatch in acu_server
 e anal.strings=true
 e anal.datarefs=true
@@ -50,17 +50,17 @@ e asm.cmt.col=60
 
 # ── Type definitions ──────────────────────────────────────────────────────────
 # Standard glibc / libc types
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl-arm32.h
-to libc/errno.h
-to libc/signal.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
 
 # Intellian iARM-specific types: cJSON wrappers, bim_user_cfg, UIF protocol
 # Path after install.sh: ~/.local/share/radare2/types/intellian/
 # Created by corpus_commit.py from r2ghidra pdg analysis.
-to intellian/iarm_cgi_structs.h
+to \~/.local/share/radare2/types/intellian/iarm_cgi_structs.h
 
 # glibc zsignatures are loaded by aether_r2profile.py via:
 #   profiles/libc/glibc-arm32.r2
@@ -68,8 +68,8 @@ to intellian/iarm_cgi_structs.h
 #   . ~/.local/share/radare2/profiles/libc/glibc-arm32.r2
 
 # ── Magic scans ───────────────────────────────────────────────────────────────
-/m /root/.local/share/radare2/magic/crypto_tables.magic
-/m /root/.local/share/radare2/magic/proto_fingerprint.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/crypto_tables.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/proto_fingerprint.magic
 
 # ── Known symbols — nxagent.cgi (binary hash 55a7d93c…, iARM-nx v2.07) ──────
 # Source: vault/Findings/CMD_INJECTION_55a7d93c_1.md
@@ -77,10 +77,11 @@ to intellian/iarm_cgi_structs.h
 # Profile supplements stripped builds where r2 auto-assigns fcn.XXXXXXXX names.
 # If the binary has debug symbols r2 already knows these — the flags are harmless.
 
-f sym.NX_Json_Cmd_SENDUIF      @ 0x16234   ; # system() at 0x16348 — UIF cmd passthrough
-f sym.NX_Json_Cmd_RUNUIF       @ 0x164dc   ; # 2× system() — UIF + forcesenduif
-f sym.JsonCall                 @ 0x23f5c   ; # popen(cmd_field) direct — potential pre-auth
-f sym.saveEventLogToPc         @ 0x11bcc   ; # system() via sqlite3 — SQL+OS injection
+# Historical address labels: manual review only; see symbols/README.md.
+# f sym.NX_Json_Cmd_SENDUIF      @ 0x16234   ; # system() at 0x16348 — UIF cmd passthrough
+# f sym.NX_Json_Cmd_RUNUIF       @ 0x164dc   ; # 2× system() — UIF + forcesenduif
+# f sym.JsonCall                 @ 0x23f5c   ; # popen(cmd_field) direct — potential pre-auth
+# f sym.saveEventLogToPc         @ 0x11bcc   ; # system() via sqlite3 — SQL+OS injection
 
 # ── Known symbols — acu_server (binary hash 2228aacf…, iARM-nx v2.02) ───────
 # Source: vault/Findings/CMD_INJECTION_acu_server_2228aacf.md
@@ -88,9 +89,9 @@ f sym.saveEventLogToPc         @ 0x11bcc   ; # system() via sqlite3 — SQL+OS i
 # Function names below are from r2 auto-naming (fcn.XXXXXXXX) — these are the
 # actual discovered addresses, not guesses.
 
-f sym.acu_server_uif_senduif_handler  @ 0x2cd60 ; # sprintf→system: senduif "%s" &
-f sym.acu_server_uif_ext_if_dispatch  @ 0x28a58 ; # fork+execl from acu_server.cfg
-f sym.acu_server_popen_wrapper        @ 0x27d5c ; # popen() wrapper called with cfg cmds
+# f sym.acu_server_uif_senduif_handler  @ 0x2cd60 ; # sprintf→system: senduif "%s" &
+# f sym.acu_server_uif_ext_if_dispatch  @ 0x28a58 ; # fork+execl from acu_server.cfg
+# f sym.acu_server_popen_wrapper        @ 0x27d5c ; # popen() wrapper called with cfg cmds
 
 # ── libcommon.so — shared by nxagent.cgi, acu_server, setagent.cgi ───────────
 # escape_expand() is the root-cause function for the auth bypass chain.

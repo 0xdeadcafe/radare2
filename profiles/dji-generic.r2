@@ -11,7 +11,7 @@ e cfg.bigendian=false
 
 # Analysis settings for firmware
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.jmp.indir=true
 e anal.datarefs=true
 e anal.strings=true
@@ -23,11 +23,10 @@ e zign.mincc=1
 e zign.minsz=4
 
 # Load DJI type definitions — DUPC packet structs + command set enums
-e dir.types=~/.local/share/radare2/types
-to dji/dji-common.h
-to dji/dji-structs.h
-to libc/functions.h
-to embedded/arm-none-eabi/cortex-m.h
+to \~/.local/share/radare2/types/dji/dji-common.h
+to \~/.local/share/radare2/types/dji/dji-structs.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/embedded/arm-none-eabi/cortex-m.h
 
 # FreeRTOS RTOS kernel + Newlib libc zsigs for bare-metal Cortex-M targets.
 # Covers CM0/M0+ (ARMv6-M) and CM7 (ARMv7E-M) which lack dedicated profiles.
@@ -37,12 +36,12 @@ zo embedded/arm-none-eabi/newlib-v6m.zsig
 zo embedded/arm-none-eabi/freertos-cm7.zsig
 
 # Load firmware format struct definitions (pf.dji_imah_header, pf.dji_dupc55_full, etc.)
-. /root/.local/share/radare2/format/firmware.pf
+. \~/.local/share/radare2/format/firmware.pf
 
 # Magic scans — identify protocol handlers and crypto tables in this binary
-/m /root/.local/share/radare2/magic/firmware.magic
-/m /root/.local/share/radare2/magic/proto_fingerprint.magic
-/m /root/.local/share/radare2/magic/crypto_tables.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/firmware.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/proto_fingerprint.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/crypto_tables.magic
 
 # Visual settings for firmware analysis
 e asm.describe=true

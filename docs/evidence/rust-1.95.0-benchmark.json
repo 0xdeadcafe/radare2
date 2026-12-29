@@ -1,0 +1,31 @@
+{
+  "r2": "radare2 6.2.7 +41149 abi:214 @ linux-x86_64",
+  "pack": {
+    "sha256": "dd895c1103fca5c0c7fa94a530a4abe2a6dbf0591faf3e9958e6e2922bc5b5fb",
+    "expected": 3188,
+    "actual": 3188,
+    "exit_code": 0,
+    "stderr": ""
+  },
+  "incompatible_c_control": {
+    "sites": 2,
+    "sha256": "1ae1e5b084a3512141359534342c2d39f0d3220ef7255d1f6254f55a5f05ad07",
+    "correct": 0,
+    "false": 0,
+    "missed": 0,
+    "ambiguous": 0,
+    "no_exact_score": 2
+  },
+  "matching_rust": {
+    "status": "measured",
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+    "eligible_symbols": 455,
+    "sites": 12,
+    "sha256": "f8a16f2a8fe358f92c042a55c8616cd70489841aa4d397558a22ff8b0f4433a8",
+    "correct": 7,
+    "false": 0,
+    "missed": 5,
+    "ambiguous": 0,
+    "no_exact_score": 5
+  }
+}

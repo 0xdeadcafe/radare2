@@ -13,12 +13,9 @@ e asm.arch=arm
 e asm.bits=32
 e cfg.bigendian=false
 
-# PLT/GOT resolution for ARM32 PIE
-e bin.plt.resolve=true
-
 # Analysis settings
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=true
 
@@ -31,12 +28,12 @@ e zign.minsz=4
 
 # Load uClibc + POSIX type definitions
 # fcntl-arm32.h: ARM32-correct struct stat (120 bytes, 64-bit dev/ino via long long)
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl-arm32.h
-to libc/errno.h
-to libc/signal.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
 
 # Load uClibc-ng ARM32 signatures (Bootlin armv5-eabi 2024.02)
 # 3269 sigs, 76% named: libc, libm, libpthread, librt

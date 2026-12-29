@@ -1,7 +1,8 @@
 # rustc 1.95.0 x86-64 standard library
 #
-# Sysroot zignatures for binaries built with rustup toolchain 1.95.0
-# (commit 59807616e1fa2540724bfbac14d7976d7e4a3860), including hl-node.
+# Optional sysroot pack recorded for Rust 1.95.0 x86_64-unknown-linux-gnu
+# (commit 59807616e1fa2540724bfbac14d7976d7e4a3860). Verify the artifact and
+# toolchain before selecting it; pack load success is not match evidence.
 #
 # Covers prebuilt std/core/alloc and the std-bundled crates. It does not
 # cover generic monomorphizations compiled into the user crate.
@@ -9,12 +10,14 @@
 # Names are rust v0 mangled. Demangle a hit:
 #   echo '_RNvNtCsjrHSEGnQ3l9_3std3env4__var' | llvm-cxxfilt-14
 #
-# z/ ignores relocation masks in r2 6.1.9 and reports nothing. Match with
-# zb from inside an analyzed function (score 1.0 is exact):
-#   s <addr>; af; zb 1
+# Review candidates without renaming: af @ <va>; afij @ <va>; zb 3 @ <va>
+# Verify the inferred function start first. zb can rank a neighboring function
+# at 1.0 if previous analysis covers the requested VA. Retry in a clean session.
+# See docs/rust-rank-variants.md; a score alone is not proof of identity.
 
 e asm.arch=x86
 e asm.bits=64
+e cfg.bigendian=false
 e zign.graph=false
 e zign.mincc=1
 e zign.minsz=8

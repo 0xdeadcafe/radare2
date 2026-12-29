@@ -1,0 +1,63 @@
+{
+  "fit_base": 67108864,
+  "declared_partition_end": 536870912,
+  "image_end": 78905348,
+  "payloads": [
+    {
+      "node": "kernel-1",
+      "fit_offset": 4096,
+      "disk_offset": 67112960,
+      "size": 5648604,
+      "sha256": "4f7f286a2646b6185ac3869542aaa6d32c1e740e8f4b4a5068e50f3a22d724cd"
+    },
+    {
+      "node": "fdt-1",
+      "fit_offset": 5656576,
+      "disk_offset": 72765440,
+      "size": 31935,
+      "sha256": "102a110ef29fd328bc59033c352c464047f22f7374a76b2c5b1e56c6ff0ad781"
+    },
+    {
+      "node": "fdt-mt7986a-bananapi-bpi-r3-emmc",
+      "fit_offset": 5689344,
+      "disk_offset": 72798208,
+      "size": 990,
+      "sha256": "af9b019e694bda0f333c8af0505e89933e84b0b5143f4c1197570e5d59b8a1e1"
+    },
+    {
+      "node": "fdt-mt7986a-bananapi-bpi-r3-nand",
+      "fit_offset": 5693440,
+      "disk_offset": 72802304,
+      "size": 1166,
+      "sha256": "4b07d84929a1f903772827f8b9ea941b9608f94b4cd937b9c7115d22224d3cef"
+    },
+    {
+      "node": "fdt-mt7986a-bananapi-bpi-r3-nor",
+      "fit_offset": 5697536,
+      "disk_offset": 72806400,
+      "size": 1214,
+      "sha256": "d2aa7481f394c1680bd56e740ad827ecf207afaf54084fd273bde119924df483"
+    },
+    {
+      "node": "fdt-mt7986a-bananapi-bpi-r3-sd",
+      "fit_offset": 5701632,
+      "disk_offset": 72810496,
+      "size": 836,
+      "sha256": "5c1a962b8c3d67765bb0860e39fb6458a0af6ce280a0cc0d456942fad9474cae"
+    },
+    {
+      "node": "fdt-mt7986a-bananapi-bpi-r3-respeaker-2mics",
+      "fit_offset": 5705728,
+      "disk_offset": 72814592,
+      "size": 1366,
+      "sha256": "52a63d8252fc7d476d228f5bf7f529df95ac447a5af1dd0ca7fa37825189bbaf"
+    },
+    {
+      "node": "rootfs-1",
+      "fit_offset": 5709824,
+      "disk_offset": 72818688,
+      "size": 5951488,
+      "sha256": "56ac69e2401bd1e024d0a765fa80d4dd8f2feac4f162486ead4fcada6dae8287"
+    }
+  ]
+}

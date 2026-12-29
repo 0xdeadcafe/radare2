@@ -1,10 +1,9 @@
 /*
- * Linux socket types and constants for radare2
+ * Linux socket constants for radare2 (generic Linux numbering; not MIPS)
  *
  * Usage: to types/libc/socket.h
  *
- * Note: sockaddr structs vary by architecture (different padding)
- * These are for x86_64/arm64 (LP64)
+ * For structures, load socket-layout.h plus the validated ABI overlay.
  */
 
 /* Address families */
@@ -166,62 +165,4 @@ enum linux_shut {
     SHUT_RD = 0,
     SHUT_WR = 1,
     SHUT_RDWR = 2
-};
-
-/* Generic socket address - 16 bytes */
-struct sockaddr {
-    short sa_family;
-    char sa_data[14];
-};
-
-/* IPv4 socket address - 16 bytes */
-struct sockaddr_in {
-    short sin_family;
-    short sin_port;
-    int sin_addr;
-    char sin_zero[8];
-};
-
-/* IPv6 socket address - 28 bytes */
-struct sockaddr_in6 {
-    short sin6_family;
-    short sin6_port;
-    int sin6_flowinfo;
-    char sin6_addr[16];
-    int sin6_scope_id;
-};
-
-/* Unix domain socket address - 110 bytes */
-struct sockaddr_un {
-    short sun_family;
-    char sun_path[108];
-};
-
-/* getaddrinfo result linked list */
-struct addrinfo {
-    int              ai_flags;
-    int              ai_family;
-    int              ai_socktype;
-    int              ai_protocol;
-    int              ai_addrlen;
-    struct sockaddr *ai_addr;
-    char            *ai_canonname;
-    struct addrinfo *ai_next;
-};
-
-/* struct iovec - scatter/gather I/O */
-struct iovec {
-    void *iov_base;
-    int   iov_len;
-};
-
-/* struct msghdr - sendmsg/recvmsg */
-struct msghdr {
-    void    *msg_name;
-    int      msg_namelen;
-    struct iovec *msg_iov;
-    int      msg_iovlen;
-    void    *msg_control;
-    int      msg_controllen;
-    int      msg_flags;
 };

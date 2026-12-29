@@ -9,13 +9,13 @@
  */
 
 /* Memory allocation */
-void *malloc(int size);
-void *calloc(int nmemb, int size);
-void *realloc(void *ptr, int size);
+void *malloc(size_t size);
+void *calloc(size_t nmemb, size_t size);
+void *realloc(void *ptr, size_t size);
 void free(void *ptr);
 
 /* String operations */
-int strlen(char *s);
+size_t strlen(const char *s);
 char *strcpy(char *dest, char *src);
 char *strncpy(char *dest, char *src, int n);
 char *strcat(char *dest, char *src);
@@ -34,8 +34,8 @@ char *strerror(int errnum);
 void perror(char *s);
 
 /* Memory operations */
-void *memcpy(void *dest, void *src, int n);
-void *memmove(void *dest, void *src, int n);
+void *memcpy(void *dest, const void *src, size_t n);
+void *memmove(void *dest, const void *src, size_t n);
 void *memset(void *s, int c, int n);
 int memcmp(void *s1, void *s2, int n);
 void *memchr(void *s, int c, int n);
@@ -61,16 +61,17 @@ int glob(char *pattern, int flags, void *errfunc, void *pglob);
 void globfree(void *pglob);
 
 /* File I/O */
-int open(char *pathname, int flags);
+int open(const char *pathname, int flags, ...);
+int openat(int dirfd, const char *pathname, int flags, ...);
 int close(int fd);
-int read(int fd, void *buf, int count);
-int write(int fd, void *buf, int count);
-long lseek(int fd, long offset, int whence);
+ssize_t read(int fd, void *buf, size_t count);
+ssize_t write(int fd, const void *buf, size_t count);
+/* lseek and mmap use an ABI-dependent off_t; see glibc-lp64-io.h. */
 int dup(int oldfd);
 int dup2(int oldfd, int newfd);
 int pipe(void *pipefd);
-int fcntl(int fd, int cmd);
-int ioctl(int fd, int request);
+int fcntl(int fd, int cmd, ...);
+/* ioctl request type differs across libc families; see glibc-lp64-io.h. */
 
 /* Standard I/O */
 void *fopen(char *pathname, char *mode);
@@ -96,18 +97,18 @@ int puts(char *s);
 int ungetc(int c, void *stream);
 
 /* Formatted I/O */
-int printf(char *format);
-int fprintf(void *stream, char *format);
-int sprintf(char *str, char *format);
-int snprintf(char *str, int size, char *format);
-int scanf(char *format);
-int fscanf(void *stream, char *format);
-int sscanf(char *str, char *format);
+int printf(const char *format, ...);
+int fprintf(void *stream, const char *format, ...);
+int sprintf(char *str, const char *format, ...);
+int snprintf(char *str, size_t size, const char *format, ...);
+int scanf(const char *format, ...);
+int fscanf(void *stream, const char *format, ...);
+int sscanf(const char *str, const char *format, ...);
 int vprintf(char *format, void *ap);
 int vfprintf(void *stream, char *format, void *ap);
 int vsprintf(char *str, char *format, void *ap);
 int vsnprintf(char *str, int size, char *format, void *ap);
-int dprintf(int fd, char *format);
+int dprintf(int fd, const char *format, ...);
 void *popen(char *command, char *type);
 int pclose(void *stream);
 
@@ -137,22 +138,23 @@ int setsid(void);
 int prctl(int option, long arg2, long arg3, long arg4, long arg5);
 
 /* Memory mapping */
-void *mmap(void *addr, int length, int prot, int flags, int fd, long offset);
-int munmap(void *addr, int length);
-int mprotect(void *addr, int len, int prot);
+int munmap(void *addr, size_t length);
+int mprotect(void *addr, size_t len, int prot);
 
 /* Socket operations */
 int socket(int domain, int type, int protocol);
-int bind(int sockfd, void *addr, int addrlen);
+/* Linux socklen_t is unsigned int; the address storage is struct sockaddr. */
+struct sockaddr;
+int bind(int sockfd, const struct sockaddr *addr, unsigned int addrlen);
 int listen(int sockfd, int backlog);
-int accept(int sockfd, void *addr, void *addrlen);
-int connect(int sockfd, void *addr, int addrlen);
-int send(int sockfd, void *buf, int len, int flags);
-int recv(int sockfd, void *buf, int len, int flags);
-int sendto(int sockfd, void *buf, int len, int flags, void *dest_addr, int addrlen);
-int recvfrom(int sockfd, void *buf, int len, int flags, void *src_addr, void *addrlen);
-int setsockopt(int sockfd, int level, int optname, void *optval, int optlen);
-int getsockopt(int sockfd, int level, int optname, void *optval, void *optlen);
+int accept(int sockfd, struct sockaddr *addr, unsigned int *addrlen);
+int connect(int sockfd, const struct sockaddr *addr, unsigned int addrlen);
+ssize_t send(int sockfd, const void *buf, size_t len, int flags);
+ssize_t recv(int sockfd, void *buf, size_t len, int flags);
+ssize_t sendto(int sockfd, const void *buf, size_t len, int flags, const struct sockaddr *dest_addr, unsigned int addrlen);
+ssize_t recvfrom(int sockfd, void *buf, size_t len, int flags, struct sockaddr *src_addr, unsigned int *addrlen);
+int setsockopt(int sockfd, int level, int optname, const void *optval, unsigned int optlen);
+int getsockopt(int sockfd, int level, int optname, void *optval, unsigned int *optlen);
 int shutdown(int sockfd, int how);
 int getaddrinfo(char *node, char *service, void *hints, void *res);
 void freeaddrinfo(void *res);

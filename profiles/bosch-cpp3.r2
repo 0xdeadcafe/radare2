@@ -25,7 +25,7 @@ e cfg.bigendian=false
 # =============================================================================
 # Statically linked — no PLT/GOT, no dynamic section
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e anal.datarefs=true
 
@@ -39,11 +39,11 @@ e bin.demangle=true
 # =============================================================================
 # Type definitions
 # =============================================================================
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl-arm32.h
-to libc/errno.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/errno.h
 
 # =============================================================================
 # Memory map notes
@@ -59,8 +59,8 @@ to libc/errno.h
 # =============================================================================
 # Crypto/protocol scan
 # =============================================================================
-/m /root/.local/share/radare2/magic/crypto_tables.magic
-/m /root/.local/share/radare2/magic/proto_fingerprint.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/crypto_tables.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/proto_fingerprint.magic
 
 # =============================================================================
 # Display

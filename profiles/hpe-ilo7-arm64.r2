@@ -13,10 +13,9 @@
 # PLT→GOT note (AArch64 PIE):
 #   restserver has 1481 imports. r2's aa may miss PLT stub naming on binaries
 #   this large. load_profile() in aether_r2profile.py handles this:
-#     1. e bin.plt.resolve=true  (pre-load flag set below)
-#     2. aa   (basic analysis)
-#     3. aaef (explicit PLT rename pass — fast even on 12.5 MB)
-#     4. resolve_aarch64_plt(r2)  (iij ground-truth force-rename for any missed stubs)
+#     1. aa   (basic analysis)
+#     2. aaef (explicit PLT rename pass — fast even on 12.5 MB)
+#     3. resolve_aarch64_plt(r2)  (iij ground-truth force-rename for any missed stubs)
 #   After this: axtj @ sym.imp.system returns callers correctly.
 #   Fallback for persistent failures: /ad bl <plt_addr> scan via get_xrefs().
 #
@@ -33,20 +32,18 @@ e asm.arch=arm
 e asm.bits=64
 e cfg.bigendian=false
 
-# PLT→GOT: must be set BEFORE analysis runs (bin.plt.resolve affects ELF loader)
-e bin.plt.resolve=true
 e anal.jmp.indir=true    ; # follow BR Xn indirect branches (PLT stub pattern)
 e anal.calls=true
 
 # ── Analysis tuning ───────────────────────────────────────────────────────────
 e anal.hasnext=true
-e anal.jmp.tbl=true      ; # C++ vtable dispatch tables in restserver
+e anal.jmptbl=true      ; # C++ vtable dispatch tables in restserver
 e anal.strings=true
 e anal.datarefs=true
 e anal.limits=false      ; # do NOT limit analysis — binary is large by design
 # C++ demangling — restserver is compiled with Clang, Itanium ABI
 e bin.demangle=true
-e anal.cpp.abi=itanium
+e anal.cxxabi=itanium
 
 # ── Zignature settings ────────────────────────────────────────────────────────
 e zign.graph=true
@@ -61,12 +58,12 @@ e asm.comments=true
 e asm.cmt.col=60
 
 # ── Type definitions ──────────────────────────────────────────────────────────
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl.h
-to libc/errno.h
-to libc/signal.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
 
 # HPE iLO 7 types: Redfish DataProvider vtable layout, drvsec structs
 # TODO: generate types/hpe/ilo7_redfish_structs.h from r2ghidra pdg of restserver.
@@ -74,8 +71,8 @@ to libc/signal.h
 # to hpe/ilo7_redfish_structs.h
 
 # ── Magic scans ───────────────────────────────────────────────────────────────
-/m /root/.local/share/radare2/magic/crypto_tables.magic
-/m /root/.local/share/radare2/magic/proto_fingerprint.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/crypto_tables.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/proto_fingerprint.magic
 
 # ── Known primitives (from 2026-04-27 session, Finding: MULTIPLE_bec0b91a) ───
 #
@@ -134,7 +131,7 @@ to libc/signal.h
 #   pf 8*p @ <vtable_addr>               ; dump vtable as 8 function pointers
 
 echo "HPE iLO 7 AArch64 profile loaded."
-echo "PLT: e bin.plt.resolve=true set. Run aa + aaef, then aarch64_plt_xref.py."
+echo "PLT: inspect import names and addresses with iij after analysis."
 echo "WARNING: DO NOT run aaa on restserver (12.5 MB C++) — use aa + aaef + targeted analysis."
 echo "P1 target: drvsec_execute_cmd — trace cert import argument to execve."
 echo "Refs: MULTIPLE_bec0b91a_1.md, AUTH_BYPASS_libweb_ip_session_supermicro.md"

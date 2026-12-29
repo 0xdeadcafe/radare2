@@ -21,7 +21,7 @@ e cfg.bigendian=false
 # PE analysis settings
 e bin.demangle=true
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 
 # C++ demangling for Qt5/MSVC mangled names
@@ -31,18 +31,16 @@ e asm.demangle=true
 # Zignature settings
 e zign.graph=true
 e zign.refs=true
-e zign.min=16
 # Lower matching thresholds — default mincc=10 kills simple functions (1-3 BBs)
 e zign.mincc=1
 e zign.minsz=4
 
 # Load DJI Windows type definitions
-e dir.types=~/.local/share/radare2/types
-to dji/dji-assistant-win32.h
+to \~/.local/share/radare2/types/dji/dji-assistant-win32.h
 
 # Load Windows base types (structs, functions)
-to windows/structs.h
-to windows/functions.h
+to \~/.local/share/radare2/types/windows/structs.h
+to \~/.local/share/radare2/types/windows/functions.h
 
 # Load named function signatures (DJIDevice.dll + DJIUavService.dll)
 zo dji/DJIDevice.zsig

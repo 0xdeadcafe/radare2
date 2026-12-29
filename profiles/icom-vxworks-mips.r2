@@ -12,8 +12,6 @@ e cfg.bigendian=true
 # Key functions: rsap2_method_shell=0x8051ff9c, rsap2_send_notify=0x80495200
 
 # Type definitions
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/signal.h
-to vxworks/vxworks.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/signal.h
+to \~/.local/share/radare2/types/vxworks/vxworks.h

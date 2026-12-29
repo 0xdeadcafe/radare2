@@ -56,8 +56,7 @@ e cfg.bigendian=true
 e anal.hasnext=true
 
 # MIPS jump table analysis (IOS CLI parser uses massive switch dispatch)
-e anal.jmp.tbl=true
-e anal.jmp.after=true
+e anal.jmptbl=true
 
 # String analysis — IOS embeds format strings and error messages inline
 e anal.strings=true
@@ -77,8 +76,8 @@ e anal.imports=false
 # Set to 0 and let r2 detect per-function if needed.
 e anal.gp=0
 
-# Increase analysis limits for large binary (~110 MB .text)
-e anal.maxreflines=32768
+# Limit reference lines displayed by the disassembler (not analysis depth).
+e asm.lines.maxref=32768
 
 # =============================================================================
 # IOS Memory Map Annotations
@@ -87,11 +86,11 @@ e anal.maxreflines=32768
 # KSEG0 = physical 0x01000000 | 0x80000000 (cached, unmapped)
 # KSEG1 = physical 0x01000000 | 0xA0000000 (uncached, unmapped — MMIO)
 
-# Flag the major regions for navigation
-f map.text    = 0x81000000
-f map.rodata  = 0x84F58000
-f map.data    = 0x86981C70
-f map.bss     = 0x877CDB80
+# Historical examples only; verify mapping for the exact build before labeling.
+# f map.text    = 0x81000000
+# f map.rodata  = 0x84F58000
+# f map.data    = 0x86981C70
+# f map.bss     = 0x877CDB80
 
 # =============================================================================
 # IOS-specific function signatures
@@ -197,7 +196,6 @@ f map.bss     = 0x877CDB80
 # =============================================================================
 e zign.graph=true
 e zign.refs=true
-e zign.minscore=0.70
 # Lower matching thresholds — default mincc=10 kills simple functions (1-3 BBs)
 e zign.mincc=1
 e zign.minsz=4
@@ -257,8 +255,6 @@ e asm.size=true
 # Show bytes — useful for MIPS instruction pattern matching
 e asm.bytes=true
 e asm.nbytes=4
-# Don't truncate long strings
-e str.limit=256
 
 # =============================================================================
 # Workflow reminders (comments only, not executed)

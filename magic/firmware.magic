@@ -91,6 +91,8 @@
 
 # LZ4 frame format - not always detected by r2
 0	string		\x04\x22\x4D\x18	LZ4 compressed data (frame format)
+# Older kernel wrappers use the legacy stream magic, not a modern frame.
+0	lelong		0x184c2102	LZ4 compressed data (legacy stream candidate)
 
 # =============================================================================
 # Cisco IOS Firmware Formats
@@ -125,11 +127,10 @@
 0	string	\x5d\x00\x08	LZMA compressed data (standalone, props=0x5d dict=8MB)
 
 # =============================================================================
-# U-Boot FIT (Flattened Image Tree) — itb format
-# Magic: D0 0D FE ED  (big endian device tree blob)
-# Used for: kernel+initrd+dtb combined images, verified boot
+# Flattened Device Tree (FDT / DTB); U-Boot FIT uses the same magic.
+# Confirm a FIT by inspecting the tree (notably the /images node).
 # =============================================================================
-0	belong	0xD00DFEED	U-Boot FIT image (Flattened Device Tree / itb)
+0	belong	0xD00DFEED	Flattened Device Tree blob (DTB or U-Boot FIT candidate)
 >4	belong	x		\b, totalsize: %u bytes
 
 # =============================================================================
@@ -150,13 +151,8 @@
 0	string	HIMAX		HIMAX MCU/camera firmware image
 >5	byte	x		\b, type=0x%02x
 
-# =============================================================================
-# OpenWrt sysupgrade image (sysupgrade.tar)
-# Contains kernel + rootfs in tar format with metadata
-# Detectable by "sysupgrade-tar\n" in tar comment
-# =============================================================================
-0	string	sysupgrade-tar	OpenWrt sysupgrade tar image
-0	string	SYSUPGRADE	OpenWrt sysupgrade metadata
+# OpenWrt sysupgrade tar is identified from bounded archive members, not a
+# byte-zero filename prefix. See docs/firmware-recognition-check.md.
 
 # =============================================================================
 # Linksys firmware (E-series, WRT series)

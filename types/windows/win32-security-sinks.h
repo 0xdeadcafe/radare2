@@ -64,14 +64,8 @@ long LoadLibraryW(void *lpLibFileName);
 long LoadLibraryExA(char *lpLibFileName, long hFile, int dwFlags);
 long LoadLibraryExW(void *lpLibFileName, long hFile, int dwFlags);
 
-/* SINK: classic code injection primitives */
-int WriteProcessMemory(long hProcess, void *lpBaseAddress, void *lpBuffer, long nSize, void *lpNumberOfBytesWritten);
+/* Memory API declarations are in windows/functions.h, loaded by the profiles. */
 long CreateRemoteThread(long hProcess, void *lpThreadAttributes, long dwStackSize, void *lpStartAddress, void *lpParameter, int dwCreationFlags, void *lpThreadId);
-void *VirtualAllocEx(long hProcess, void *lpAddress, long dwSize, int flAllocationType, int flProtect);
-
-/* SINK: RWX mapping -- direct shellcode host */
-void *VirtualAlloc(void *lpAddress, long dwSize, int flAllocationType, int flProtect);
-int VirtualProtect(void *lpAddress, long dwSize, int flNewProtect, void *lpflOldProtect);
 
 /* SINK: global hook -- keylogger / injection */
 long SetWindowsHookExA(int idHook, void *lpfn, long hmod, int dwThreadId);

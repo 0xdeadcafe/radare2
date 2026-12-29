@@ -15,7 +15,7 @@ e asm.bits=32
 e cfg.bigendian=true
 
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=true
 
@@ -26,13 +26,11 @@ e zign.mincc=1
 e zign.minsz=4
 
 # Type definitions
-e dir.types=/root/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl.h
-to libc/errno.h
-to libc/signal.h
-to juniper/srx_httpd_gk.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/fcntl.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
+to \~/.local/share/radare2/types/juniper/srx_httpd_gk.h
 
 e asm.describe=true
 e asm.comments=true

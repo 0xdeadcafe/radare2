@@ -1,39 +1,51 @@
 # Format Definitions
 
 Structure definitions for parsing firmware headers with r2's `pf` command.
-Installed to `~/.local/share/radare2/format/` by `skel/install.sh`.
+Available under `~/.local/share/radare2/format/` in a standalone checkout.
 
 ## Usage
 
 ```r2
 # Load all format definitions
-. ~/.local/share/radare2/format/firmware.pf
+. \~/.local/share/radare2/format/firmware.pf
 
-# Parse header at current offset
-pf.uimage_header
-
-# Parse at specific offset
-pf.uimage_header @ 0x1000
+# Parse a header at a file offset, without changing the session endianness
+pf.uimage_header @ 0x1000 @e:cfg.bigendian=false
 
 # List all loaded formats
 pf.
 ```
 
+### Endian selection
+
+On Radare2 6.2.7, `@e:cfg.bigendian=...` changes the setting for one print
+command and restores it afterwards. The `pf` format character `e` *flips* that
+baseline; it does not set big-endian unconditionally.
+
+| Template | Scoped value |
+| --- | --- |
+| `uimage_header`, `seama_header`, `ubi_ec_header`, `fit_header` (leading `e`, big-endian data) | `@e:cfg.bigendian=false` |
+| LE templates with no flip, including TRX, SquashFS v4, Android and vendor boot | `@e:cfg.bigendian=false` |
+| JFFS2 node or dirent (no flip) | `false` for LE magic bytes `85 19`, `true` for BE bytes `19 85` |
+| ASCII-only formats such as CPIO newc | No endian setting needed |
+
+Scope data-header decoding separately from code analysis. The
+[synthetic smoke test](../docs/firmware-smoke-test.md) checks asymmetric fields
+and file offsets for every toggling format plus LE and BE controls, starting
+from both ambient modes. It does not certify the remaining vendor layouts.
+
 ## Quick Triage Workflow
 
 ```r2
 # 1. Identify the format via magic scan
-/m ~/.local/share/radare2/magic/firmware.magic
+/m $(%HOME)/.local/share/radare2/magic/firmware.magic
 s hit0_0
 
 # 2. Load all formats
-. ~/.local/share/radare2/format/firmware.pf
+. \~/.local/share/radare2/format/firmware.pf
 
-# 3. Parse the header
-pf.uimage_header        # if U-Boot
-pf.dji_imah_header      # if DJI IM*H
-pf.dji_xv4_header       # if DJI xV4 container
-pf.amba_part_header     # if Ambarella partition
+# 3. For example, parse a legacy U-Boot header at the current offset
+pf.uimage_header @e:cfg.bigendian=false
 ```
 
 ## Available Formats
@@ -44,12 +56,20 @@ pf.amba_part_header     # if Ambarella partition
 |--------|-------|------|-------------|
 | `pf.uimage_header` | 0x27051956 | 64 B | U-Boot image header (big-endian) |
 | `pf.trx_header` | "HDR0" | 28 B | Broadcom TRX firmware |
-| `pf.seama_header` | 0x5EA3A417 | 16 B | SEAMA firmware |
-| `pf.squashfs_super` | "hsqs"/"sqsh" | 96 B | SquashFS v4 superblock |
+| `pf.seama_header` | 0x5EA3A417 | 12 B | SEAMA fixed prefix (BE); an image entity's 16 B digest follows |
+| `pf.squashfs_super` | "hsqs" | 96 B | SquashFS v4 LE superblock; legacy `sqsh` layout not verified |
 | `pf.ubi_ec_header` | "UBI#" | 64 B | UBI erase counter (big-endian) |
 | `pf.jffs2_node` | 0x1985 | 12 B | JFFS2 node header |
-| `pf.cpio_newc` | "070701" | 110 B | CPIO newc format (ASCII) |
-| `pf.android_boot` | "ANDROID!" | ~1.6 KB | Android boot image v0 |
+| `pf.cpio_newc` | `070701` / `070702` | 110 B | CPIO newc/CRC ASCII header, including `check` at +102 |
+| `pf.android_boot` | "ANDROID!" | 1632 B | Android boot v0 (LE, legacy name) |
+| `pf.android_boot_v1` | "ANDROID!" | 1648 B | Android boot v1 (LE) |
+| `pf.android_boot_v2` | "ANDROID!" | 1660 B | Android boot v2 (LE) |
+| `pf.android_boot_v3` | "ANDROID!" | 1580 B | Android boot v3 (LE) |
+| `pf.android_boot_v4` | "ANDROID!" | 1584 B | Android boot v4 (LE) |
+| `pf.android_vendor_boot_v3` | "VNDRBOOT" | 2112 B | Android vendor boot v3 (LE) |
+| `pf.android_vendor_boot_v4` | "VNDRBOOT" | 2128 B | Android vendor boot v4 (LE) |
+| `pf.android_vendor_ramdisk_entry_v4` | — | 108 B | One vendor ramdisk table entry (LE) |
+| `pf.fit_header` | 0xD00DFEED | 40 B | FDT v17 header (BE); shared by DTB and FIT |
 
 ### DJI xV4 Container
 
@@ -105,6 +125,69 @@ pf.dji_imah_header @ 0
 | `pf.dji_mvfc_header` | Mavic FC encrypted container (41 B) |
 | `pf.dji_flyc_param` | FlyC parameter table entry (hash + type + name) |
 | `pf.dji_key_info` | DJI encryption key info block |
+
+## Selecting an Android boot layout
+
+Open with `r2 -NN -n boot.img` to use file offsets. Confirm the first eight
+bytes are `ANDROID!` and the file contains at least `0x2c` bytes. Set
+`e cfg.bigendian=false` and read `pv4 @ 0x28`. Then load `firmware.pf` and use
+the matching layout above, after checking the file is at least that header
+size. Use `. \~/.local/share/radare2/format/firmware.pf` to load the formats
+from the default corpus location. Do not guess a layout for an unknown version.
+`VNDRBOOT` uses the vendor boot layouts below instead. Header sizes exclude
+padding. Android boot v3/v4 use 4096-byte pages; for raw file positions the
+kernel starts at `4096`, and the ramdisk starts at `4096 + align_up(kernel_size, 4096)`.
+Check both spans against the file length before printing data. Radare2 6.2.7's
+built-in loader presents incorrect section offsets for the v3/v4 fixtures;
+use raw mode until the [native mapping check](../docs/firmware-smoke-test.md#checking-native-android-mapping)
+passes on the version being used. Named fields do not validate signatures.
+
+## Selecting an Android vendor_boot layout
+
+Open in raw mode (`r2 -NN -n vendor_boot.img`), confirm `VNDRBOOT` and at least
+12 bytes, set `e cfg.bigendian=false`, and read `pv4 @ 0x08`. Select the v3 or
+v4 header format only after confirming the file contains the full header.
+V3 has no ramdisk table. The page size comes from this header, not `boot.img`.
+
+For v4, use the following file offsets, where `align_up(n)` rounds *each* size
+up to the header's `page_size`:
+
+```text
+ramdisk_base = align_up(header_size)
+dtb_base     = ramdisk_base + align_up(vendor_ramdisk_size)
+table_base   = dtb_base + align_up(dtb_size)
+entry_i      = table_base + i * vendor_ramdisk_table_entry_size
+fragment_i   = ramdisk_base + ramdisk_offset   # offset from entry i
+```
+
+`kernel_addr`, `ramdisk_addr`, `tags_addr`, and `dtb_addr` are load addresses,
+not file offsets. Before printing entries, check the header size matches the
+version, the page size is valid and nonzero, each computed span fits the file,
+and the count and stride fit the declared table. The supplied entry template
+expects a 108-byte stride. A fragment's offset and length must stay in the
+vendor ramdisk section. `board_id` contains vendor-defined words; the format
+does not interpret them. See AOSP's
+[`unpack_bootimg.py`](https://android.googlesource.com/platform/system/tools/mkbootimg/+/refs/heads/main/unpack_bootimg.py)
+for the section layout and the [synthetic fixture](../docs/firmware-smoke-test.md)
+for a worked comparison of table and fragment offsets. The [real vendor_boot
+and FIT check](../docs/nested-firmware-release-check.md) distinguishes declared
+container lengths, inner payload offsets, and compression evidence.
+
+## FIT external data
+
+For standalone FIT files, the [external-data check](../docs/fit-external-data-check.md)
+verifies that `data-offset` is relative to the aligned FDT end, while
+`data-position` is relative to the FIT start. Neither offset comes from a load
+address, and the FDT tree size need not equal the file size.
+
+## zlib memory structures
+
+Load `. \~/.local/share/radare2/format/zlib.pf` and use `pf.z_stream_lp64` /
+`pf.gz_header_lp64` on verified x86-64 Linux targets, or the `_ilp32` versions
+on i386 Linux. These formats describe in-memory, little-endian structures, not
+file headers. See the [compiler-oracle check](../docs/zlib-abi-smoke-test.md).
+Native zlib-ng has a different stream layout: use `pf.zng_stream_lp64` only
+for the verified [Linux x86-64 native API](../docs/zlib-ng-abi-check.md).
 
 ## Format String Syntax
 

@@ -27,14 +27,13 @@ e cfg.bigendian=false
 
 # Thumb PIE — enable Thumb mode and indirect branch resolution
 ahb 16
-e bin.plt.resolve=true
 e anal.jmp.indir=true
 
 # =============================================================================
 # Analysis settings
 # =============================================================================
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e anal.datarefs=true
 e bin.demangle=true
@@ -52,12 +51,12 @@ zo musl/armhf/musl-libc.zsig
 # =============================================================================
 # Type definitions
 # =============================================================================
-e dir.types=~/.local/share/radare2/types
-to musl/functions.h
-to musl/functions-zsig.h
-to libc/socket.h
-to libc/fcntl-arm32.h
-to libc/errno.h
+to \~/.local/share/radare2/types/musl/functions.h
+to \~/.local/share/radare2/types/musl/functions-zsig.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/errno.h
 
 # =============================================================================
 # Attack surface notes
@@ -93,8 +92,8 @@ to libc/errno.h
 # =============================================================================
 # Crypto/protocol scan
 # =============================================================================
-/m /root/.local/share/radare2/magic/crypto_tables.magic
-/m /root/.local/share/radare2/magic/proto_fingerprint.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/crypto_tables.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/proto_fingerprint.magic
 
 # =============================================================================
 # Display

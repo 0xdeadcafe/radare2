@@ -20,7 +20,7 @@ e asm.bits=64
 e cfg.bigendian=false
 
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=false   # Go names are already human-readable
 
@@ -30,10 +30,10 @@ e zign.mincc=1
 e zign.minsz=4
 
 # Load Go runtime types
-e dir.types=~/.local/share/radare2/types
-to go/runtime.h
+to \~/.local/share/radare2/types/go/runtime.h
 
-# Load Go stdlib signatures (Go 1.23, 87% named)
+# Optional Go 1.23 candidate pack; clean reload is not recognition evidence.
+# Confirm the Go build version and function start before interpreting scores.
 zo go/amd64/go1.23-stdlib.zsig
 
 # Visual settings
@@ -44,7 +44,7 @@ e asm.var=true
 
 # After loading:
 #   aa       -- full analysis (recovers Go function names from pclntab)
-#   z/       -- apply stdlib signatures (finds more funcs in stripped builds)
+#   afij @ <va>; zb 3 @ <va> -- verify start and review candidates without renaming
 #   axt sym.runtime.newproc  -- all goroutine launches
 #   axt sym.runtime.gopanic  -- all panic sites
 #   tsc go_g -- inspect goroutine descriptor layout at runtime.allgs

@@ -16,7 +16,7 @@ ahb 16
 
 # Analysis settings optimized for embedded firmware
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.jmp.indir=true
 e anal.datarefs=true
 e anal.strings=true
@@ -32,11 +32,11 @@ e zign.minsz=4
 # s 0x08020000
 
 # Load DJI format definitions
-. /root/.local/share/radare2/format/firmware.pf
+. \~/.local/share/radare2/format/firmware.pf
 
 
 # Load DJI magic signatures  
-/m /root/.local/share/radare2/magic/firmware.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/firmware.magic
 
 # zsigs: FreeRTOS RTOS kernel (CM4 port) + Newlib bare-metal libc
 # These name vTaskDelay, xQueueCreate, pvPortMalloc, xTimerCreate, etc.
@@ -53,9 +53,8 @@ zo embedded/arm-none-eabi/newlib-libm-v7em.zsig
 # . ~/.local/share/radare2/symbols/dji/flyc/P3X_V01.07.0060.r2
 
 # Type definitions (newlib bare-metal — no POSIX socket layer on STM32)
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to embedded/arm-none-eabi/cortex-m.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/embedded/arm-none-eabi/cortex-m.h
 
 # Visual settings for firmware analysis
 e asm.describe=true

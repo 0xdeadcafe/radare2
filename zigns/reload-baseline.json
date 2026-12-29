@@ -1,0 +1,193 @@
+{
+  "radare2": "radare2 6.2.7 +41149 abi:214 @ linux-x86_64",
+  "packs": {
+    "android/arm64-v8a/ndk-r27c.zsig": {
+      "sha256": "80c291cf8965dc3e6da7236689ee3a9b42f073f3bc3644c2c785b059c60414b6",
+      "expected": 9063
+    },
+    "android/armeabi-v7a/ndk-r27c.zsig": {
+      "sha256": "6a27ebcbbe51fe74ee4251657da231f36cf8999169b37c0ae28e1eb1fa3a978d",
+      "expected": 7158
+    },
+    "android/x86/ndk-r27c.zsig": {
+      "sha256": "084e863c4de11d30c22926d148ecf749ba78da32729cb2947eddd15e5ad59829",
+      "expected": 4779
+    },
+    "android/x86_64/ndk-r27c.zsig": {
+      "sha256": "4a4540baf63192da63aa5baa90e3b8308b98430e68c8f7b80ab9104eda48b13a",
+      "expected": 5637
+    },
+    "cisco-ios/ppc32/ios-12.3-pagent-c1700.zsig": {
+      "sha256": "a60b258ac3b58afe2217f3fdb3f847f1b18127635ab102647007d1c5b392ef74",
+      "expected": 9402
+    },
+    "debian/amd64/libc6.zsig": {
+      "sha256": "974b84ba1c0c0fa479b5dae524423f22bc11b5fcf8cb95c4199cd0f8873b2f33",
+      "expected": 5126
+    },
+    "debian/amd64/libprotobuf.zsig": {
+      "sha256": "e62833afa4ad66b68422f90a2f7c90d03217bb37514ab87874f87f0ced2bef62",
+      "expected": 1721
+    },
+    "debian/amd64/zlib-jammy-2ubuntu9.2-pilot.sdb": {
+      "sha256": "82af691d2a1f8c3827276c861a56db0e643bd1de98153f57cb883635d7a92c2b",
+      "expected": 5
+    },
+    "debian/amd64/zlib.zsig": {
+      "sha256": "424edf3d9929b1bcbd3bcaa66c27246d4c232223d0de171ade3ba3169fc8175c",
+      "expected": 125
+    },
+    "debian/arm64/libcrypto-static.sdb": {
+      "sha256": "cfe256b3883fc3380124e5da82fc7aba4ada0364eea79f28fa8b59e774d00d82",
+      "expected": 63912
+    },
+    "debian/arm64/libprotobuf.sdb": {
+      "sha256": "93174cf7666cad5b1e412a48f01b5003334f5477803c9bc7794b41287503e54a",
+      "expected": 48821
+    },
+    "debian/arm64/zlib.zsig": {
+      "sha256": "2493f85462ab51fd4d8b219bfc1e5d7fdad5f53e00ededa2ae2425b0da7c8374",
+      "expected": 430
+    },
+    "debian/armhf/libprotobuf.sdb": {
+      "sha256": "643f0251c0ab21187ce43cdab07452db0bf03a9b7d8cad0d2de83d701b63a756",
+      "expected": 14186
+    },
+    "debian/i386/libprotobuf.sdb": {
+      "sha256": "ae3c511c28cdd3cbc3e237b7679e2192be343e6155a58a3ca4193a84395827d0",
+      "expected": 17408
+    },
+    "embedded/arm-none-eabi/freertos-cm0.zsig": {
+      "sha256": "dc25f968e04b17aa7798ca32900610c621556465f371e4b24e1a0928fb291c39",
+      "expected": 322
+    },
+    "embedded/arm-none-eabi/freertos-cm4.zsig": {
+      "sha256": "f9acca31108f132a2a3ddd1518a93e7ae3656a3dacd07cebb63fc1bac01e7b08",
+      "expected": 336
+    },
+    "embedded/arm-none-eabi/newlib-v7m.zsig": {
+      "sha256": "d5432ac81201828ca9fe28c340c5b6058cfda90acfaacfa6d890d95645714511",
+      "expected": 1718
+    },
+    "go/amd64/go1.23-stdlib.zsig": {
+      "sha256": "b498de7168d3d41b8b65f6f38b89a028b477be4666780708da32cd0b05d0d231",
+      "expected": 3450
+    },
+    "go/arm64/go1.23-stdlib.zsig": {
+      "sha256": "b267b23b07b8bcf67d4173040bd418b2f98ba0df5bc0401fb2ed14a4d573747a",
+      "expected": 7364
+    },
+    "go/x86/go1.23-stdlib.zsig": {
+      "sha256": "b153f534e87f82b10d06fde6dfab69478e13bd153c19ef1a398363e1b4d636d3",
+      "expected": 3256
+    },
+    "macos/arm64/libSystem.zsig": {
+      "sha256": "8ccd276cb1e40ddc35f7398143580c66215074076fdec0dc30af3b2bfa5fedb5",
+      "expected": 1855
+    },
+    "macos/arm64/libm.zsig": {
+      "sha256": "78e9b4a794a6f5428f5893a531b989b1cd1fca00ddc9261cdbc6449adf267a59",
+      "expected": 841
+    },
+    "macos/x86_64/libm.zsig": {
+      "sha256": "8d40cbb2b9f993616cd616ac835ccb6624f891ee7fba9912189f7e13dcb1778a",
+      "expected": 715
+    },
+    "musl/aarch64/musl-libc.zsig": {
+      "sha256": "308970fcddf1fc232a92f8e9b26b0a503ce5a0d03831e85539f960af64df13d0",
+      "expected": 7985
+    },
+    "musl/armhf/musl-libc.zsig": {
+      "sha256": "02fe34efe1db274ce388bf5389e524424dd531d837ffbe3465f2118285245fd3",
+      "expected": 2764
+    },
+    "musl/armv7/musl-libc.zsig": {
+      "sha256": "a9a523313cee76612fc9eb1a05e4152212b696164173be2757ce73c14cdf0489",
+      "expected": 2616
+    },
+    "musl/ppc64le/musl-libc.zsig": {
+      "sha256": "56733081c3f3c7c15233f2ead500b09ff078808986bbc3819766bad0ccfeca53",
+      "expected": 3422
+    },
+    "musl/riscv64/musl-libc.zsig": {
+      "sha256": "dfbf973be7e1f7685d680a4d0a0da9aaedcc70b496ce0baac84bca084620c07d",
+      "expected": 1836
+    },
+    "musl/s390x/musl-libc.zsig": {
+      "sha256": "52f9c18e771855ef43d05cd23699f21224122392b574f2231b3aa18f3e10eeed",
+      "expected": 2869
+    },
+    "musl/x86/musl-libc.zsig": {
+      "sha256": "77f58c845cc09858cd7bd6c1874340fada3dea5a14f0a0fcb0842ce254a13ebd",
+      "expected": 3039
+    },
+    "musl/x86_64/musl-libc.zsig": {
+      "sha256": "05069ed60706250d9d0751f4d7521f6be0fbedb52adad040015a3917985d614f",
+      "expected": 2092
+    },
+    "openwrt/mips64_octeonplus/musl-libc.zsig": {
+      "sha256": "190981b90c6ff7e03b5101f4347438aee610b74abff9d12c24dbd4a07c9e891c",
+      "expected": 1870
+    },
+    "openwrt/mips_24kc/musl-libc.zsig": {
+      "sha256": "f2988a34e9dab52c07a85787d88f77e3583e165719c1568319a05ac17f372b2a",
+      "expected": 1929
+    },
+    "openwrt/mipsel_24kc/musl-libc.zsig": {
+      "sha256": "081a9d6e7cb47419c04f9bda83cda1bac550257da4990999c1aed5fba5521813",
+      "expected": 1929
+    },
+    "rust/amd64/rustc-1.95.0.zsig": {
+      "sha256": "dd895c1103fca5c0c7fa94a530a4abe2a6dbf0591faf3e9958e6e2922bc5b5fb",
+      "expected": 3188
+    },
+    "uclibc/arm32/uclibc-libc.zsig": {
+      "sha256": "f7475418c3d400556aa3dfcb04bd48cd65026d533db0b7260403b3402fa2513a",
+      "expected": 3269
+    },
+    "uclibc/arm64/uclibc-libc.zsig": {
+      "sha256": "ef517c8df85e02948767c8800b81db204725c32d258a997df435ebb0d7746d9f",
+      "expected": 6796
+    },
+    "uclibc/mips32/uclibc-libc.zsig": {
+      "sha256": "696f740ba1aeb1496dae9e62b29be849d363be6123f184b5078d364a32871ea0",
+      "expected": 2677
+    },
+    "uclibc/mips64-n32/uclibc-libc.zsig": {
+      "sha256": "c9170f5eeb8f3b34d9c3a6356b0051e9fc09968dc6522ef5fdd32eae2dee9c40",
+      "expected": 2194
+    },
+    "uclibc/mips64/uclibc-libc.zsig": {
+      "sha256": "2eae0a949297229c2c08f4aeb70083daf37829b4a804f636a93cd0fe7eed82cf",
+      "expected": 2077
+    },
+    "vxworks/x86_64/vxworks7-libz.zsig": {
+      "sha256": "8c1534dd9b02e1a679f1c34fc4e1309cbd415de60ee4343409e38a4619debf53",
+      "expected": 151
+    },
+    "windows/arm64/vs2019-msvcp140.zsig": {
+      "sha256": "71328353b655cbf139c83e43c159640174f7fe8ea03e48e6b02c5c1cb2002be7",
+      "expected": 182
+    },
+    "windows/arm64/vs2022-vcruntime140.zsig": {
+      "sha256": "39dfa0784aa277f4f11455aa683a1586884ecca18a745ad0ae10564291f484aa",
+      "expected": 69
+    },
+    "windows/x64/vs2017-ucrtbase.zsig": {
+      "sha256": "8c6df421faad044a84252d664536736b140a8d8093723754e47c972df0e5a1a0",
+      "expected": 2344
+    },
+    "windows/x86/vs2012-vcruntime.sdb": {
+      "sha256": "7651f63e72d0e3505f65b993bf6cd3d0626f5a6610f8327426433a009af8b59f",
+      "expected": 46638
+    },
+    "windows/x86/vs2013-vcruntime.sdb": {
+      "sha256": "8c102fe2c23c66767be907534dfae5db7433262bf590b6459a341afce51f2f4d",
+      "expected": 45459
+    },
+    "windows/x86/vs2017-ucrtbase.zsig": {
+      "sha256": "c36b71d07a772dd783bd787735d9c041278af732c80e0baf53c150b82460aac4",
+      "expected": 2401
+    }
+  }
+}

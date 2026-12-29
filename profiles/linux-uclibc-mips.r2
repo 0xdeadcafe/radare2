@@ -24,7 +24,7 @@ e cfg.bigendian=true
 
 # ── Analysis tuning for MIPS firmware ────────────────────────────────────────
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e anal.datarefs=true
 e anal.jmp.indir=true
@@ -44,11 +44,10 @@ e asm.cmt.col=55
 # ── Type definitions — richer decompilation output ───────────────────────────
 # Gives r2ghidra named function signatures (recv, send, socket, etc.) and
 # struct types instead of raw pointer casts.
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl.h
-to libc/errno.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/fcntl.h
+to \~/.local/share/radare2/types/libc/errno.h
 
 # ── PLT stub resolution ───────────────────────────────────────────────────────
 # NOTE: #!pipe is NOT called here because this profile is sourced inside r2pipe
@@ -74,5 +73,5 @@ to libc/errno.h
 
 # ── Magic scans — label crypto tables and identify protocol handlers ──────────
 # Run after binary is loaded. Hits label the match address; axt finds callers.
-/m /root/.local/share/radare2/magic/crypto_tables.magic
-/m /root/.local/share/radare2/magic/proto_fingerprint.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/crypto_tables.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/proto_fingerprint.magic

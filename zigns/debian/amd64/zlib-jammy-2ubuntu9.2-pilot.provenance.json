@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "verified",
+  "kind": "session-signatures",
+  "address_kind": "image-va",
+  "evidence": "Scope: five sites only; see docs/zlib-candidate-check.md for archive, tools and nm oracle",
+  "artifact_sha256": "a805ae0e183ce5a7052bf08a2d53a05c0041d6d41251af82104abecaa924b70e",
+  "asset_sha256": "82af691d2a1f8c3827276c861a56db0e643bd1de98153f57cb883635d7a92c2b",
+  "arch": "x86",
+  "bits": 64,
+  "endian": "little",
+  "elf_abi": {
+    "osabi": 0,
+    "abi_version": 0,
+    "e_machine": 62,
+    "e_flags": 0
+  },
+  "image_base": 4194304,
+  "load_segments": [
+    {
+      "paddr": 0,
+      "vaddr": 4194304,
+      "size": 2480,
+      "vsize": 2480,
+      "perm": "-r--"
+    },
+    {
+      "paddr": 4096,
+      "vaddr": 4198400,
+      "size": 73057,
+      "vsize": 73057,
+      "perm": "-r-x"
+    },
+    {
+      "paddr": 77824,
+      "vaddr": 4272128,
+      "size": 25128,
+      "vsize": 25128,
+      "perm": "-r--"
+    },
+    {
+      "paddr": 105616,
+      "vaddr": 4304016,
+      "size": 1032,
+      "vsize": 1048,
+      "perm": "-rw-"
+    }
+  ]
+}

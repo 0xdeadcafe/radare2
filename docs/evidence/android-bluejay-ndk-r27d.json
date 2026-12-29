@@ -1,0 +1,79 @@
+{
+  "sdk_note": 37,
+  "exports": {
+    "strlcpy": [
+      603184,
+      116
+    ],
+    "android_get_device_api_level": [
+      528768,
+      132
+    ],
+    "getrandom": [
+      933120,
+      20
+    ],
+    "strlcat": [
+      603024,
+      160
+    ],
+    "getentropy": [
+      527488,
+      368
+    ],
+    "memfd_create": [
+      922624,
+      20
+    ]
+  },
+  "minimum_api_from_aosp": {
+    "strlcpy": 21,
+    "strlcat": 21,
+    "getrandom": 28,
+    "getentropy": 28,
+    "android_get_device_api_level": 29,
+    "memfd_create": 30
+  },
+  "configured_profile_records": 9063,
+  "musl_control": "rejected before load",
+  "ndk": {
+    "29": {
+      "sha256": "a31e1360f12694d94efce84d3c320bbb3e232c73af90d3c8d5c04ee3d3c0b99c",
+      "scoped_exports": [
+        "android_get_device_api_level",
+        "getentropy",
+        "getrandom",
+        "strlcat",
+        "strlcpy"
+      ],
+      "export_sizes": {
+        "strlcpy": 8,
+        "getentropy": 8,
+        "getrandom": 8,
+        "android_get_device_api_level": 8,
+        "strlcat": 8
+      },
+      "memfd_compile": false
+    },
+    "30": {
+      "sha256": "cc8966a98b6f95d35589d6eae6848c2064cf9de685244d5db72bd120643e1d4c",
+      "scoped_exports": [
+        "android_get_device_api_level",
+        "getentropy",
+        "getrandom",
+        "memfd_create",
+        "strlcat",
+        "strlcpy"
+      ],
+      "export_sizes": {
+        "getentropy": 8,
+        "strlcat": 8,
+        "android_get_device_api_level": 8,
+        "memfd_create": 8,
+        "strlcpy": 8,
+        "getrandom": 8
+      },
+      "memfd_compile": true
+    }
+  }
+}

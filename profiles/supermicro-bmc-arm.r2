@@ -18,14 +18,11 @@ e asm.arch=arm
 e asm.bits=32
 e cfg.bigendian=false
 e asm.cpu=arm926ej-s
-# Disable Thumb auto-detection — ARM926EJ-S CGI binaries are pure ARM mode.
-# If analysing a binary that DOES use Thumb (e.g. a busybox applet), override:
-#   e asm.bits=16 ; e asm.thumb=true
-e asm.thumb=false
+# Start in ARM mode. On a verified Thumb region, set asm.bits=16 for disassembly.
 
 # ── Analysis tuning ───────────────────────────────────────────────────────────
 e anal.hasnext=true
-e anal.jmp.tbl=true          ; # tag dispatch tables (ipmi.cgi has 58-entry table)
+e anal.jmptbl=true          ; # tag dispatch tables (ipmi.cgi has 58-entry table)
 e anal.strings=true
 e anal.datarefs=true
 e anal.jmp.indir=true        ; # indirect branches through function pointer arrays
@@ -44,17 +41,17 @@ e asm.cmt.col=60
 
 # ── Type definitions ──────────────────────────────────────────────────────────
 # Standard libc types for cleaner decompilation
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl-arm32.h
-to libc/errno.h
-to libc/signal.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
 
 # Supermicro BMC / IPMI types (ipmi.cgi tag dispatch table, CGI env structs,
 # IPMI session, libweb session IP bypass, cgiGetPostVariable)
 # Path after install.sh: ~/.local/share/radare2/types/supermicro/
-to supermicro/bmc_structs.h
+to \~/.local/share/radare2/types/supermicro/bmc_structs.h
 
 # ── Zignatures ──────────────────────────────────────────────────────────────
 # uClibc-ng ARM32 (Bootlin armv5-eabi 2024.02 — ARM926EJ-S compatible)
@@ -62,8 +59,8 @@ to supermicro/bmc_structs.h
 zo uclibc/arm32/uclibc-libc.zsig
 
 # ── Magic scans ───────────────────────────────────────────────────────────────
-/m /root/.local/share/radare2/magic/crypto_tables.magic
-/m /root/.local/share/radare2/magic/proto_fingerprint.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/crypto_tables.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/proto_fingerprint.magic
 
 # ── Attack surface orientation ────────────────────────────────────────────────
 # ipmi.cgi attack surface summary (from 2026-04-24 session):

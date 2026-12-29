@@ -15,7 +15,7 @@ e cfg.bigendian=false
 
 # Analysis settings for larger Linux-based firmware
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.jmp.indir=true
 e anal.datarefs=true
 e anal.strings=true
@@ -32,11 +32,11 @@ e zign.minsz=4
 # s 0x0E600000
 
 # Load DJI format definitions
-. /root/.local/share/radare2/format/firmware.pf
+. \~/.local/share/radare2/format/firmware.pf
 
 
 # Load DJI magic signatures
-/m /root/.local/share/radare2/magic/firmware.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/firmware.magic
 
 # DJI SDK cross-module signatures (sourced from Android ARM32 builds).
 # These cover duss_osal_*, RTOS wrappers, and SDK base functions present
@@ -54,9 +54,9 @@ e zign.minsz=4
 # . ~/.local/share/radare2/symbols/dji/amba_sys/P3X_V01.11.0030.r2
 
 # Type definitions
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
 
 # Visual settings for firmware analysis
 e asm.describe=true

@@ -53,28 +53,29 @@ enum zlib_data_type {
     Z_UNKNOWN = 2
 };
 
-/* z_stream structure - main compression/decompression state */
+/* ABI: zlib's uLong is unsigned long, not a fixed 64-bit integer.
+ * For memory display, use the verified layout in format/zlib.pf, not tp. */
 struct z_stream {
     void *next_in;          /* next input byte */
     uint32_t avail_in;      /* number of bytes available at next_in */
-    uint64_t total_in;      /* total number of input bytes read so far */
+    unsigned long total_in; /* total number of input bytes read so far */
     void *next_out;         /* next output byte will go here */
     uint32_t avail_out;     /* remaining free space at next_out */
-    uint64_t total_out;     /* total number of bytes output so far */
+    unsigned long total_out; /* total number of bytes output so far */
     char *msg;              /* last error message, NULL if no error */
     void *state;            /* internal state, not visible by applications */
     void *zalloc;           /* alloc function pointer */
     void *zfree;            /* free function pointer */
     void *opaque;           /* private data passed to zalloc and zfree */
     int32_t data_type;      /* best guess about data type: binary or text */
-    uint64_t adler;         /* Adler-32 or CRC-32 value */
-    uint64_t reserved;      /* reserved for future use */
+    unsigned long adler;    /* Adler-32 or CRC-32 value */
+    unsigned long reserved; /* reserved for future use */
 };
 
 /* gz_header structure - gzip header information */
 struct gz_header {
     int32_t text;           /* true if compressed data believed to be text */
-    uint64_t time;          /* modification time */
+    unsigned long time;     /* modification time */
     int32_t xflags;         /* extra flags */
     int32_t os;             /* operating system */
     void *extra;            /* pointer to extra field or NULL */
@@ -90,24 +91,25 @@ struct gz_header {
 
 /* Function signatures */
 
-/* Basic functions */
-int deflateInit(struct z_stream *strm, int level);
+/* Initializers are macros in public zlib.h; use their actual exported names. */
+int deflateInit_(struct z_stream *strm, int level, const char *version, int stream_size);
 int deflate(struct z_stream *strm, int flush);
 int deflateEnd(struct z_stream *strm);
 
-int inflateInit(struct z_stream *strm);
+int inflateInit_(struct z_stream *strm, const char *version, int stream_size);
 int inflate(struct z_stream *strm, int flush);
 int inflateEnd(struct z_stream *strm);
 
 /* Advanced functions */
-int deflateInit2(struct z_stream *strm, int level, int method, int windowBits, int memLevel, int strategy);
+int deflateInit2_(struct z_stream *strm, int level, int method, int windowBits, int memLevel, int strategy, const char *version, int stream_size);
 int deflateSetDictionary(struct z_stream *strm, void *dictionary, uint32_t dictLength);
 int deflateReset(struct z_stream *strm);
 int deflateParams(struct z_stream *strm, int level, int strategy);
-int deflateBound(struct z_stream *strm, uint64_t sourceLen);
+unsigned long deflateBound(struct z_stream *strm, unsigned long sourceLen);
 int deflateCopy(struct z_stream *dest, struct z_stream *source);
 
-int inflateInit2(struct z_stream *strm, int windowBits);
+int inflateInit2_(struct z_stream *strm, int windowBits, const char *version, int stream_size);
+int inflateBackInit_(struct z_stream *strm, int windowBits, unsigned char *window, const char *version, int stream_size);
 int inflateSetDictionary(struct z_stream *strm, void *dictionary, uint32_t dictLength);
 int inflateSync(struct z_stream *strm);
 int inflateReset(struct z_stream *strm);
@@ -116,11 +118,11 @@ int inflateCopy(struct z_stream *dest, struct z_stream *source);
 int inflateGetHeader(struct z_stream *strm, struct gz_header *head);
 
 /* Utility functions */
-int compress(void *dest, uint64_t *destLen, void *source, uint64_t sourceLen);
-int compress2(void *dest, uint64_t *destLen, void *source, uint64_t sourceLen, int level);
-uint64_t compressBound(uint64_t sourceLen);
-int uncompress(void *dest, uint64_t *destLen, void *source, uint64_t sourceLen);
-int uncompress2(void *dest, uint64_t *destLen, void *source, uint64_t *sourceLen);
+int compress(void *dest, unsigned long *destLen, const void *source, unsigned long sourceLen);
+int compress2(void *dest, unsigned long *destLen, const void *source, unsigned long sourceLen, int level);
+unsigned long compressBound(unsigned long sourceLen);
+int uncompress(void *dest, unsigned long *destLen, const void *source, unsigned long sourceLen);
+int uncompress2(void *dest, unsigned long *destLen, const void *source, unsigned long *sourceLen);
 
 /* Checksum functions */
 uint64_t adler32(uint64_t adler, void *buf, uint32_t len);
@@ -158,7 +160,7 @@ char *gzerror(void *file, int *errnum);
 void gzclearerr(void *file);
 
 /* Version */
-char *zlibVersion(void);
-uint64_t zlibCompileFlags(void);
+const char *zlibVersion(void);
+unsigned long zlibCompileFlags(void);
 
 #endif /* ZLIB_TYPES_H */

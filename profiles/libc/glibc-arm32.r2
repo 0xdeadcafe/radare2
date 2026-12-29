@@ -28,7 +28,7 @@ zo debian/armhf/libmbedtls.zsig
 zo debian/armhf/libcurl.zsig
 zo debian/armhf/libevent.zsig
 zo debian/armhf/libgnutls.zsig
-zo debian/armhf/libprotobuf.zsig
+zo debian/armhf/libprotobuf.sdb
 zo debian/armhf/libsodium.zsig
 zo debian/armhf/libsqlite3.zsig
 zo debian/armhf/libxml2.zsig
@@ -39,12 +39,12 @@ zo debian/armhf/libpcre2.zsig
 zo debian/armhf/libavformat.zsig
 zo debian/armhf/libavutil.zsig
 
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl-arm32.h
-to libc/errno.h
-to libc/signal.h
-to openssl/ssl.h
-to openssl/crypto.h
-to zlib/zlib.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
+to \~/.local/share/radare2/types/openssl/ssl.h
+to \~/.local/share/radare2/types/openssl/crypto.h
+to \~/.local/share/radare2/types/zlib/zlib.h

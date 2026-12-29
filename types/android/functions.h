@@ -57,8 +57,8 @@ int __openat(int dirfd, char *pathname, int flags, int mode);
 int __fstatat64(int dirfd, char *pathname, void *buf, int flags);
 
 /* Bionic-specific string functions */
-int strlcpy(char *dst, char *src, int size);
-int strlcat(char *dst, char *src, int size);
+size_t strlcpy(char *dst, const char *src, size_t size);
+size_t strlcat(char *dst, const char *src, size_t size);
 
 /* Android linker namespace (API 24+) */
 void *android_dlopen_ext(char *filename, int flag, void *extinfo);

@@ -1,6 +1,9 @@
 # Local/generated runtime data
 plugins/
 cache/
+/r2pm/
+/.beads/
+/.beads.gate.lock
 
 # Python bytecode and tool caches
 __pycache__/

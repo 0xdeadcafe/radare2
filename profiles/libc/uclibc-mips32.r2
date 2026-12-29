@@ -21,9 +21,8 @@ e zign.mincc=1
 e zign.minsz=4
 
 zo uclibc/mips32/uclibc-libc.zsig
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl.h
-to libc/errno.h
-to libc/signal.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/fcntl.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h

@@ -5,7 +5,9 @@
     "profile": true,
     "symbols": true,
     "vendor": "autel",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "autel-aarch64.r2",
+    "profile_scope": "direct"
   },
   "aarch64-dell": {
     "arch": "aarch64",
@@ -20,14 +22,18 @@
     "note": "linux-glibc-arm64.r2; debian/arm64 zsigs (23 libs); full POSIX + OpenSSL + FFmpeg types",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-glibc-arm64.r2",
+    "profile_scope": "direct"
   },
   "aarch64-go": {
     "arch": "aarch64",
-    "note": "linux-go-arm64.r2 + go/arm64/go1.23-stdlib.zsig (40% named, 2947 sigs); go/runtime.h types",
+    "note": "linux-go-arm64.r2; Go 1.23 AArch64 signature pack and go/runtime.h types; recognition rate unverified",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-go-arm64.r2",
+    "profile_scope": "direct"
   },
   "aarch64-hpe": {
     "arch": "aarch64",
@@ -35,14 +41,30 @@
     "profile": true,
     "symbols": false,
     "vendor": "hpe",
-    "zsigs": false
+    "zsigs": false,
+    "profile_path": "hpe-ilo7-arm64.r2",
+    "profile_scope": "direct"
   },
   "aarch64-macos": {
     "arch": "aarch64",
-    "note": "macos-arm64.r2; Apple Silicon Mach-O; PAC-aware; native zsigs: macos/arm64/libSystem.zsig + libm.zsig (Batch 5)",
+    "note": "macos-arm64.r2; Apple Silicon Mach-O settings and Apple-candidate libSystem/libm packs; no native release evidence linked",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "macos-arm64.r2",
+    "profile_scope": "direct"
+  },
+  "aarch64-musl-generic": {
+    "arch": "aarch64",
+    "profile": true,
+    "vendor": "generic",
+    "zsigs": true,
+    "profile_path": "linux-musl-arm64.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "scoped": "docs/coverage-evidence.md#openwrt-musl-aarch64",
+      "semantic": "docs/coverage-evidence.md#openwrt-musl-aarch64"
+    }
   },
   "aarch64-spacex": {
     "arch": "aarch64",
@@ -50,71 +72,112 @@
     "profile": true,
     "symbols": true,
     "vendor": "spacex",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "spacex-starlink-musl-arm64.r2",
+    "profile_scope": "direct"
   },
   "aarch64-uclibc-openwrt": {
     "arch": "aarch64",
     "note": "uclibc/arm64/uclibc-libc.zsig (1961 sigs, Bootlin 2024.02-1); libc/uclibc-arm64.r2; arm/64/uclibc wired",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "libc/uclibc-arm64.r2",
+    "profile_scope": "libc-layer"
   },
   "amd64-go": {
     "arch": "x86-64",
-    "note": "linux-go-amd64.r2 + go/amd64/go1.23-stdlib.zsig (87% named, 3022 sigs); go/runtime.h types",
+    "note": "linux-go-amd64.r2; go/amd64/go1.23-stdlib.zsig (3450 clean reload records on r2 6.2.7; recognition rate unverified); go/runtime.h types",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-go-amd64.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "semantic": null,
+      "scoped": "docs/coverage-evidence.md#go-amd64"
+    }
   },
   "amd64-musl-ppc64le": {
     "arch": "ppc64le",
     "note": "linux-musl-ppc64le.r2 + musl/ppc64le/musl-libc.zsig",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-musl-ppc64le.r2",
+    "profile_scope": "direct"
   },
   "amd64-musl-riscv64": {
     "arch": "riscv64",
     "note": "linux-musl-riscv64.r2 + musl/riscv64/musl-libc.zsig",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-musl-riscv64.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "load": null,
+      "semantic": null,
+      "scoped": "docs/coverage-evidence.md#musl-riscv64-fixture"
+    }
   },
   "amd64-musl-s390x": {
     "arch": "s390x",
     "note": "linux-musl-s390x.r2 + musl/s390x/musl-libc.zsig",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-musl-s390x.r2",
+    "profile_scope": "direct"
+  },
+  "android-arm64": {
+    "arch": "aarch64",
+    "profile": true,
+    "vendor": "android",
+    "zsigs": true,
+    "profile_path": "android-arm64.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "scoped": "docs/coverage-evidence.md#android-arm64",
+      "semantic": "docs/coverage-evidence.md#android-arm64"
+    }
   },
   "android-x86": {
     "arch": "x86 (32-bit)",
     "note": "android-x86.r2; NDK r27c x86 zsig; Android emulator/Chromebook x86",
     "profile": true,
     "vendor": "android",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "android-x86.r2",
+    "profile_scope": "direct"
   },
   "android-x86_64": {
     "arch": "x86-64",
     "note": "android-x86_64.r2; NDK r27c x86_64 zsig; Android emulator/Chromebook x86_64",
     "profile": true,
     "vendor": "android",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "android-x86_64.r2",
+    "profile_scope": "direct"
   },
   "arm-cobham": {
     "arch": "arm (little endian, 32-bit)",
-    "note": "glibc ARM32; cobham-sailor-arm.r2 \u2014 glibc ARM32 zsig available (glibc/armhf/glibc-libc.zsig) (armhf apt unavailable in Docker) | debian/armhf full zsig set now loaded",
+    "note": "glibc ARM32; cobham-sailor-arm.r2 — glibc ARM32 zsig available (glibc/armhf/glibc-libc.zsig) (armhf apt unavailable in Docker) | debian/armhf full zsig set now loaded",
     "profile": true,
     "symbols": false,
     "vendor": "cobham",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "cobham-sailor-arm.r2",
+    "profile_scope": "direct"
   },
   "arm-dji": {
     "arch": "arm (little endian, 32-bit)",
     "profile": true,
     "symbols": true,
     "vendor": "dji",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "dji-generic.r2",
+    "profile_scope": "direct"
   },
   "arm-furuno": {
     "arch": "arm (little endian, 32-bit)",
@@ -122,14 +185,18 @@
     "profile": true,
     "symbols": true,
     "vendor": "furuno",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "furuno-felcom-arm.r2",
+    "profile_scope": "direct"
   },
   "arm-glibc-generic": {
     "arch": "arm (little endian, 32-bit)",
     "note": "linux-glibc-arm32.r2 + debian/armhf/ full set (23 zsigs, Ubuntu 22.04); glibc/armhf/glibc-libc.zsig removed (superseded by debian/armhf/)",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-glibc-arm32.r2",
+    "profile_scope": "direct"
   },
   "arm-intellian": {
     "arch": "arm (little endian, 32-bit)",
@@ -137,7 +204,9 @@
     "profile": true,
     "symbols": false,
     "vendor": "intellian",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "intellian-arm-glibc.r2",
+    "profile_scope": "direct"
   },
   "arm-jrc": {
     "arch": "arm (little endian, 32-bit)",
@@ -145,14 +214,18 @@
     "profile": true,
     "symbols": true,
     "vendor": "jrc",
-    "zsigs": false
+    "zsigs": false,
+    "profile_path": "intellian-arm-glibc.r2",
+    "profile_scope": "fallback"
   },
   "arm-musl-arm32": {
     "arch": "arm (little endian, 32-bit)",
     "note": "linux-musl-arm32.r2 + musl/armhf/musl-libc.zsig; for Alpine Linux ARM32 targets",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-musl-arm32.r2",
+    "profile_scope": "direct"
   },
   "arm-navico": {
     "arch": "arm",
@@ -160,7 +233,9 @@
     "profile": true,
     "symbols": true,
     "vendor": "navico",
-    "zsigs": false
+    "zsigs": false,
+    "profile_path": "linux-glibc-arm32.r2",
+    "profile_scope": "fallback"
   },
   "arm-netgear": {
     "arch": "arm",
@@ -168,7 +243,9 @@
     "profile": true,
     "symbols": true,
     "vendor": "netgear",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-glibc-arm32.r2",
+    "profile_scope": "fallback"
   },
   "arm-raymarine": {
     "arch": "arm",
@@ -176,7 +253,9 @@
     "profile": true,
     "symbols": true,
     "vendor": "raymarine",
-    "zsigs": false
+    "zsigs": false,
+    "profile_path": "linux-glibc-arm32.r2",
+    "profile_scope": "fallback"
   },
   "arm-supermicro": {
     "arch": "ARM 32-bit (ARM926EJ-S)",
@@ -184,7 +263,9 @@
     "profile": true,
     "symbols": false,
     "vendor": "supermicro",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "supermicro-bmc-arm.r2",
+    "profile_scope": "direct"
   },
   "arm-tp-link": {
     "arch": "ARM 32-bit",
@@ -192,7 +273,9 @@
     "profile": true,
     "symbols": false,
     "vendor": "tp-link",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-glibc-arm32.r2",
+    "profile_scope": "fallback"
   },
   "arm-unknown": {
     "arch": "arm (little endian, 32-bit)",
@@ -200,22 +283,27 @@
     "profile": true,
     "symbols": false,
     "vendor": "unknown",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-glibc-arm32.r2",
+    "profile_scope": "fallback"
   },
   "arm-viasat": {
     "arch": "arm (little endian, 32-bit)",
-    "note": "viasat-explorer-gx-arm.r2 created; no dedicated zsigs | debian/armhf full zsig set now loaded",
-    "profile": true,
+    "note": "Historical coverage claim: viasat-explorer-gx-arm.r2 is now a manual label reference, not a standalone analysis profile.",
+    "profile": false,
     "symbols": false,
     "vendor": "viasat",
-    "zsigs": true
+    "zsigs": true,
+    "profile_scope": "historical"
   },
   "arm32-dji": {
     "arch": "ARM32 (armeabi-v7a)",
     "profile": true,
     "symbols": true,
     "vendor": "dji",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "dji-android-arm32.r2",
+    "profile_scope": "direct"
   },
   "arm32-uclibc-generic": {
     "arch": "arm (little endian, 32-bit)",
@@ -223,28 +311,36 @@
     "profile": true,
     "symbols": false,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "libc/uclibc-arm32.r2",
+    "profile_scope": "libc-layer"
   },
   "arm32-uclibc-linux": {
     "arch": "arm (little endian, 32-bit)",
     "note": "linux-uclibc-arm32.r2 top-level profile; uclibc/arm32/uclibc-libc.zsig (3269 sigs); ARM926EJ-S + ARMv7 soft-float",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-uclibc-arm32.r2",
+    "profile_scope": "direct"
   },
   "go-x86-linux": {
     "arch": "x86 (32-bit)",
     "note": "linux-go-x86.r2; go/x86/go1.23-stdlib.zsig; 32-bit Linux Go binaries",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-go-x86.r2",
+    "profile_scope": "direct"
   },
   "mips-cisco": {
     "arch": "mips32-be",
     "profile": true,
     "symbols": true,
     "vendor": "cisco",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "cisco-ios-mips32.r2",
+    "profile_scope": "direct"
   },
   "mips-dlink": {
     "arch": "mips (32-bit, big-endian)",
@@ -260,14 +356,30 @@
     "profile": true,
     "symbols": true,
     "vendor": "icom",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "icom-vxworks-mips.r2",
+    "profile_scope": "direct"
   },
   "mips-juniper": {
     "arch": "MIPS64 rel2 (32-bit mode), big-endian, FreeBSD",
     "profile": true,
     "symbols": true,
     "vendor": "juniper",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "juniper-srx.r2",
+    "profile_scope": "direct"
+  },
+  "mips-openwrt-24kc": {
+    "arch": "MIPS32 BE",
+    "profile": true,
+    "vendor": "generic",
+    "zsigs": true,
+    "profile_path": "openwrt-mips_24kc.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "semantic": "docs/coverage-evidence.md#openwrt-musl-o32",
+      "scoped": "docs/coverage-evidence.md#openwrt-musl-o32"
+    }
   },
   "mips32be-netgear": {
     "arch": "mips32be",
@@ -282,49 +394,101 @@
     "profile": true,
     "symbols": true,
     "vendor": "cisco",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "cisco-ios-ppc32.r2",
+    "profile_scope": "direct"
+  },
+  "windows-x64": {
+    "arch": "x86-64",
+    "profile": true,
+    "vendor": "generic",
+    "zsigs": true,
+    "profile_path": "windows-x64.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "semantic": "docs/coverage-evidence.md#windows-x64",
+      "scoped": "docs/coverage-evidence.md#windows-x64"
+    }
+  },
+  "windows-x86": {
+    "arch": "x86 (32-bit)",
+    "profile": true,
+    "vendor": "generic",
+    "zsigs": true,
+    "profile_path": "windows-x86.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "scoped": "docs/coverage-evidence.md#windows-x86",
+      "semantic": "docs/coverage-evidence.md#windows-x86"
+    }
   },
   "x64-freebsd": {
     "arch": "x86-64",
-    "note": "freebsd-x64.r2; BSD types (kqueue, Capsicum, jail); debian/amd64 zsigs for partial coverage",
+    "note": "freebsd-x64.r2; BSD types (kqueue, Capsicum, jail); no default signature packs",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": false,
+    "profile_path": "freebsd-x64.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "scoped": "docs/coverage-evidence.md#freebsd-x64"
+    }
   },
   "x64-glibc-generic": {
     "arch": "x86-64",
-    "note": "linux-glibc-x64.r2; debian/amd64 zsigs (13 libs); full POSIX + OpenSSL + FFmpeg types",
+    "note": "linux-glibc-x64.r2; Debian library signatures, selected POSIX/OpenSSL/FFmpeg types; zlib signatures opt-in",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-glibc-x64.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "load": "docs/profile-smoke-test.md",
+      "semantic": "docs/coverage-evidence.md#glibc-x64",
+      "scoped": "docs/coverage-evidence.md#glibc-x64"
+    }
   },
   "x64-juniper": {
     "arch": "x86-64",
-    "note": "juniper-srx.r2 covers both MIPS64 and x86-64 binaries",
-    "profile": true,
+    "note": "Historical coverage claim: juniper-srx.r2 forces MIPS32. No x86-64 Juniper profile is asserted.",
+    "profile": false,
     "symbols": true,
     "vendor": "juniper",
-    "zsigs": true
+    "zsigs": true,
+    "profile_scope": "historical"
   },
   "x64-macos": {
     "arch": "x86-64",
-    "note": "macos-x64.r2; Mach-O; POSIX + BSD types; native zsigs: macos/x86_64/libSystem.zsig + libm.zsig (Batch 5)",
+    "note": "macos-x64.r2; Mach-O settings and Apple-candidate libSystem/libm packs",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "macos-x64.r2",
+    "profile_scope": "direct",
+    "evidence": {
+      "scoped": "docs/coverage-evidence.md#macos-x64"
+    }
   },
   "x86-glibc-x64": {
     "arch": "x86-64",
     "note": "libc/glibc-x64.r2 loaded as libc layer; 13 debian/amd64 zsigs (libc6, libssl, zlib, curl, etc.)",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "libc/glibc-x64.r2",
+    "profile_scope": "libc-layer",
+    "evidence": {
+      "load": "docs/profile-smoke-test.md",
+      "semantic": null
+    }
   },
   "x86-linux-i386": {
     "arch": "x86 (i386 32-bit)",
     "note": "linux-glibc-x86.r2 + debian/i386/ full set (22 zsigs excl. libmbedtls, Ubuntu 22.04)",
     "profile": true,
     "vendor": "generic",
-    "zsigs": true
+    "zsigs": true,
+    "profile_path": "linux-glibc-x86.r2",
+    "profile_scope": "direct"
   }
 }

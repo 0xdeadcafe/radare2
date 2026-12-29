@@ -1,0 +1,130 @@
+{
+  "glibc": {
+    "relocations": 1244,
+    "relr": 1096,
+    "file_backed": 1244,
+    "file_offset_mismatch": [],
+    "non_file_backed": [],
+    "irelative": 46,
+    "symbols": [
+      [
+        "__libc_calloc@@GLIBC_2.2.5",
+        694176,
+        502,
+        "FUNC",
+        "GLOBAL"
+      ],
+      [
+        "__write@@GLIBC_2.2.5",
+        1124944,
+        201,
+        "FUNC",
+        "WEAK"
+      ],
+      [
+        "calloc@@GLIBC_2.2.5",
+        694176,
+        502,
+        "FUNC",
+        "WEAK"
+      ],
+      [
+        "memcpy@@GLIBC_2.14",
+        705984,
+        257,
+        "IFUNC",
+        "GLOBAL"
+      ],
+      [
+        "memcpy@GLIBC_2.2.5",
+        736752,
+        44,
+        "FUNC",
+        "GLOBAL"
+      ],
+      [
+        "memmove@@GLIBC_2.2.5",
+        708272,
+        257,
+        "IFUNC",
+        "GLOBAL"
+      ],
+      [
+        "strlen@@GLIBC_2.2.5",
+        720272,
+        130,
+        "IFUNC",
+        "GLOBAL"
+      ],
+      [
+        "write@@GLIBC_2.2.5",
+        1124944,
+        201,
+        "FUNC",
+        "WEAK"
+      ]
+    ],
+    "missing_from_isj": [],
+    "absent_from_iej": [
+      [
+        "__write",
+        "0x112a50"
+      ],
+      [
+        "calloc",
+        "0xa97a0"
+      ],
+      [
+        "write",
+        "0x112a50"
+      ]
+    ]
+  },
+  "musl": {
+    "relocations": 649,
+    "relr": 0,
+    "file_backed": 649,
+    "file_offset_mismatch": [],
+    "non_file_backed": [],
+    "irelative": 0,
+    "symbols": [
+      [
+        "calloc",
+        164720,
+        256,
+        "FUNC",
+        "GLOBAL"
+      ],
+      [
+        "memcpy",
+        94224,
+        396,
+        "FUNC",
+        "GLOBAL"
+      ],
+      [
+        "memmove",
+        403444,
+        312,
+        "FUNC",
+        "GLOBAL"
+      ],
+      [
+        "strlen",
+        405620,
+        88,
+        "FUNC",
+        "GLOBAL"
+      ],
+      [
+        "write",
+        452388,
+        52,
+        "FUNC",
+        "GLOBAL"
+      ]
+    ],
+    "missing_from_isj": [],
+    "absent_from_iej": []
+  }
+}

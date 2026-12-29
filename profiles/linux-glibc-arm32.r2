@@ -10,12 +10,9 @@ e asm.arch=arm
 e asm.bits=32
 e cfg.bigendian=false
 
-# PLT→GOT resolution for ARM32 PIE
-e bin.plt.resolve=true
-
 # Analysis settings
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=true
 
@@ -27,15 +24,15 @@ e zign.mincc=1
 e zign.minsz=4
 
 # Load glibc type definitions
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl-arm32.h
-to libc/errno.h
-to libc/signal.h
-to openssl/ssl.h
-to openssl/crypto.h
-to zlib/zlib.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
+to \~/.local/share/radare2/types/openssl/ssl.h
+to \~/.local/share/radare2/types/openssl/crypto.h
+to \~/.local/share/radare2/types/zlib/zlib.h
 
 # Load glibc ARM32 (armhf) signatures — full debian/armhf set
 zo debian/armhf/libc6.zsig
@@ -51,7 +48,7 @@ zo debian/armhf/libmbedtls.zsig
 zo debian/armhf/libcurl.zsig
 zo debian/armhf/libevent.zsig
 zo debian/armhf/libgnutls.zsig
-zo debian/armhf/libprotobuf.zsig
+zo debian/armhf/libprotobuf.sdb
 zo debian/armhf/libsodium.zsig
 zo debian/armhf/libsqlite3.zsig
 zo debian/armhf/libxml2.zsig

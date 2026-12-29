@@ -20,6 +20,10 @@ built-in magic with vendor-specific and protocol-specific patterns.
 /m ~/.local/share/radare2/magic/icom_firmware.magic
 ```
 
+Magic is a candidate check, not a bounds or authenticity check. For OpenWrt
+sysupgrade tar members and the built-in SquashFS detail caveat, see the
+[firmware recognition check](../docs/firmware-recognition-check.md).
+
 ## Files
 
 | File | Purpose | Formats Covered |

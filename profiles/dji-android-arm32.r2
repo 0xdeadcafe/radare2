@@ -16,7 +16,7 @@ e cfg.bigendian=false
 
 # ── Analysis ─────────────────────────────────────────────────────────────────
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.jmp.indir=true
 e anal.strings=true
 e anal.datarefs=true
@@ -30,22 +30,22 @@ e zign.mincc=1
 e zign.minsz=4
 
 # ── Android bionic libc types ─────────────────────────────────────────────────
-e dir.types=~/.local/share/radare2/types
-to android/jni.h
-to android/functions.h
+to \~/.local/share/radare2/types/android/jni.h
+to \~/.local/share/radare2/types/android/functions.h
 
 # Standard libc function signatures (socket, recv, system, popen, etc.)
-to libc/functions.h
-to libc/socket.h
-to libc/errno.h
-to libc/fcntl-arm32.h
-to libc/signal.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/signal.h
 
 # ── DJI DUML / DUPC type definitions ─────────────────────────────────────────
 # DUPC 0x55 packet structs, IMaH module headers, cmd_set/cmd_id enums,
 # duss_event_msg_t dispatcher struct.
-to dji/dji-common.h
-to dji/dji-structs.h
+to \~/.local/share/radare2/types/dji/dji-common.h
+to \~/.local/share/radare2/types/dji/dji-structs.h
 
 # ── NDK libc zignatures (ARM EABI v7a) ───────────────────────────────────────
 # Matches strlen, memcpy, snprintf, etc. auto-labelled in stripped binaries.

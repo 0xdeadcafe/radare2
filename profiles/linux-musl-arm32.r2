@@ -10,12 +10,9 @@ e asm.arch=arm
 e asm.bits=32
 e cfg.bigendian=false
 
-# PLT→GOT resolution for ARM32 PIE
-e bin.plt.resolve=true
-
 # Analysis settings
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=true
 
@@ -27,9 +24,8 @@ e zign.mincc=1
 e zign.minsz=4
 
 # Load musl type definitions
-e dir.types=~/.local/share/radare2/types
-to musl/functions.h
-to musl/functions-zsig.h
+to \~/.local/share/radare2/types/musl/functions.h
+to \~/.local/share/radare2/types/musl/functions-zsig.h
 
 # Load musl ARM32 (armhf) signatures
 zo musl/armhf/musl-libc.zsig

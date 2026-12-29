@@ -4,8 +4,7 @@
 # header. Faster to source in automated sessions where the comments add overhead.
 # See windows-sinks.r2 for full documentation on what each sink category means.
 #
-# Sourced by: windows-x64.r2 and windows-x86.r2 profiles (via windows-sinks.r2
-# which r2 loads from ~/.local/share/radare2/scripts/windows-sinks.r2).
+# Not auto-loaded by the Windows profiles. Review before running after analysis.
 # Use windows-sinks.r2 for interactive/manual use; use this file for
 # embedding in pipelines where startup time matters.
 #

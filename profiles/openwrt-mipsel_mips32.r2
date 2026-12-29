@@ -30,7 +30,7 @@ e asm.cpu=mips32/64
 # =============================================================================
 e anal.delay=true
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e anal.depth=64
 e bin.demangle=true
@@ -40,7 +40,6 @@ e bin.demangle=true
 # =============================================================================
 e zign.graph=true
 e zign.refs=true
-e zign.minscore=0.8
 # Lower matching thresholds — default mincc=10 kills simple functions (1-3 BBs)
 e zign.mincc=1
 e zign.minsz=4
@@ -50,9 +49,8 @@ zo openwrt/mipsel_mips32/musl-libc.zsig
 # =============================================================================
 # Type definitions (musl)
 # =============================================================================
-e dir.types=~/.local/share/radare2/types
-to musl/functions.h
-to musl/functions-zsig.h
+to \~/.local/share/radare2/types/musl/functions.h
+to \~/.local/share/radare2/types/musl/functions-zsig.h
 
 # =============================================================================
 # Display

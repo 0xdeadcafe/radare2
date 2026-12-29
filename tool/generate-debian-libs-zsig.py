@@ -34,6 +34,8 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+from zsig_integrity import publish_pack
+
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
@@ -114,6 +116,12 @@ LIBS = {
     # ── Media (universe; all arches) ──────────────────────────────────────
     "libavformat":      ("libavformat-dev",      "**/libavformat.a",  []),
     "libavutil":        ("libavutil-dev",        "**/libavutil.a",    []),
+}
+
+# These packs use an explicit database suffix to bypass r2's format sniffing.
+SDB_PACKS = {
+    ("arm64", "libcrypto-static"),
+    ("arm64", "libprotobuf"), ("armhf", "libprotobuf"), ("i386", "libprotobuf"),
 }
 
 # Consistent generation order
@@ -264,7 +272,8 @@ def generate_one(zsig_name: str, arch: str, index: dict[str, str],
         print(f"  {zsig_name}: skipped (not available for {arch})")
         return True
 
-    out_zsig = outdir / arch / f"{zsig_name}.zsig"
+    suffix = ".sdb" if (arch, zsig_name) in SDB_PACKS else ".zsig"
+    out_zsig = outdir / arch / (zsig_name + suffix)
     if out_zsig.exists() and not force:
         print(f"  {zsig_name}: already exists ({out_zsig.stat().st_size:,} bytes) — skipping")
         return True
@@ -295,14 +304,20 @@ def generate_one(zsig_name: str, arch: str, index: dict[str, str],
             return False
 
         prefix = zsig_name.lstrip("lib").replace("-", "_").replace("+", "x")
-        ok, n = generate_zsig_from_libs(selected, out_zsig, prefix)
-
-    if ok:
-        size = out_zsig.stat().st_size
-        print(f"  {zsig_name}: {n} sigs  ({size:,} bytes)  -> {out_zsig}")
-    else:
-        print(f"  {zsig_name}: zsig generation failed", file=sys.stderr)
-    return ok
+        out_zsig.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=out_zsig.parent) as staging:
+            candidate = Path(staging) / out_zsig.name
+            ok, _ = generate_zsig_from_libs(selected, candidate, prefix)
+            if not ok:
+                print(f"  {zsig_name}: zsig generation failed", file=sys.stderr)
+                return False
+            try:
+                count = publish_pack(candidate, out_zsig)
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                print(f"  {zsig_name}: generated pack failed reload: {exc}", file=sys.stderr)
+                return False
+    print(f"  {zsig_name}: {count} sigs  ({out_zsig.stat().st_size:,} bytes)  -> {out_zsig}")
+    return True
 
 
 # ---------------------------------------------------------------------------

@@ -5,12 +5,12 @@ C headers for structs, enums, and function signatures. Load in r2 with `to <file
 ## Quick Reference
 
 ```r2
-# Load types (base path = ~/.local/share/radare2/types when dir.types is set)
-to libc/functions.h          # POSIX/libc function signatures
-to libc/socket.h             # AF_*, SOCK_*, sockaddr structs
-to libc/fcntl.h              # O_*, PROT_*, MAP_*, stat, dirent
-to libc/errno.h              # linux_errno enum (te linux_errno 13 → EACCES)
-to libc/signal.h             # linux_signal enum (te linux_signal 9 → SIGKILL)
+# Load a type header from any working directory (escape r2's ~ filter)
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/fcntl.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
 
 # Apply to imports automatically after loading
 aaft
@@ -27,6 +27,13 @@ ts stat
 # Print struct at address
 tp sockaddr_in @ 0x1234
 ```
+
+The relative `to` examples below assume r2 was launched from the corpus's `types/`
+directory. From elsewhere, use the full path as above; `dir.types` does not
+locate a relative input file with the default parser in Radare2 6.2.7.
+The [`iovec` ABI check](../docs/libc-iovec-abi.md) verifies `tss` and `tp`
+against x86-64 glibc and i386 Linux UAPI layouts; it does not validate the
+other socket declarations.
 
 ## Directories
 

@@ -1,0 +1,16 @@
+# Use only after verifying libc, ABI, and cfg.bigendian. Pointer widths are explicit.
+# Prefer these byte views over tss/tsj for lengths and offsets on Radare2 6.2.7.
+pf.sockaddr_linux=w[14]X family data
+pf.sockaddr_in_linux=wwd[8]X family port addr zero
+pf.sockaddr_in6_linux=wwd[16]Xd family port flowinfo addr scope_id
+pf.sockaddr_un_linux=w[108]X family path
+pf.addrinfo_lp64=ddddd:qqq flags family socktype protocol addrlen addr canonname next
+pf.addrinfo_o32=ddddiddd flags family socktype protocol addrlen addr canonname next
+pf.iovec_lp64=qq base len
+pf.iovec_o32=dd base len
+pf.msghdr_glibc_lp64=qd:qqqqd: name namelen iov iovlen control controllen flags
+pf.cmsghdr_glibc_lp64=qdd len level type
+pf.msghdr_musl_arm64=qd:qd:qd:d: name namelen iov iovlen control controllen flags
+pf.cmsghdr_musl_arm64=d:dd len level type
+pf.msghdr_musl_o32=didddid name namelen iov iovlen control controllen flags
+pf.cmsghdr_musl_o32=idd len level type

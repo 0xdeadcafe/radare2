@@ -1,5 +1,5 @@
 # Windows x86 (32-bit) PE Analysis Profile
-# Loads VC++ runtime signatures, Windows type definitions, and security sinks.
+# Loads VC++ runtime signatures and Windows type definitions.
 #
 # Usage: r2 -i profiles/windows-x86.r2 target.exe
 #        Or from r2: . profiles/windows-x86.r2
@@ -12,7 +12,7 @@ e cfg.bigendian=false
 
 # ── Analysis settings ────────────────────────────────────────────────────────
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=true
 e anal.trycatch=true       # Detect SEH / C++ exception handlers (common in PE)
@@ -26,14 +26,13 @@ e zign.mincc=1
 e zign.minsz=4
 
 # ── Load Windows type definitions ──────────────────────────────────────────────────────────────────────────────
-# dir.types is set in .radare2rc; these paths resolve relative to it.
-to windows/functions.h
-to windows/structs.h
-to windows/functions-zsig.h
-to windows/constants.h
-to windows/win32-security-sinks.h
-to windows/ntstatus.h
-to windows/winerror.h
+to \~/.local/share/radare2/types/windows/functions.h
+to \~/.local/share/radare2/types/windows/structs.h
+to \~/.local/share/radare2/types/windows/functions-zsig.h
+to \~/.local/share/radare2/types/windows/constants.h
+to \~/.local/share/radare2/types/windows/win32-security-sinks.h
+to \~/.local/share/radare2/types/windows/ntstatus.h
+to \~/.local/share/radare2/types/windows/winerror.h
 
 # ── Load VC++ runtime signatures ─────────────────────────────────────────────
 # Named files first (provide real function names); pattern-only files after.
@@ -68,14 +67,7 @@ e asm.comments=true
 e asm.cmt.col=60
 e asm.var=true
 
-# ── Security sink labeling — runs automatically on profile load ──────────────
-# windows-sinks.r2 is a native r2 script (no Python, no external tools).
-# It uses the ?l + ?ne + macro pattern to flag dangerous imports as sink.*
-# and detect entry points as entry.* flags.
-#
-# This line sources it automatically AFTER aa/aaa has completed
-# (r2_open runs init_cmds first, then the profile is sourced):
-. /usr/local/share/radare2/scripts/windows-sinks.r2
+# Optional post-analysis annotations: see profiles/README.md.
 
 # ── x86 calling convention note ──────────────────────────────────────────────
 # 32-bit Windows uses stdcall (callee cleans stack) or cdecl (caller cleans).

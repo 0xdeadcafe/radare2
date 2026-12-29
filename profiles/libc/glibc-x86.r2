@@ -25,7 +25,7 @@ zo debian/i386/libcurl.zsig
 zo debian/i386/libevent.zsig
 zo debian/i386/libgnutls.zsig
 # libmbedtls-dev not packaged for i386 in Ubuntu 22.04
-zo debian/i386/libprotobuf.zsig
+zo debian/i386/libprotobuf.sdb
 zo debian/i386/libsodium.zsig
 zo debian/i386/libsqlite3.zsig
 zo debian/i386/libxml2.zsig
@@ -36,12 +36,12 @@ zo debian/i386/libpcre2.zsig
 zo debian/i386/libavformat.zsig
 zo debian/i386/libavutil.zsig
 
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl.h
-to libc/errno.h
-to libc/signal.h
-to openssl/ssl.h
-to openssl/crypto.h
-to zlib/zlib.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
+to \~/.local/share/radare2/types/openssl/ssl.h
+to \~/.local/share/radare2/types/openssl/crypto.h
+to \~/.local/share/radare2/types/zlib/zlib.h

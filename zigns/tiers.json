@@ -10,10 +10,10 @@
   },
 
   "vendor": {
-    "dirs": ["android", "cisco-ios", "dji", "go", "juniper", "macos", "vxworks"],
-    "description": "Vendor and platform-specific signature collections (~96 MB)",
+    "dirs": ["android", "cisco-ios", "dji", "go", "juniper", "macos", "rust", "vxworks"],
+    "description": "Vendor, platform and version-specific runtime signatures (~100 MB)",
     "required": false,
-    "approx_mb": 96
+    "approx_mb": 100
   },
 
   "debian-large": {

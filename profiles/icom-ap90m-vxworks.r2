@@ -28,8 +28,6 @@ e zign.minsz=4
 # Rebase flat binary to 0x80000000
 omr 0 0x80000000
 # Types
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/signal.h
-to vxworks/vxworks.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/signal.h
+to \~/.local/share/radare2/types/vxworks/vxworks.h

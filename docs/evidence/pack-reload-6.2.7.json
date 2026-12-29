@@ -1,0 +1,3499 @@
+{
+  "radare2": "radare2 6.2.7 +41149 abi:214 @ linux-x86_64",
+  "pinned_version": "radare2 6.2.7 +41149 abi:214 @ linux-x86_64",
+  "packs": {
+    "android/arm64-v8a/ndk-r27c.zsig": {
+      "status": "pass",
+      "sha256": "80c291cf8965dc3e6da7236689ee3a9b42f073f3bc3644c2c785b059c60414b6",
+      "expected": 9063,
+      "actual": 9063,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "80c291cf8965dc3e6da7236689ee3a9b42f073f3bc3644c2c785b059c60414b6",
+        "expected": 9063
+      },
+      "reasons": []
+    },
+    "android/armeabi-v7a/ndk-r27c.zsig": {
+      "status": "pass",
+      "sha256": "6a27ebcbbe51fe74ee4251657da231f36cf8999169b37c0ae28e1eb1fa3a978d",
+      "expected": 7158,
+      "actual": 7158,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "6a27ebcbbe51fe74ee4251657da231f36cf8999169b37c0ae28e1eb1fa3a978d",
+        "expected": 7158
+      },
+      "reasons": []
+    },
+    "android/x86/ndk-r27c.zsig": {
+      "status": "pass",
+      "sha256": "084e863c4de11d30c22926d148ecf749ba78da32729cb2947eddd15e5ad59829",
+      "expected": 4779,
+      "actual": 4779,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "084e863c4de11d30c22926d148ecf749ba78da32729cb2947eddd15e5ad59829",
+        "expected": 4779
+      },
+      "reasons": []
+    },
+    "android/x86_64/ndk-r27c.zsig": {
+      "status": "pass",
+      "sha256": "4a4540baf63192da63aa5baa90e3b8308b98430e68c8f7b80ab9104eda48b13a",
+      "expected": 5637,
+      "actual": 5637,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "4a4540baf63192da63aa5baa90e3b8308b98430e68c8f7b80ab9104eda48b13a",
+        "expected": 5637
+      },
+      "reasons": []
+    },
+    "cisco-ios/mips32/ios-15.2.1T-c1900.zsig": {
+      "status": "pass",
+      "sha256": "433fea551f5b398bd97e8729f8d487f39469cc52aada40ebd93fbed7da9de1fe",
+      "expected": 4874,
+      "actual": 4874,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "cisco-ios/ppc32/ios-12.3-pagent-c1700.zsig": {
+      "status": "pass",
+      "sha256": "a60b258ac3b58afe2217f3fdb3f847f1b18127635ab102647007d1c5b392ef74",
+      "expected": 9402,
+      "actual": 9402,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "a60b258ac3b58afe2217f3fdb3f847f1b18127635ab102647007d1c5b392ef74",
+        "expected": 9402
+      },
+      "reasons": []
+    },
+    "debian/amd64/libavformat.zsig": {
+      "status": "pass",
+      "sha256": "5daf75a108395435044fc6036b5f604d4cf8e7e9e82af1a9c3b826d3b7dd1ca9",
+      "expected": 2856,
+      "actual": 2856,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libavutil.zsig": {
+      "status": "pass",
+      "sha256": "641371800a83aa0b3d0bbd3144422543f4fea82c53de40c19824f9b2ec3bd393",
+      "expected": 1035,
+      "actual": 1035,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libbrotli.zsig": {
+      "status": "pass",
+      "sha256": "d531e9991be9944a9f6e8b42b4171a0aa04f0208fd80c261807fb5ed3afe302c",
+      "expected": 273,
+      "actual": 273,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libbz2.zsig": {
+      "status": "pass",
+      "sha256": "78960869a76fb8ed8d87c0d61c365a4fa4b6bbd859e7c30e9c8c2996ec6ae811",
+      "expected": 44,
+      "actual": 44,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libc6.zsig": {
+      "status": "pass",
+      "sha256": "974b84ba1c0c0fa479b5dae524423f22bc11b5fcf8cb95c4199cd0f8873b2f33",
+      "expected": 5126,
+      "actual": 5126,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "974b84ba1c0c0fa479b5dae524423f22bc11b5fcf8cb95c4199cd0f8873b2f33",
+        "expected": 5126
+      },
+      "reasons": []
+    },
+    "debian/amd64/libcrypto-static.zsig": {
+      "status": "pass",
+      "sha256": "8a47fe5701309c2d2bfc9633e9f07a30fd5235e5bae38eb907ee6a8eae2f2109",
+      "expected": 10940,
+      "actual": 10940,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libcurl.zsig": {
+      "status": "pass",
+      "sha256": "65ec7c7975c13e4ccc54aa8b6b43ad841061ddf89781e645e60738c890861f6e",
+      "expected": 1340,
+      "actual": 1340,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libevent.zsig": {
+      "status": "pass",
+      "sha256": "6e2573890951eb6861fda22eeb88ade9435fefa7ddba5858598025f61913549c",
+      "expected": 1758,
+      "actual": 1758,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libgcc.zsig": {
+      "status": "pass",
+      "sha256": "b144a94196f091e8b9b5b3f245355c6e1c45b85d28ee6adcbc307c3eb3729d7a",
+      "expected": 10613,
+      "actual": 10613,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libgnutls.zsig": {
+      "status": "pass",
+      "sha256": "fe915dcd3a73dfe8c7afbe52689bedffe58464e5d111167f06bf081fd4644889",
+      "expected": 3959,
+      "actual": 3959,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/liblz4.zsig": {
+      "status": "pass",
+      "sha256": "4b0e4cd120d5e19dc4fc8a4b447feec5b255d5d3bd910fe2b43cfb0b522e8686",
+      "expected": 147,
+      "actual": 147,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/liblzma.zsig": {
+      "status": "pass",
+      "sha256": "7874fc009a6ceac2e89062f15174275ecdb978a904131c190fd5c9bc89a37e63",
+      "expected": 377,
+      "actual": 377,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libmbedtls.zsig": {
+      "status": "pass",
+      "sha256": "2d558f90afe2f42beef96b64599c582f2ed79f3e1f7cd1fddc128318ea9b43e5",
+      "expected": 1484,
+      "actual": 1484,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libpcre2.zsig": {
+      "status": "pass",
+      "sha256": "f40f653a1b1a67008c3f096560db9a0b31c6dc69c398693edc0c26f4d5a24af2",
+      "expected": 255,
+      "actual": 255,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libprotobuf.zsig": {
+      "status": "pass",
+      "sha256": "e62833afa4ad66b68422f90a2f7c90d03217bb37514ab87874f87f0ced2bef62",
+      "expected": 1721,
+      "actual": 1721,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "e62833afa4ad66b68422f90a2f7c90d03217bb37514ab87874f87f0ced2bef62",
+        "expected": 1721
+      },
+      "reasons": []
+    },
+    "debian/amd64/libsnappy.zsig": {
+      "status": "pass",
+      "sha256": "021a8126030fd47097b21a1979c2ef9e87b0bf6bfb2ed6e974b449b1fdae9bf4",
+      "expected": 64,
+      "actual": 64,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libsodium.zsig": {
+      "status": "pass",
+      "sha256": "f9b18622ef1d91fc162fa8736a38357434be904ad92396a5f535be6d742d8aa3",
+      "expected": 814,
+      "actual": 814,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libsqlite3.zsig": {
+      "status": "pass",
+      "sha256": "b92fa0a4a3daaaf1d31fff790d9a791d0bd091c8018e0ddc924bf5317dbc07e5",
+      "expected": 2635,
+      "actual": 2635,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libssl.zsig": {
+      "status": "pass",
+      "sha256": "2da280ed2ff8d9516da71de6f721ef74c357ce18fb4b7af7d6b9d272f72bfff0",
+      "expected": 13799,
+      "actual": 13799,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libstdc++.zsig": {
+      "status": "pass",
+      "sha256": "9c692e1304598b2c3c41b498fc667b06a57ca160720947f826343e78aff231d5",
+      "expected": 4320,
+      "actual": 4320,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libxml2.zsig": {
+      "status": "pass",
+      "sha256": "38efddf75803bb1dff2483db39623b4d4af02f493429344dbadc008e9f88191c",
+      "expected": 2479,
+      "actual": 2479,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/libzstd.zsig": {
+      "status": "pass",
+      "sha256": "7f84d191f3eeec122ad7c969bb9679a6e4e51be0dbfa1d07dad1fee5e790ec1f",
+      "expected": 713,
+      "actual": 713,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/amd64/zlib.zsig": {
+      "status": "pass",
+      "sha256": "424edf3d9929b1bcbd3bcaa66c27246d4c232223d0de171ade3ba3169fc8175c",
+      "expected": 125,
+      "actual": 125,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "424edf3d9929b1bcbd3bcaa66c27246d4c232223d0de171ade3ba3169fc8175c",
+        "expected": 125
+      },
+      "reasons": []
+    },
+    "debian/arm64/libavformat.zsig": {
+      "status": "pass",
+      "sha256": "766e2a1f916bb7c858f5affe9088873afc3612e9b15535488c4833b901dd495f",
+      "expected": 39313,
+      "actual": 39313,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libavutil.zsig": {
+      "status": "pass",
+      "sha256": "e491e0750d30cf8fa49401f624d7cb1fd1ea2293689c21a8035f283eee3d4b29",
+      "expected": 10526,
+      "actual": 10526,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libbrotli.zsig": {
+      "status": "pass",
+      "sha256": "a94c9ec4fc6c2d55488093efc5093144354e3b83f949f3c7db299e63b2e17720",
+      "expected": 1275,
+      "actual": 1275,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libbz2.zsig": {
+      "status": "pass",
+      "sha256": "57f133e69cd1b45c045658676b92ba981b4118923fa2aa8b19174855122f6651",
+      "expected": 254,
+      "actual": 254,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libc6.zsig": {
+      "status": "pass",
+      "sha256": "b596983cea780170e96cd7207b72d2bcc0c6b683bb93fbc9bb9f7a20ab999a35",
+      "expected": 31681,
+      "actual": 31681,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libcrypto-static.sdb": {
+      "status": "pass",
+      "sha256": "cfe256b3883fc3380124e5da82fc7aba4ada0364eea79f28fa8b59e774d00d82",
+      "expected": 63912,
+      "actual": 63912,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "cfe256b3883fc3380124e5da82fc7aba4ada0364eea79f28fa8b59e774d00d82",
+        "expected": 63912
+      },
+      "reasons": []
+    },
+    "debian/arm64/libcurl.zsig": {
+      "status": "pass",
+      "sha256": "f4867a99a2d56dc75a069689fd716fffdf1a7cf994b1c607c76270bda980f8eb",
+      "expected": 10538,
+      "actual": 10538,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libevent.zsig": {
+      "status": "pass",
+      "sha256": "e8e6f56599b28579d8dcc99d9704c2576b72710191445e07cb703a7e8026af18",
+      "expected": 13394,
+      "actual": 13394,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libgcc.zsig": {
+      "status": "pass",
+      "sha256": "7583fee6d4042ccab381b61118a38aee0632b094d41d0bcde457eda3b7d6b571",
+      "expected": 58847,
+      "actual": 58847,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libgnutls.zsig": {
+      "status": "pass",
+      "sha256": "b89e40e66ba0ad0ad3cde16673cc3fe7c82b7cb6b40d9b6ba0d1f07fc7408718",
+      "expected": 52892,
+      "actual": 52892,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/liblz4.zsig": {
+      "status": "pass",
+      "sha256": "683ed31d987567df19ee5fa33dcbbb65206edef1232c4eddc1320be71dba9170",
+      "expected": 147,
+      "actual": 147,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/liblzma.zsig": {
+      "status": "pass",
+      "sha256": "c0c0025720f9a70f7ddd15ca7392b0f5d1fe58f4a36010e68b5fa7da1dd5f4a4",
+      "expected": 1543,
+      "actual": 1543,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libmbedtls.zsig": {
+      "status": "pass",
+      "sha256": "82ef0aaea84230d9700c1b85592b0e0195b5c41c8120388c981e86ab1ffa7cdc",
+      "expected": 10052,
+      "actual": 10052,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libpcre2.zsig": {
+      "status": "pass",
+      "sha256": "8e895242026578004411955cf15c767f9a790dba46e41398e70699bfd0dbdf9c",
+      "expected": 251,
+      "actual": 251,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libprotobuf.sdb": {
+      "status": "pass",
+      "sha256": "93174cf7666cad5b1e412a48f01b5003334f5477803c9bc7794b41287503e54a",
+      "expected": 48821,
+      "actual": 48821,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "93174cf7666cad5b1e412a48f01b5003334f5477803c9bc7794b41287503e54a",
+        "expected": 48821
+      },
+      "reasons": []
+    },
+    "debian/arm64/libsnappy.zsig": {
+      "status": "pass",
+      "sha256": "be483e0c5906c019d5b88100d99591a6b3924ceacb48667fcf9e85db55c48dbd",
+      "expected": 52,
+      "actual": 52,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libsodium.zsig": {
+      "status": "pass",
+      "sha256": "8619523307404b9924d5703deefdd3156228b2220dd1302eec39065230e26862",
+      "expected": 771,
+      "actual": 771,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libsqlite3.zsig": {
+      "status": "pass",
+      "sha256": "1f2e95854093d88afcf88cdf2bd74ab4300d2a78d605cd547bf9baaf95026ed5",
+      "expected": 2624,
+      "actual": 2624,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libssl.zsig": {
+      "status": "pass",
+      "sha256": "4565d908599ca93bdae779ffddc26a2f1adc2d9e0f9f1ac3e7fac42538c448cc",
+      "expected": 13000,
+      "actual": 13000,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libstdc++.zsig": {
+      "status": "pass",
+      "sha256": "834e6dcb34d626f43586286fae33348073ed1f0973919621c2b3a008bcffbb65",
+      "expected": 3984,
+      "actual": 3984,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libxml2.zsig": {
+      "status": "pass",
+      "sha256": "c4cf63c752d301ceaf9c181c250b216d6322cc06caa3e48fd896608f77e962f0",
+      "expected": 2446,
+      "actual": 2446,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/libzstd.zsig": {
+      "status": "pass",
+      "sha256": "00f056dd084522bccfe784e0ee68ac1cb2ac80d10d6de60f91d605a7bfbdd610",
+      "expected": 696,
+      "actual": 696,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/arm64/zlib.zsig": {
+      "status": "pass",
+      "sha256": "2493f85462ab51fd4d8b219bfc1e5d7fdad5f53e00ededa2ae2425b0da7c8374",
+      "expected": 430,
+      "actual": 430,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "2493f85462ab51fd4d8b219bfc1e5d7fdad5f53e00ededa2ae2425b0da7c8374",
+        "expected": 430
+      },
+      "reasons": []
+    },
+    "debian/armhf/libavformat.zsig": {
+      "status": "pass",
+      "sha256": "ffda8fc6f12a99d6f9b68d94004eb6dee43eb43ed1ccac1f8a6818ae02138519",
+      "expected": 3407,
+      "actual": 3407,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libavutil.zsig": {
+      "status": "pass",
+      "sha256": "900dd8a70224754612e8747fcb0c9a26000a9d5f5491375977fc119ec979e9bb",
+      "expected": 1080,
+      "actual": 1080,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libbrotli.zsig": {
+      "status": "pass",
+      "sha256": "052ce82fe49e6d4ac7dec81595d5c5be417180cc962e3b17b6517c512d4934ac",
+      "expected": 288,
+      "actual": 288,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libbz2.zsig": {
+      "status": "pass",
+      "sha256": "e3c03128e690ff0f55245a079b86209f632b707c9d0875041d117fd88f4cc4d5",
+      "expected": 69,
+      "actual": 69,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libc6.zsig": {
+      "status": "pass",
+      "sha256": "181819752dda33b8b64dcdeb875bc25c82120f971b35951db1ed312f5a58417a",
+      "expected": 6933,
+      "actual": 6933,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libcrypto-static.zsig": {
+      "status": "pass",
+      "sha256": "75d97f412c4c1f94e3080776b72616d6c209d11c6a5981d2079b42000e1b50de",
+      "expected": 17328,
+      "actual": 17328,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libcurl.zsig": {
+      "status": "pass",
+      "sha256": "3bf7cd3301f738f0f7b87cc94d6969c568c590702944ac4ed2c795b07fe4bbc3",
+      "expected": 1805,
+      "actual": 1805,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libevent.zsig": {
+      "status": "pass",
+      "sha256": "4fa631149d8410ab3d7316ea77e82157aa359089533d0569017d910ee3f17bf3",
+      "expected": 1322,
+      "actual": 1322,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libgcc.zsig": {
+      "status": "pass",
+      "sha256": "03babdbcc0aa43defa4a67df66fa4b09c1aaf3d9b4b61bc13afe0b83e2b00bab",
+      "expected": 2058,
+      "actual": 2058,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libgnutls.zsig": {
+      "status": "pass",
+      "sha256": "d8927ebe67b2d41472a59c14be49a6f00c47eaa41c0475a95259636e0f800d19",
+      "expected": 4365,
+      "actual": 4365,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/liblz4.zsig": {
+      "status": "pass",
+      "sha256": "ded0199fe964876d86ee9df1aabe9896f0bada8c32eaf844dbf8d7c68f3fb02c",
+      "expected": 215,
+      "actual": 215,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/liblzma.zsig": {
+      "status": "pass",
+      "sha256": "9712308aa5f9c76049dcc25618dbcd7cae741ae55a43d2b0f569b72af6caa611",
+      "expected": 500,
+      "actual": 500,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libmbedtls.zsig": {
+      "status": "pass",
+      "sha256": "8b7d004797d4323efa16e46ca65b4efd302a8e8d8f877e69707364fdaf61b201",
+      "expected": 1923,
+      "actual": 1923,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libpcre2.zsig": {
+      "status": "pass",
+      "sha256": "fa81f39d1c7517719c8258ea5357d9af18e39078b4854c395f15bf1275d2b185",
+      "expected": 398,
+      "actual": 398,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libprotobuf.sdb": {
+      "status": "pass",
+      "sha256": "643f0251c0ab21187ce43cdab07452db0bf03a9b7d8cad0d2de83d701b63a756",
+      "expected": 14186,
+      "actual": 14186,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "643f0251c0ab21187ce43cdab07452db0bf03a9b7d8cad0d2de83d701b63a756",
+        "expected": 14186
+      },
+      "reasons": []
+    },
+    "debian/armhf/libsnappy.zsig": {
+      "status": "pass",
+      "sha256": "ca5e7eed963235e46ad06c7f7b027ca50f71748b4c8556341dac767531dbedc0",
+      "expected": 98,
+      "actual": 98,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libsodium.zsig": {
+      "status": "pass",
+      "sha256": "04cb70c4d35f24fc92dd0b145202bb997c369058a368295e5c58556bd0d227a5",
+      "expected": 1041,
+      "actual": 1041,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libsqlite3.zsig": {
+      "status": "pass",
+      "sha256": "e8f08a07677b248bb45459701aa8f349453dfbbdb797e14de93c98e30fdd1a10",
+      "expected": 4028,
+      "actual": 4028,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libssl.zsig": {
+      "status": "pass",
+      "sha256": "249b5d5e364df6464de189041e647e185b08d5651d96691d50e57cb3010be63d",
+      "expected": 2188,
+      "actual": 2188,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libstdc++.zsig": {
+      "status": "pass",
+      "sha256": "be81d15ec6ad39a21622ad21f1c5d60830bad9130d95754e33d6051c967f1019",
+      "expected": 11243,
+      "actual": 11243,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libxml2.zsig": {
+      "status": "pass",
+      "sha256": "e4c2f0360a97fee481cff6bdcd949de69d3a91e2d4734303fc1b5739f8bf00e3",
+      "expected": 4981,
+      "actual": 4981,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/libzstd.zsig": {
+      "status": "pass",
+      "sha256": "cc059296b340395650c619470a8b92663392ee8dd05a1a47e250e766055ec3de",
+      "expected": 1135,
+      "actual": 1135,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/armhf/zlib.zsig": {
+      "status": "pass",
+      "sha256": "5312499cde3f82e9f28ef878d0d71ee5a97c5871ebb242b0b1a71daca03cd86a",
+      "expected": 212,
+      "actual": 212,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libavformat.zsig": {
+      "status": "pass",
+      "sha256": "adf93561f334886a6152b13a6eb44f9592d2a961a7c40fe8b8cf90632f05abd9",
+      "expected": 3822,
+      "actual": 3822,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libavutil.zsig": {
+      "status": "pass",
+      "sha256": "c39f881c555181ce0f14eaf5ab8fa62de601a4b6dc6732ff1cf2a9d51fee3981",
+      "expected": 1130,
+      "actual": 1130,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libbrotli.zsig": {
+      "status": "pass",
+      "sha256": "5fbe90314dd1416ac6d9910d807a27f24d3bb3d226a4bc89c83d834709bfab02",
+      "expected": 453,
+      "actual": 453,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libbz2.zsig": {
+      "status": "pass",
+      "sha256": "d82ee3214b06d4267474b54f84915e664c5cca3ebbe64bf6d5dfd1df712a2a41",
+      "expected": 86,
+      "actual": 86,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libc6.zsig": {
+      "status": "pass",
+      "sha256": "a7ac75b66d80696bca566f32eceb65bbfd343d0d4d9f8acfbdc32f93c5e4f0de",
+      "expected": 7753,
+      "actual": 7753,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libcrypto-static.zsig": {
+      "status": "pass",
+      "sha256": "d46fb8b60f7c7be091234e5e522d855275f86ae605cfa4356a41e0913e6b0318",
+      "expected": 19737,
+      "actual": 19737,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libcurl.zsig": {
+      "status": "pass",
+      "sha256": "e3ed6eec9f1e3b02c5d497685ef354abf257bd46c4abb40bece9ed5eba77a3a3",
+      "expected": 2080,
+      "actual": 2080,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libevent.zsig": {
+      "status": "pass",
+      "sha256": "880ff0084241ecda207a9d4f0d70d871c457bbd4cede4cb2fe8b152214e4738d",
+      "expected": 1503,
+      "actual": 1503,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libgcc.zsig": {
+      "status": "pass",
+      "sha256": "c82da4ddbfcd69424d46afac8d11e73bec7c75b9d889b6e67c827ee3e90b0b91",
+      "expected": 941,
+      "actual": 941,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libgnutls.zsig": {
+      "status": "pass",
+      "sha256": "f3bca689d5c5519fd908f39d7136b0ec73e40cab4df240fa8125a791d6e22f04",
+      "expected": 5065,
+      "actual": 5065,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/liblz4.zsig": {
+      "status": "pass",
+      "sha256": "53f2ab5d24545cf4f292ec41467d18c527a180c201c2c8007af6482b81a46b16",
+      "expected": 289,
+      "actual": 289,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/liblzma.zsig": {
+      "status": "pass",
+      "sha256": "082b62510eac689376074af5daca5e3a817195fa3dab893d1488f6034f1c62c6",
+      "expected": 607,
+      "actual": 607,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libpcre2.zsig": {
+      "status": "pass",
+      "sha256": "5b36cb11a1f6291c9529007de0b03553218a64d47406fe1c6f01ec1c6ce6c321",
+      "expected": 563,
+      "actual": 563,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libprotobuf.sdb": {
+      "status": "pass",
+      "sha256": "ae3c511c28cdd3cbc3e237b7679e2192be343e6155a58a3ca4193a84395827d0",
+      "expected": 17408,
+      "actual": 17408,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "ae3c511c28cdd3cbc3e237b7679e2192be343e6155a58a3ca4193a84395827d0",
+        "expected": 17408
+      },
+      "reasons": []
+    },
+    "debian/i386/libsnappy.zsig": {
+      "status": "pass",
+      "sha256": "7df0354b6ea03ff838bcfd7b47d82db929f3b300e3d2ed6673260795f8b681a3",
+      "expected": 124,
+      "actual": 124,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libsodium.zsig": {
+      "status": "pass",
+      "sha256": "4a048a59312c76091e18511e01b5c868c5518f0b80fc3009b0b86b52f5c333bf",
+      "expected": 1524,
+      "actual": 1524,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libsqlite3.zsig": {
+      "status": "pass",
+      "sha256": "d51818f8c47525f7314c6b6e7e38274b615c2956456b977ceafd9dc31c0fffb4",
+      "expected": 4753,
+      "actual": 4753,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libssl.zsig": {
+      "status": "pass",
+      "sha256": "bdb7409add17e824900ba2b1e441816474db4bb670e362f9678b903cb61a48d6",
+      "expected": 2353,
+      "actual": 2353,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libstdc++.zsig": {
+      "status": "pass",
+      "sha256": "fb703daf7be5de08f474277ccffb174fbc932dcdc6818d48753e09ae9e65e908",
+      "expected": 6591,
+      "actual": 6591,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libxml2.zsig": {
+      "status": "pass",
+      "sha256": "1fa5054a49ee8b3e729885942d5929b57449f93c6f010e3b0a821ade8cfcc9fa",
+      "expected": 4944,
+      "actual": 4944,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/libzstd.zsig": {
+      "status": "pass",
+      "sha256": "e2aca6474c61a7182cb1230355822c2a8e962d076d971d430652ad6ac16bde83",
+      "expected": 1263,
+      "actual": 1263,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "debian/i386/zlib.zsig": {
+      "status": "pass",
+      "sha256": "a473033e38fb64a22ce35c0fc448e68c82463cef1fac15111c8154eefe915c4a",
+      "expected": 263,
+      "actual": 263,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "dji/DJIDevice.zsig": {
+      "status": "pass",
+      "sha256": "fea013dddc43c38c86219f2f46bed764c630f28e96d28c2a393a454a3d4f7a86",
+      "expected": 123,
+      "actual": 123,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "dji/DJIUavService.zsig": {
+      "status": "pass",
+      "sha256": "a73f3393287a1114b05adada7ba0e69beb7dab1e809128c5776b7aaf3231e7dc",
+      "expected": 12,
+      "actual": 12,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "dji/libsdk_base-fly121.zsig": {
+      "status": "fail",
+      "reason": "pack_format",
+      "error": "invalid CDB signature record",
+      "sha256": "6c9406b6c788f239bd34267f7e48a9d1fdeb4ec29d8738f434b7a28f3bff60bd",
+      "pinned": null
+    },
+    "dji/libwaes-fly121.zsig": {
+      "status": "pass",
+      "sha256": "25e2f93d43e0fd48a8c221277e9e05233af87909121772dbadee98d2934e6d66",
+      "expected": 605,
+      "actual": 605,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "embedded/arm-none-eabi/freertos-cm0.zsig": {
+      "status": "pass",
+      "sha256": "dc25f968e04b17aa7798ca32900610c621556465f371e4b24e1a0928fb291c39",
+      "expected": 322,
+      "actual": 322,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "dc25f968e04b17aa7798ca32900610c621556465f371e4b24e1a0928fb291c39",
+        "expected": 322
+      },
+      "reasons": []
+    },
+    "embedded/arm-none-eabi/freertos-cm3.zsig": {
+      "status": "pass",
+      "sha256": "3a32d842188e0089636c080d506b25480d13c47f5f852dd993cc1d25c1f70c6d",
+      "expected": 333,
+      "actual": 333,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "embedded/arm-none-eabi/freertos-cm4.zsig": {
+      "status": "pass",
+      "sha256": "f9acca31108f132a2a3ddd1518a93e7ae3656a3dacd07cebb63fc1bac01e7b08",
+      "expected": 336,
+      "actual": 336,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "f9acca31108f132a2a3ddd1518a93e7ae3656a3dacd07cebb63fc1bac01e7b08",
+        "expected": 336
+      },
+      "reasons": []
+    },
+    "embedded/arm-none-eabi/freertos-cm7.zsig": {
+      "status": "pass",
+      "sha256": "f38fbe58daf30bba6da38132d14ace0f1d46523536ad6db2765d2ec0ce7833a8",
+      "expected": 336,
+      "actual": 336,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "embedded/arm-none-eabi/newlib-libm-v7em.zsig": {
+      "status": "pass",
+      "sha256": "6016137dea08ce5990bef28eb4d8e741437b93cf3217342d3346ed25b4a249f7",
+      "expected": 821,
+      "actual": 821,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "embedded/arm-none-eabi/newlib-v6m.zsig": {
+      "status": "pass",
+      "sha256": "1dd74a178d9433ac356225f0155b4ea55aeb0399d094f3e47d8d84e634d649aa",
+      "expected": 2052,
+      "actual": 2052,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "embedded/arm-none-eabi/newlib-v7em.zsig": {
+      "status": "pass",
+      "sha256": "7152fbcbeb048f75ed4511d867f042afc370902c83cb3ec7b92c8d0b1d083d10",
+      "expected": 1697,
+      "actual": 1697,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "embedded/arm-none-eabi/newlib-v7m.zsig": {
+      "status": "pass",
+      "sha256": "d5432ac81201828ca9fe28c340c5b6058cfda90acfaacfa6d890d95645714511",
+      "expected": 1718,
+      "actual": 1718,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "d5432ac81201828ca9fe28c340c5b6058cfda90acfaacfa6d890d95645714511",
+        "expected": 1718
+      },
+      "reasons": []
+    },
+    "go/amd64/go1.23-stdlib.zsig": {
+      "status": "pass",
+      "sha256": "b498de7168d3d41b8b65f6f38b89a028b477be4666780708da32cd0b05d0d231",
+      "expected": 3450,
+      "actual": 3450,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "b498de7168d3d41b8b65f6f38b89a028b477be4666780708da32cd0b05d0d231",
+        "expected": 3450
+      },
+      "reasons": []
+    },
+    "go/arm64/go1.23-stdlib.zsig": {
+      "status": "pass",
+      "sha256": "b267b23b07b8bcf67d4173040bd418b2f98ba0df5bc0401fb2ed14a4d573747a",
+      "expected": 7364,
+      "actual": 7364,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "b267b23b07b8bcf67d4173040bd418b2f98ba0df5bc0401fb2ed14a4d573747a",
+        "expected": 7364
+      },
+      "reasons": []
+    },
+    "go/x86/go1.23-stdlib.zsig": {
+      "status": "pass",
+      "sha256": "b153f534e87f82b10d06fde6dfab69478e13bd153c19ef1a398363e1b4d636d3",
+      "expected": 3256,
+      "actual": 3256,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "b153f534e87f82b10d06fde6dfab69478e13bd153c19ef1a398363e1b4d636d3",
+        "expected": 3256
+      },
+      "reasons": []
+    },
+    "juniper/junos-kmd-21.3.zsig": {
+      "status": "pass",
+      "sha256": "7becd3e6cfcc9c7ff5e3422efb930be13984c26ea51e6321905a6af252f0ac71",
+      "expected": 3032,
+      "actual": 3032,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "macos/arm64/libSystem.zsig": {
+      "status": "pass",
+      "sha256": "8ccd276cb1e40ddc35f7398143580c66215074076fdec0dc30af3b2bfa5fedb5",
+      "expected": 1855,
+      "actual": 1855,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "8ccd276cb1e40ddc35f7398143580c66215074076fdec0dc30af3b2bfa5fedb5",
+        "expected": 1855
+      },
+      "reasons": []
+    },
+    "macos/arm64/libm.zsig": {
+      "status": "pass",
+      "sha256": "78e9b4a794a6f5428f5893a531b989b1cd1fca00ddc9261cdbc6449adf267a59",
+      "expected": 841,
+      "actual": 841,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "78e9b4a794a6f5428f5893a531b989b1cd1fca00ddc9261cdbc6449adf267a59",
+        "expected": 841
+      },
+      "reasons": []
+    },
+    "macos/x86_64/libSystem.zsig": {
+      "status": "pass",
+      "sha256": "1eba6112e5b2ef166fcd56040ccd8c357ecd6993512c40e2e2f7dbb8d5ff9edc",
+      "expected": 614,
+      "actual": 614,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "macos/x86_64/libm.zsig": {
+      "status": "pass",
+      "sha256": "8d40cbb2b9f993616cd616ac835ccb6624f891ee7fba9912189f7e13dcb1778a",
+      "expected": 715,
+      "actual": 715,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "8d40cbb2b9f993616cd616ac835ccb6624f891ee7fba9912189f7e13dcb1778a",
+        "expected": 715
+      },
+      "reasons": []
+    },
+    "musl/aarch64/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "308970fcddf1fc232a92f8e9b26b0a503ce5a0d03831e85539f960af64df13d0",
+      "expected": 7985,
+      "actual": 7985,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "308970fcddf1fc232a92f8e9b26b0a503ce5a0d03831e85539f960af64df13d0",
+        "expected": 7985
+      },
+      "reasons": []
+    },
+    "musl/armhf/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "02fe34efe1db274ce388bf5389e524424dd531d837ffbe3465f2118285245fd3",
+      "expected": 2764,
+      "actual": 2764,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "02fe34efe1db274ce388bf5389e524424dd531d837ffbe3465f2118285245fd3",
+        "expected": 2764
+      },
+      "reasons": []
+    },
+    "musl/armv7/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "a9a523313cee76612fc9eb1a05e4152212b696164173be2757ce73c14cdf0489",
+      "expected": 2616,
+      "actual": 2616,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "a9a523313cee76612fc9eb1a05e4152212b696164173be2757ce73c14cdf0489",
+        "expected": 2616
+      },
+      "reasons": []
+    },
+    "musl/ppc64le/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "56733081c3f3c7c15233f2ead500b09ff078808986bbc3819766bad0ccfeca53",
+      "expected": 3422,
+      "actual": 3422,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "56733081c3f3c7c15233f2ead500b09ff078808986bbc3819766bad0ccfeca53",
+        "expected": 3422
+      },
+      "reasons": []
+    },
+    "musl/riscv64/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "dfbf973be7e1f7685d680a4d0a0da9aaedcc70b496ce0baac84bca084620c07d",
+      "expected": 1836,
+      "actual": 1836,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "dfbf973be7e1f7685d680a4d0a0da9aaedcc70b496ce0baac84bca084620c07d",
+        "expected": 1836
+      },
+      "reasons": []
+    },
+    "musl/s390x/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "52f9c18e771855ef43d05cd23699f21224122392b574f2231b3aa18f3e10eeed",
+      "expected": 2869,
+      "actual": 2869,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "52f9c18e771855ef43d05cd23699f21224122392b574f2231b3aa18f3e10eeed",
+        "expected": 2869
+      },
+      "reasons": []
+    },
+    "musl/x86/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "77f58c845cc09858cd7bd6c1874340fada3dea5a14f0a0fcb0842ce254a13ebd",
+      "expected": 3039,
+      "actual": 3039,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "77f58c845cc09858cd7bd6c1874340fada3dea5a14f0a0fcb0842ce254a13ebd",
+        "expected": 3039
+      },
+      "reasons": []
+    },
+    "musl/x86_64/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "05069ed60706250d9d0751f4d7521f6be0fbedb52adad040015a3917985d614f",
+      "expected": 2092,
+      "actual": 2092,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "05069ed60706250d9d0751f4d7521f6be0fbedb52adad040015a3917985d614f",
+        "expected": 2092
+      },
+      "reasons": []
+    },
+    "openwrt/mips64_octeonplus/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "190981b90c6ff7e03b5101f4347438aee610b74abff9d12c24dbd4a07c9e891c",
+      "expected": 1870,
+      "actual": 1870,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "190981b90c6ff7e03b5101f4347438aee610b74abff9d12c24dbd4a07c9e891c",
+        "expected": 1870
+      },
+      "reasons": []
+    },
+    "openwrt/mips_24kc/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "f2988a34e9dab52c07a85787d88f77e3583e165719c1568319a05ac17f372b2a",
+      "expected": 1929,
+      "actual": 1929,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "f2988a34e9dab52c07a85787d88f77e3583e165719c1568319a05ac17f372b2a",
+        "expected": 1929
+      },
+      "reasons": []
+    },
+    "openwrt/mips_mips32/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "4d531a813e8dd7ff8dc145b2ef15346cbaa5c5cbb2f402c49e95f03e28254a3a",
+      "expected": 1929,
+      "actual": 1929,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "openwrt/mipsel_24kc/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "081a9d6e7cb47419c04f9bda83cda1bac550257da4990999c1aed5fba5521813",
+      "expected": 1929,
+      "actual": 1929,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "081a9d6e7cb47419c04f9bda83cda1bac550257da4990999c1aed5fba5521813",
+        "expected": 1929
+      },
+      "reasons": []
+    },
+    "openwrt/mipsel_mips32/musl-libc.zsig": {
+      "status": "pass",
+      "sha256": "08a072ffe5465c52a38f21cba2b10580a3f55fe467dec23871bb6c1519f8445c",
+      "expected": 1929,
+      "actual": 1929,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "rust/amd64/rustc-1.95.0.zsig": {
+      "status": "pass",
+      "sha256": "dd895c1103fca5c0c7fa94a530a4abe2a6dbf0591faf3e9958e6e2922bc5b5fb",
+      "expected": 3188,
+      "actual": 3188,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "dd895c1103fca5c0c7fa94a530a4abe2a6dbf0591faf3e9958e6e2922bc5b5fb",
+        "expected": 3188
+      },
+      "reasons": []
+    },
+    "uclibc/arm32/uclibc-libc.zsig": {
+      "status": "pass",
+      "sha256": "f7475418c3d400556aa3dfcb04bd48cd65026d533db0b7260403b3402fa2513a",
+      "expected": 3269,
+      "actual": 3269,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "f7475418c3d400556aa3dfcb04bd48cd65026d533db0b7260403b3402fa2513a",
+        "expected": 3269
+      },
+      "reasons": []
+    },
+    "uclibc/arm64/uclibc-libc.zsig": {
+      "status": "pass",
+      "sha256": "ef517c8df85e02948767c8800b81db204725c32d258a997df435ebb0d7746d9f",
+      "expected": 6796,
+      "actual": 6796,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "ef517c8df85e02948767c8800b81db204725c32d258a997df435ebb0d7746d9f",
+        "expected": 6796
+      },
+      "reasons": []
+    },
+    "uclibc/mips32/uclibc-libc.zsig": {
+      "status": "pass",
+      "sha256": "696f740ba1aeb1496dae9e62b29be849d363be6123f184b5078d364a32871ea0",
+      "expected": 2677,
+      "actual": 2677,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "696f740ba1aeb1496dae9e62b29be849d363be6123f184b5078d364a32871ea0",
+        "expected": 2677
+      },
+      "reasons": []
+    },
+    "uclibc/mips64-n32/uclibc-libc.zsig": {
+      "status": "pass",
+      "sha256": "c9170f5eeb8f3b34d9c3a6356b0051e9fc09968dc6522ef5fdd32eae2dee9c40",
+      "expected": 2194,
+      "actual": 2194,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "c9170f5eeb8f3b34d9c3a6356b0051e9fc09968dc6522ef5fdd32eae2dee9c40",
+        "expected": 2194
+      },
+      "reasons": []
+    },
+    "uclibc/mips64/uclibc-libc.zsig": {
+      "status": "pass",
+      "sha256": "2eae0a949297229c2c08f4aeb70083daf37829b4a804f636a93cd0fe7eed82cf",
+      "expected": 2077,
+      "actual": 2077,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "2eae0a949297229c2c08f4aeb70083daf37829b4a804f636a93cd0fe7eed82cf",
+        "expected": 2077
+      },
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libbz2.zsig": {
+      "status": "pass",
+      "sha256": "36c085a80a3e45f2800afba4be3ab75c953e7b20d0dfa20cd85c9bc44a604d63",
+      "expected": 64,
+      "actual": 64,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libc.zsig": {
+      "status": "pass",
+      "sha256": "22c5c0d3b77f01337cc0f27d512d92c6753301c942f02e115b200acead7d5933",
+      "expected": 3815,
+      "actual": 3815,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libcjson.zsig": {
+      "status": "pass",
+      "sha256": "27429e6dd6c54418d0e00a484094a6289a075a7228571e0f61a8f39d61b31a5a",
+      "expected": 156,
+      "actual": 156,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libcplus-krnl.zsig": {
+      "status": "pass",
+      "sha256": "ba88e88d766ae083119d196c785f848c455fec5d90ebe82ce582b36c4cb60c2e",
+      "expected": 50,
+      "actual": 50,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libcrypto.zsig": {
+      "status": "pass",
+      "sha256": "3825c35c37ebab6e909c243e334a1a4a34e57dd46f3218ca31b030d02ec0c2d7",
+      "expected": 11582,
+      "actual": 11582,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libcurl.zsig": {
+      "status": "pass",
+      "sha256": "6c120f0ba2119243d29924039695a51d8702817374920a320a2fa831a2480556",
+      "expected": 1878,
+      "actual": 1878,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libdl.zsig": {
+      "status": "pass",
+      "sha256": "3baa4cb9e7d17b3d05c4172a4da9dbca90de4fac5fb4a7be965f133dc453d658",
+      "expected": 208,
+      "actual": 208,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libmbedtls_hash.zsig": {
+      "status": "pass",
+      "sha256": "d57c304d90a8b14aacb1b6c7eb03b66a176d3515f73b0962b925a9fbd8b23eb9",
+      "expected": 37,
+      "actual": 37,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libmosquitto.zsig": {
+      "status": "pass",
+      "sha256": "4bf088638a7ef6a47e249a6fe4f2fc19d54479ff0f95f08b781ebc0061637d14",
+      "expected": 251,
+      "actual": 251,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libnet.zsig": {
+      "status": "pass",
+      "sha256": "477d5eb823490cb3c97c73281945bde035801acd42dc9d450862be729766e889",
+      "expected": 103,
+      "actual": 103,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libomp.zsig": {
+      "status": "pass",
+      "sha256": "d912a24d28dee48ca11b2d9ff776b8c08d4213fd34a0a6150fb7a7f7ee17760d",
+      "expected": 1666,
+      "actual": 1666,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libssl.zsig": {
+      "status": "pass",
+      "sha256": "ed678c7a4c5121da41e40170bc866a1d0693eaac02f6fbf0c8cf0e4d670ccdf0",
+      "expected": 1669,
+      "actual": 1669,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libunix.zsig": {
+      "status": "pass",
+      "sha256": "d017d2eb30379009a84da8753d3634f368851ebfccbfe66c8451a428b70e4665",
+      "expected": 96,
+      "actual": 96,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libuuid.zsig": {
+      "status": "pass",
+      "sha256": "31249cc059fbee1b9e5d029dde3abe2e185f2c4e707800bfafd42cb2ba2fc8aa",
+      "expected": 23,
+      "actual": 23,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libxml.zsig": {
+      "status": "pass",
+      "sha256": "d7c0739cefc0dedc1b2d1e26f5d6315613e1cd49299e9de67ec9800a3aaf06b1",
+      "expected": 433,
+      "actual": 433,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-libz.zsig": {
+      "status": "pass",
+      "sha256": "8c1534dd9b02e1a679f1c34fc4e1309cbd415de60ee4343409e38a4619debf53",
+      "expected": 151,
+      "actual": 151,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "8c1534dd9b02e1a679f1c34fc4e1309cbd415de60ee4343409e38a4619debf53",
+        "expected": 151
+      },
+      "reasons": []
+    },
+    "vxworks/x86_64/vxworks7-sqlite3.zsig": {
+      "status": "pass",
+      "sha256": "8a68b005c7507dd584c8506b09812d66ab06b1f50359026f3b291ed45036aa7e",
+      "expected": 3533,
+      "actual": 3533,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "15eced6f6df5ce15d975ffacb4f55f76e10818e20b0fcad4feb381da5a17dd42",
+      "expected": 250,
+      "actual": 250,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "71328353b655cbf139c83e43c159640174f7fe8ea03e48e6b02c5c1cb2002be7",
+      "expected": 182,
+      "actual": 182,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "71328353b655cbf139c83e43c159640174f7fe8ea03e48e6b02c5c1cb2002be7",
+        "expected": 182
+      },
+      "reasons": []
+    },
+    "windows/arm64/vs2019-msvcp140_1.zsig": {
+      "status": "pass",
+      "sha256": "b03f8bd60c233fe1df30fc88dd678795c3def3f5f89dc61459e23d04743ccdad",
+      "expected": 8,
+      "actual": 8,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-msvcp140_2.zsig": {
+      "status": "pass",
+      "sha256": "896fa2499ed055224332a08a1d745f80a13a34264a9556366628045758dddd75",
+      "expected": 45,
+      "actual": 45,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-msvcp140_atomic_wait.zsig": {
+      "status": "pass",
+      "sha256": "46e484d7eaf7f984f3599da3c495c515b42633adb39c1e966e74d41afffd66f7",
+      "expected": 33,
+      "actual": 33,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-msvcp140_codecvt_ids.zsig": {
+      "status": "pass",
+      "sha256": "174807d9e351218c12f493235cbfc74af25aa9e1fd8e3feaa985b7b8ff351a93",
+      "expected": 1,
+      "actual": 1,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "047a5970223484c02e807655d0711932e01cc40168e6e7fa8b30faf8fb960c4c",
+      "expected": 131,
+      "actual": 131,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "d015ddf108dd51e1a51ccd0a67483012979b5f241ac8a7b7c31d622b3368a361",
+      "expected": 232,
+      "actual": 232,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-vcomp140.zsig": {
+      "status": "pass",
+      "sha256": "cb84102df0ec3f7311549e577a4bd20feaa27621e80527135339342cc7fea915",
+      "expected": 110,
+      "actual": 110,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "d1c23c78767728c860cd1fce393a3e6aaca0c7c2048a2331d810ea79b28bffc4",
+      "expected": 68,
+      "actual": 68,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2019-vcruntime140_1.zsig": {
+      "status": "pass",
+      "sha256": "17d01fc57a6cfe8b8dc100fe1e4ffa87748e557e2b6fde472d9ee7470908386b",
+      "expected": 8,
+      "actual": 8,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "92cd1b4bc3fbdf5310268c5ab90477b0c24e017bc75447edbe8aca0411357af8",
+      "expected": 248,
+      "actual": 248,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-mfcm140.zsig": {
+      "status": "pass",
+      "sha256": "6cd7ad1cb10c41449d9ef76c7d067523a9e16e3d73280b8ff2efe4a3ba0b057f",
+      "expected": 24,
+      "actual": 24,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-mfcm140u.zsig": {
+      "status": "pass",
+      "sha256": "63d9625fa6c305d75967e16c3079a8df6636fb3a51ce1f0578af9e4124569caf",
+      "expected": 24,
+      "actual": 24,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "fbe54247316db0f0b9e6c8d23705aefd80ea55f7f80101398e106f556e60e739",
+      "expected": 176,
+      "actual": 176,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-msvcp140_1.zsig": {
+      "status": "pass",
+      "sha256": "254d3ce86ac603a1d679b7b06cf8f2f6f41f116b0a0e9fab5aae693d864f3722",
+      "expected": 8,
+      "actual": 8,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-msvcp140_2.zsig": {
+      "status": "pass",
+      "sha256": "240b27cdf7a714b90443952b32b1934b74746d62c69020a9e3d48f64563d9baf",
+      "expected": 45,
+      "actual": 45,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-msvcp140_atomic_wait.zsig": {
+      "status": "pass",
+      "sha256": "0f30de6c838e9b2a4580594ea2dad40a5d47cd4413854e2ce62bd23afb8c0fc0",
+      "expected": 33,
+      "actual": 33,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-msvcp140_codecvt_ids.zsig": {
+      "status": "pass",
+      "sha256": "95ba96bd67f49d9affd92baf6ff7cc8628f7232750b81134ef37407b592ad365",
+      "expected": 1,
+      "actual": 1,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "ec8499b63c6a0e15d47d89f54b5458da6e1a2cb7db42b2622a067a877788fe79",
+      "expected": 131,
+      "actual": 131,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "ab6c2cfca4d536e4e82cd01be0af042f312ed5fbe3bde5b4f9cf8fad4a7b1a44",
+      "expected": 234,
+      "actual": 234,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-vcomp140_system.zsig": {
+      "status": "pass",
+      "sha256": "f18c6d264822271bbc567b43d359852ed65fa91a1c93b0d847464a771764c33b",
+      "expected": 110,
+      "actual": 110,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "39dfa0784aa277f4f11455aa683a1586884ecca18a745ad0ae10564291f484aa",
+      "expected": 69,
+      "actual": 69,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "39dfa0784aa277f4f11455aa683a1586884ecca18a745ad0ae10564291f484aa",
+        "expected": 69
+      },
+      "reasons": []
+    },
+    "windows/arm64/vs2022-vcruntime140_1.zsig": {
+      "status": "pass",
+      "sha256": "1e842b1d6c40670c579b51eac06485699f294f366f91c0abbeebc872e4deeb88",
+      "expected": 8,
+      "actual": 8,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/arm64/vs2022-vcruntime140_threads.zsig": {
+      "status": "pass",
+      "sha256": "c56018246d5917e47fb142a690e56012c38b0aa7140ce27c84fcb8cb2255a83e",
+      "expected": 28,
+      "actual": 28,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2008-atl90.30729.6161.Microsoft_VC90_ATL.QFE.zsig": {
+      "status": "pass",
+      "sha256": "14f4b2ae1c013a2d156bd00f26bbd6db8f41db2541dd46516b16ac47a47bc144",
+      "expected": 233,
+      "actual": 233,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2008-mfc90.30729.6161.Microsoft_VC90_MFC.QFE.zsig": {
+      "status": "pass",
+      "sha256": "bb20f00c19517fb72e147d4640ba45cf0db7682ecd77223d2cce8dead09fb364",
+      "expected": 11438,
+      "actual": 11438,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2008-mfc90u.30729.6161.Microsoft_VC90_MFC.QFE.zsig": {
+      "status": "pass",
+      "sha256": "c2e726c736daf5f6dbd16e327b377503a0a7ac2a54d86b4fdce7447aeaf7eb1f",
+      "expected": 11450,
+      "actual": 11450,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2008-mfcm90.30729.6161.Microsoft_VC90_MFC.QFE.zsig": {
+      "status": "pass",
+      "sha256": "0e2fc076c00a2c46962630058b5f3eafe941a72c146338360e3b252c9b0104be",
+      "expected": 93,
+      "actual": 93,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2008-mfcm90u.30729.6161.Microsoft_VC90_MFC.QFE.zsig": {
+      "status": "pass",
+      "sha256": "d3b282521a4b4f034a09dbb91310892c6a86bb8b8a25dd453c873a53ee370e31",
+      "expected": 93,
+      "actual": 93,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2008-msvcm90.30729.6161.Microsoft_VC90_CRT.QFE.zsig": {
+      "status": "pass",
+      "sha256": "11beb61b990bf9b6387f8fda03ff93de705364f5ec7bd204ba60c4df7952f64a",
+      "expected": 212,
+      "actual": 212,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2008-msvcp90.30729.6161.Microsoft_VC90_CRT.QFE.zsig": {
+      "status": "pass",
+      "sha256": "e1eb3911d117a096a32aa1fd9fa46eacded4af23a6f24cc0dc2e87c51682bd0d",
+      "expected": 9,
+      "actual": 9,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2008-msvcr90.30729.6161.Microsoft_VC90_CRT.QFE.zsig": {
+      "status": "pass",
+      "sha256": "88c5088b4a4cdd01849b081183853797ecea69089f40a9b0d8e95c24118aff46",
+      "expected": 1335,
+      "actual": 1335,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2008-vcomp90.30729.6161.Microsoft_VC90_OpenMP.QFE.zsig": {
+      "status": "pass",
+      "sha256": "7e8dd889f731ff333b1fb4a1c9a82919a003c6a606b362e418ba54ffa1e15184",
+      "expected": 110,
+      "actual": 110,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2012-atl110.zsig": {
+      "status": "pass",
+      "sha256": "ac42770d15964d5a41496753c952a4ce1589c69dddb1064faffe8589c73b92bf",
+      "expected": 56,
+      "actual": 56,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2012-mfcm110.zsig": {
+      "status": "pass",
+      "sha256": "5d76dceee419a973370e592fd6017fcb7fcf86c7804f1e1ddd512e4994c26acc",
+      "expected": 127,
+      "actual": 127,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2012-mfcm110u.zsig": {
+      "status": "pass",
+      "sha256": "61aa3c06e7388e3e19ac1c207fb72d97853f0a6093751bc7740dd3f6e0bf511f",
+      "expected": 127,
+      "actual": 127,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2012-msvcp110.zsig": {
+      "status": "pass",
+      "sha256": "efb92b6a0cb7f316d04edc50c93f509d07ece1549dcd94071258da5eab2c4b34",
+      "expected": 985,
+      "actual": 985,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2012-msvcr110.zsig": {
+      "status": "pass",
+      "sha256": "4773d0a9bce347eeed001bb5b080ba675636aafdc3f546deee5f01e733cab8db",
+      "expected": 1558,
+      "actual": 1558,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2012-vcamp110.zsig": {
+      "status": "pass",
+      "sha256": "921435663c6bebae9d9ce46beabf9062736fed6c47114dcbf07c3d8113d0aac4",
+      "expected": 128,
+      "actual": 128,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2012-vccorlib110.zsig": {
+      "status": "pass",
+      "sha256": "fa9d0cc7e56f7ffcbec48126a891927cf41f7d39563be36a4b009fb4abb30249",
+      "expected": 246,
+      "actual": 246,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2012-vcomp110.zsig": {
+      "status": "pass",
+      "sha256": "2549e60f1e23afdccef734a6d672ccd6f5e79930b96abfd6b68a697a5e0f3406",
+      "expected": 111,
+      "actual": 111,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2012-vcruntime.zsig": {
+      "status": "pass",
+      "sha256": "e207daf366a2210376c89cc7e3665dd428e569a49a7fd4b68867af1b4f452aa8",
+      "expected": 3338,
+      "actual": 3338,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2013-mfcm120.zsig": {
+      "status": "pass",
+      "sha256": "c04fcdba1f63c9142500f617b52a137bde4b9fade5cb411041cfb881dc1689f0",
+      "expected": 133,
+      "actual": 133,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2013-mfcm120u.zsig": {
+      "status": "pass",
+      "sha256": "7c4e1d0b8e3ff4ccb4a6bdba49e7aff02db4e47c398860cf8ed505b214ace222",
+      "expected": 133,
+      "actual": 133,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2013-msvcp120.zsig": {
+      "status": "pass",
+      "sha256": "dd2527ea2795e30958a0e9a719ca19140a520eeb05b915b91e527f1dae5eacae",
+      "expected": 999,
+      "actual": 999,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2013-msvcr120.zsig": {
+      "status": "pass",
+      "sha256": "8c91e0ce9748f69520202eda85da00a98e68494297cbebd36510c4157a41f394",
+      "expected": 1780,
+      "actual": 1780,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2013-vcamp120.zsig": {
+      "status": "pass",
+      "sha256": "2127b6855aef034361754bd78ce3e008e203df93220e2af2432c39c98fa7b58f",
+      "expected": 155,
+      "actual": 155,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2013-vccorlib120.zsig": {
+      "status": "pass",
+      "sha256": "a8b1d18b4deacbc172fb569cc35e83f0c0bfa1d0e690a05d5dcb2b14731294fe",
+      "expected": 254,
+      "actual": 254,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2013-vcomp120.zsig": {
+      "status": "pass",
+      "sha256": "b14c97be075363a41d533e919e7cca6f1c976ce1a583cfe605777dfb3181b387",
+      "expected": 112,
+      "actual": 112,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2013-vcruntime.zsig": {
+      "status": "pass",
+      "sha256": "87d023a2ed6147d5e2f6fa473a583c44727b391b66bdfc71bf7945664352f881",
+      "expected": 3566,
+      "actual": 3566,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2015-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "b1588a25e9942f6db39061d03f8e493ac01f16ff5b695e1e0053a1398f3b2569",
+      "expected": 276,
+      "actual": 276,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2015-mfcm140.zsig": {
+      "status": "pass",
+      "sha256": "63b196739dc4449aad01e952d3309e2cf1393abbce951d1f1a6b27056a9a0f8d",
+      "expected": 131,
+      "actual": 131,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2015-mfcm140u.zsig": {
+      "status": "pass",
+      "sha256": "981a9a81416dbe8cf4b3a6cd06124c1351c186363494ae69c43c80defea24b52",
+      "expected": 131,
+      "actual": 131,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2015-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "c549598f5dba21d779f96ddfdea8a87d31171057ddc2b4f2f69c6889a52de709",
+      "expected": 234,
+      "actual": 234,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2015-ucrtbase.zsig": {
+      "status": "pass",
+      "sha256": "8c6df421faad044a84252d664536736b140a8d8093723754e47c972df0e5a1a0",
+      "expected": 2344,
+      "actual": 2344,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2015-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "b02eb26802fc3da2fa1c1592bb42a25b1b1fe5de50a93a2aefe959d8d3826595",
+      "expected": 160,
+      "actual": 160,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2015-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "29baae4b73c7a94bad7602ce391f54f348e1299db6ce36398e91a35ae9429dc9",
+      "expected": 256,
+      "actual": 256,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2015-vcomp140.zsig": {
+      "status": "pass",
+      "sha256": "348f8b4881fe20c8851106995d1c83e6e4b12ad4dcf0d520a42a676bdb8cdd54",
+      "expected": 115,
+      "actual": 115,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2015-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "298600afafaf7c744b4379a6e15f7849646d617974c09e86a5a3c1d4ed6775d4",
+      "expected": 73,
+      "actual": 73,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "31a44f70810a18c5f98761ebd4fa6af74cfc889618ed545826a087dc083619c1",
+      "expected": 313,
+      "actual": 313,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-mfc140.zsig": {
+      "status": "pass",
+      "sha256": "f586fbd9d8f25672471d7799e2652fa102e0acaa88a64e182ff014316b99ab60",
+      "expected": 12267,
+      "actual": 12267,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-mfcm140.zsig": {
+      "status": "pass",
+      "sha256": "7385f3d4fe41b05ec0dd1118035c59aae7c6eab8afaad1da57b1860b6c70e9e1",
+      "expected": 131,
+      "actual": 131,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-mfcm140u.zsig": {
+      "status": "pass",
+      "sha256": "4f835b8e538a64678423b3e49b8874ed56569a3497d36bd2f4778ca53bddcfff",
+      "expected": 131,
+      "actual": 131,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "44442df7d7a2ec1e9dffbc22122436e2c0b00aa96faca190bd0e742bf68249a4",
+      "expected": 234,
+      "actual": 234,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-msvcp140_1.zsig": {
+      "status": "pass",
+      "sha256": "7cfa9f35397e5fb05afd9e47ff987614770ddfedda5041265a77c748048d7cc7",
+      "expected": 30,
+      "actual": 30,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-msvcp140_2.zsig": {
+      "status": "pass",
+      "sha256": "2b1ba495f7c54726de1c9bd03ea4c900b3b5f49c0d978e4ed25e65f8a8b1cd2e",
+      "expected": 95,
+      "actual": 95,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-ucrtbase.zsig": {
+      "status": "pass",
+      "sha256": "8c6df421faad044a84252d664536736b140a8d8093723754e47c972df0e5a1a0",
+      "expected": 2344,
+      "actual": 2344,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "8c6df421faad044a84252d664536736b140a8d8093723754e47c972df0e5a1a0",
+        "expected": 2344
+      },
+      "reasons": []
+    },
+    "windows/x64/vs2017-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "03efb9c8e5c286f6580975fbfeb0b6bab7a796dfd204b338b89730ae63c59e46",
+      "expected": 160,
+      "actual": 160,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "963ae66c0d1d75a3261a734e18a874360eb9ba084c39932ab2172c5e1b2d4bf2",
+      "expected": 257,
+      "actual": 257,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-vcomp140.zsig": {
+      "status": "pass",
+      "sha256": "1cffd12532b7c95e5ae567ac727af745c253f36ddd986875721ea3281560d20a",
+      "expected": 112,
+      "actual": 112,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2017-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "67f2334dcd88d4deb32dbc0e892b4ec4dbeaebd944729a381f61aac1f5172817",
+      "expected": 73,
+      "actual": 73,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "15eced6f6df5ce15d975ffacb4f55f76e10818e20b0fcad4feb381da5a17dd42",
+      "expected": 250,
+      "actual": 250,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-mfcm140.zsig": {
+      "status": "pass",
+      "sha256": "9af543b4f1fd869c426cf9dce9a2e946e5d66d915e168084cee0116228722942",
+      "expected": 138,
+      "actual": 138,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-mfcm140u.zsig": {
+      "status": "pass",
+      "sha256": "29c47b6bb92d6f2941a3c9b2e4141896d1be26ce20e9e3367615b3bc015c15d5",
+      "expected": 138,
+      "actual": 138,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "71328353b655cbf139c83e43c159640174f7fe8ea03e48e6b02c5c1cb2002be7",
+      "expected": 182,
+      "actual": 182,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-msvcp140_1.zsig": {
+      "status": "pass",
+      "sha256": "b03f8bd60c233fe1df30fc88dd678795c3def3f5f89dc61459e23d04743ccdad",
+      "expected": 8,
+      "actual": 8,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-msvcp140_2.zsig": {
+      "status": "pass",
+      "sha256": "896fa2499ed055224332a08a1d745f80a13a34264a9556366628045758dddd75",
+      "expected": 45,
+      "actual": 45,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-msvcp140_atomic_wait.zsig": {
+      "status": "pass",
+      "sha256": "46e484d7eaf7f984f3599da3c495c515b42633adb39c1e966e74d41afffd66f7",
+      "expected": 33,
+      "actual": 33,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-msvcp140_codecvt_ids.zsig": {
+      "status": "pass",
+      "sha256": "174807d9e351218c12f493235cbfc74af25aa9e1fd8e3feaa985b7b8ff351a93",
+      "expected": 1,
+      "actual": 1,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "047a5970223484c02e807655d0711932e01cc40168e6e7fa8b30faf8fb960c4c",
+      "expected": 131,
+      "actual": 131,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "d015ddf108dd51e1a51ccd0a67483012979b5f241ac8a7b7c31d622b3368a361",
+      "expected": 232,
+      "actual": 232,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-vcomp140.zsig": {
+      "status": "pass",
+      "sha256": "cb84102df0ec3f7311549e577a4bd20feaa27621e80527135339342cc7fea915",
+      "expected": 110,
+      "actual": 110,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "d1c23c78767728c860cd1fce393a3e6aaca0c7c2048a2331d810ea79b28bffc4",
+      "expected": 68,
+      "actual": 68,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2019-vcruntime140_1.zsig": {
+      "status": "pass",
+      "sha256": "17d01fc57a6cfe8b8dc100fe1e4ffa87748e557e2b6fde472d9ee7470908386b",
+      "expected": 8,
+      "actual": 8,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "8f7b4f2a2132b95dc5f2ce467d5b2fca909591636820c24fa3ae974472b1eaee",
+      "expected": 300,
+      "actual": 300,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-mfc140.zsig": {
+      "status": "pass",
+      "sha256": "c9605ce553a6df664a95ee114940a1bdce5ad78144fdd811e13144973e232881",
+      "expected": 12269,
+      "actual": 12269,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-mfcm140.zsig": {
+      "status": "pass",
+      "sha256": "5238bc8a2430dbe1433b76fd832d3b246b1f9001ec250196c8495ef77d33d4a7",
+      "expected": 139,
+      "actual": 139,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-mfcm140u.zsig": {
+      "status": "pass",
+      "sha256": "f539cb8eefd7f6e8ea23af27d1bc85420c4879913beabf0deba7b397bfed491f",
+      "expected": 139,
+      "actual": 139,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "3170cbf6f2e631fc32e1ff4d08bf1707bfe2e1e4fd57442cf464d00b2502fae3",
+      "expected": 232,
+      "actual": 232,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-msvcp140_1.zsig": {
+      "status": "pass",
+      "sha256": "8fd3764bdc7947ac46514219caa9cf65a4c722a07990824b561c8a9ab11806e2",
+      "expected": 29,
+      "actual": 29,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-msvcp140_2.zsig": {
+      "status": "pass",
+      "sha256": "32e860862ba00221a90d9c094be8c04433185ec228b8a31af49835c02ac8b6be",
+      "expected": 98,
+      "actual": 98,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-msvcp140_atomic_wait.zsig": {
+      "status": "pass",
+      "sha256": "c48697fb8dfcde96334db65ddcd15d88227f3e8809e2b19ab424fe5dfaa3d31d",
+      "expected": 58,
+      "actual": 58,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-msvcp140_codecvt_ids.zsig": {
+      "status": "pass",
+      "sha256": "089a2bf60af7e39ebd340e9e88745b140e3f1873e1e2221c50d669b1403bb68d",
+      "expected": 12,
+      "actual": 12,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "1e15491d61db7fce95c481791ef81c84f59023c6a973d21ebd12126c7cef862d",
+      "expected": 160,
+      "actual": 160,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "d563e167e1e7d347e1395e2503f5a5e5753dfbcb18613158135348465123aa75",
+      "expected": 261,
+      "actual": 261,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-vcomp140.zsig": {
+      "status": "pass",
+      "sha256": "a2c6e74ff0aa48211bc0fc24ae87b7303ec764eab245f76c20b84a6ca9b49d73",
+      "expected": 114,
+      "actual": 114,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "ddb9a39f838752c5a50d348603e58626a0c38717ec3dec8724a510140a3efa08",
+      "expected": 74,
+      "actual": 74,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-vcruntime140_1.zsig": {
+      "status": "pass",
+      "sha256": "3febfb01378fc8edb61ae529907ef8b19c315a53608a1f8adeb930c0fb0ebcb1",
+      "expected": 10,
+      "actual": 10,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x64/vs2022-vcruntime140_threads.zsig": {
+      "status": "pass",
+      "sha256": "dac918d2b1db0d888a28ebcd11af040739fa52b86c3f724b93d2b4b7e1e44874",
+      "expected": 40,
+      "actual": 40,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2008-atl90.30729.6161.Microsoft_VC90_ATL.QFE.zsig": {
+      "status": "pass",
+      "sha256": "668ad4afa0d6de7d166bdf88e721baaa5565cdffacc9d0e457006ffdd22f134a",
+      "expected": 227,
+      "actual": 227,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2008-mfc90.30729.6161.Microsoft_VC90_MFC.QFE.zsig": {
+      "status": "pass",
+      "sha256": "5f943d4bd66dd6a0281c6e2f87906d9d28a3ccafd5d1376f0d2023103d10800e",
+      "expected": 11795,
+      "actual": 11795,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2008-mfc90u.30729.6161.Microsoft_VC90_MFC.QFE.zsig": {
+      "status": "pass",
+      "sha256": "4da259516605fdb6c50338259e5593b719fd06c1e9e5edfbb2e58fe179dafdae",
+      "expected": 11919,
+      "actual": 11919,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2008-mfcm90.30729.6161.Microsoft_VC90_MFC.QFE.zsig": {
+      "status": "pass",
+      "sha256": "bb865af3546c23e743973f577d9fdfe0bbd3f5ea809e26b028ca13d23980130b",
+      "expected": 140,
+      "actual": 140,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2008-mfcm90u.30729.6161.Microsoft_VC90_MFC.QFE.zsig": {
+      "status": "pass",
+      "sha256": "b1cb8d69ccea0c8446e4ec7e42ee9e5e165c4a9ded0b535b41043329d7fa565e",
+      "expected": 138,
+      "actual": 138,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2008-msvcm90.30729.6161.Microsoft_VC90_CRT.QFE.zsig": {
+      "status": "pass",
+      "sha256": "a289fa4e00db01bf94345843fce1ca00fe5786802309ff204a3bb426780d5ab1",
+      "expected": 228,
+      "actual": 228,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2008-msvcp90.30729.6161.Microsoft_VC90_CRT.QFE.zsig": {
+      "status": "pass",
+      "sha256": "d634d2160c074a01764369273128ad7a2af4c9fce9fc86c44789936d4350f22f",
+      "expected": 496,
+      "actual": 496,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2008-msvcr90.30729.6161.Microsoft_VC90_CRT.QFE.zsig": {
+      "status": "pass",
+      "sha256": "c35c643fa2c3dd87761b0ae5cfa64d291409390eda3aa01abdc39f6255e12cd0",
+      "expected": 1410,
+      "actual": 1410,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2008-vcomp90.30729.6161.Microsoft_VC90_OpenMP.QFE.zsig": {
+      "status": "pass",
+      "sha256": "d58a286e01994688752579057d6ba4f78e45ba2bf1bb072201176c027838ce45",
+      "expected": 108,
+      "actual": 108,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-atl110.zsig": {
+      "status": "pass",
+      "sha256": "7a3787595006c2e0705f7d1e61b3c7333ce64be018a492c9a514b7d6afebd3fc",
+      "expected": 170,
+      "actual": 170,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-mfc110.zsig": {
+      "status": "pass",
+      "sha256": "a21a3be4dc65eec8c8e2adcb7eab1a218adef62282631e2d1d85176be3992517",
+      "expected": 12685,
+      "actual": 12685,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-mfc110u.zsig": {
+      "status": "pass",
+      "sha256": "f4f48f289c21cbf184943353b3854c85d7d9454f48d395437cbf031bca353186",
+      "expected": 12889,
+      "actual": 12889,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-mfcm110.zsig": {
+      "status": "pass",
+      "sha256": "e78977617a4ed5bc4a9694310ed31ca5efb47a8bb82a97fe77ff9a26efdd33c5",
+      "expected": 138,
+      "actual": 138,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-mfcm110u.zsig": {
+      "status": "pass",
+      "sha256": "a2e86698d664f1f278160b0ea3cfc6fcfd107962c04ed3a0386675db4d84a577",
+      "expected": 138,
+      "actual": 138,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-msvcp110.zsig": {
+      "status": "pass",
+      "sha256": "61ca70fec79a9e545f1b9dd91eadde9160fb665c63a324e9177cc32b20072d84",
+      "expected": 1045,
+      "actual": 1045,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-msvcr110.zsig": {
+      "status": "pass",
+      "sha256": "7be6c1f224c4d360e849bdc663bcf4e7610c61388e5e6fe338f8d2e62aafc3cf",
+      "expected": 1763,
+      "actual": 1763,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-vcamp110.zsig": {
+      "status": "pass",
+      "sha256": "51041387735fb06a35056e2bbd354df418cc3591de8172bc14bc8db12d92977d",
+      "expected": 128,
+      "actual": 128,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-vccorlib110.zsig": {
+      "status": "pass",
+      "sha256": "d11a1526d73b366bf4741f20de6842c0baf9178bb95e315967c753e44bd98ba1",
+      "expected": 239,
+      "actual": 239,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-vcomp110.zsig": {
+      "status": "pass",
+      "sha256": "d344b9405251820c71b9141be195d7c75bf87c76a3faf7ae612e2ee4185e75f1",
+      "expected": 111,
+      "actual": 111,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2012-vcruntime.sdb": {
+      "status": "pass",
+      "sha256": "7651f63e72d0e3505f65b993bf6cd3d0626f5a6610f8327426433a009af8b59f",
+      "expected": 46638,
+      "actual": 46638,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "7651f63e72d0e3505f65b993bf6cd3d0626f5a6610f8327426433a009af8b59f",
+        "expected": 46638
+      },
+      "reasons": []
+    },
+    "windows/x86/vs2013-mfc120.zsig": {
+      "status": "pass",
+      "sha256": "2a3b184fa2d8a2a07b9ecfff4896cfea8ce3750da9afe6680ec200b480b579bd",
+      "expected": 12810,
+      "actual": 12810,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2013-mfc120u.zsig": {
+      "status": "pass",
+      "sha256": "49bc4f604ea749238681ad25f7d86fd83c4ed541384a9bc70f816c495b2300b0",
+      "expected": 12860,
+      "actual": 12860,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2013-mfcm120.zsig": {
+      "status": "pass",
+      "sha256": "00f68cf23a38a7f3b11a9b3371696893766747c4973d963b787ad58fceff3f63",
+      "expected": 137,
+      "actual": 137,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2013-mfcm120u.zsig": {
+      "status": "pass",
+      "sha256": "0aef83cc83bd0208ba736a5b76722e10d5c49856dac4504bfd3e8ce70fd8fb7d",
+      "expected": 137,
+      "actual": 137,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2013-msvcp120.zsig": {
+      "status": "pass",
+      "sha256": "f977d17cbe90bc0150936482790a622c010b2b643cbfebceb3823230a4649070",
+      "expected": 1058,
+      "actual": 1058,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2013-msvcr120.zsig": {
+      "status": "pass",
+      "sha256": "708b580279ebcbe71ce26724a934ee3bbc36ae7751538dc426de3aae2daa585b",
+      "expected": 2004,
+      "actual": 2004,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2013-vcamp120.zsig": {
+      "status": "pass",
+      "sha256": "004666c2f45376fe6b36de7c23aaef0e966428874532767b52f22451f390a7a9",
+      "expected": 162,
+      "actual": 162,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2013-vccorlib120.zsig": {
+      "status": "pass",
+      "sha256": "5921ceb3afc71cf1b80f7f8a08df1977a860ed139ddf50dbfea91a01311d9afb",
+      "expected": 252,
+      "actual": 252,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2013-vcomp120.zsig": {
+      "status": "pass",
+      "sha256": "3940d7cf108a8b139deccfcec37120fba12e15baac52b39e6f093034d1a00aea",
+      "expected": 111,
+      "actual": 111,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2013-vcruntime.sdb": {
+      "status": "pass",
+      "sha256": "8c102fe2c23c66767be907534dfae5db7433262bf590b6459a341afce51f2f4d",
+      "expected": 45459,
+      "actual": 45459,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "8c102fe2c23c66767be907534dfae5db7433262bf590b6459a341afce51f2f4d",
+        "expected": 45459
+      },
+      "reasons": []
+    },
+    "windows/x86/vs2015-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "92aed41fab2052e55dcf8312ee340a3e6a930bc8c29f217d6a166dabac4b2475",
+      "expected": 295,
+      "actual": 295,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2015-mfc140.zsig": {
+      "status": "pass",
+      "sha256": "937dab0201dac1adcd2424120a540a6f3c2653a73c50ac787ffca17282c4c6b0",
+      "expected": 12825,
+      "actual": 12825,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2015-mfcm140.zsig": {
+      "status": "pass",
+      "sha256": "0dd7dabf9c8520f7da713c056cfca04e1784e20d4988b65937f549dcd623aca3",
+      "expected": 138,
+      "actual": 138,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2015-mfcm140u.zsig": {
+      "status": "pass",
+      "sha256": "6c5944ef28e03fdf975bd275d17f4ff7eb227da65d2578bfbf194db7d3ab4837",
+      "expected": 137,
+      "actual": 137,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2015-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "2dc5c685be0e86877071275650bf26a8253b26a90b0174cb6d8b7189490cc669",
+      "expected": 921,
+      "actual": 921,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2015-ucrtbase.zsig": {
+      "status": "pass",
+      "sha256": "c36b71d07a772dd783bd787735d9c041278af732c80e0baf53c150b82460aac4",
+      "expected": 2401,
+      "actual": 2401,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2015-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "49d52c6beafdca4219ebbeeb4bd6fc920c5f4ae72705440fb7328522584d4ff7",
+      "expected": 173,
+      "actual": 173,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2015-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "35c78972e1bc40c40eb1ffc6db587b522d672596197297650ca5297e1715fd75",
+      "expected": 253,
+      "actual": 253,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2015-vcomp140.zsig": {
+      "status": "pass",
+      "sha256": "bdb95c892eaacdfd407248aeaba6d5b82679e862636b23feef4ca4b1825840ab",
+      "expected": 115,
+      "actual": 115,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2015-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "bbde6cebd82f0cf4ea9116ba4498b70235fdd0b3fe80d4b1a7330ef1eaf3a3e6",
+      "expected": 82,
+      "actual": 82,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "3b4e008cca431d8776ff08b6356e7ce3d04b964f6ba0e9596b124fad7cf414d0",
+      "expected": 328,
+      "actual": 328,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-mfc140.zsig": {
+      "status": "pass",
+      "sha256": "20a980727a524b9700a0adc12aeadef6d99a93948c04f11ca3cc513c43d8ba53",
+      "expected": 12826,
+      "actual": 12826,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-mfc140u.zsig": {
+      "status": "pass",
+      "sha256": "ddd8d847fa5d3350e5c9f662f07ab935e49ea3ebcddd1093a83cd4d06c806943",
+      "expected": 12899,
+      "actual": 12899,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-mfcm140.zsig": {
+      "status": "pass",
+      "sha256": "3ed258add1066039cba8a035455b7b3ca6bc16a58b5e787e36b454fe2dbbc524",
+      "expected": 137,
+      "actual": 137,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-mfcm140u.zsig": {
+      "status": "pass",
+      "sha256": "21a0c7065da640d305c7a180818579668dbe256be400cd9947f241e50f53454a",
+      "expected": 136,
+      "actual": 136,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "40fc398e870057939fe19b3bc91742d9d0017432ddbc0b081cccfc943c2b2622",
+      "expected": 943,
+      "actual": 943,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-msvcp140_1.zsig": {
+      "status": "pass",
+      "sha256": "a188e03837fc1d2c750b762f6989712a5cb2cdebca3d8f7c56ee09f6ce6077b2",
+      "expected": 30,
+      "actual": 30,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-msvcp140_2.zsig": {
+      "status": "pass",
+      "sha256": "7ef56f0faa04ba70fd95d5047818851f9aabcdaf15034d89a3dbe28eb5c3c86f",
+      "expected": 91,
+      "actual": 91,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-ucrtbase.zsig": {
+      "status": "pass",
+      "sha256": "c36b71d07a772dd783bd787735d9c041278af732c80e0baf53c150b82460aac4",
+      "expected": 2401,
+      "actual": 2401,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": {
+        "sha256": "c36b71d07a772dd783bd787735d9c041278af732c80e0baf53c150b82460aac4",
+        "expected": 2401
+      },
+      "reasons": []
+    },
+    "windows/x86/vs2017-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "b4365df548d364d1e00b99de1847ca2241e4f84307bd436b08321b3afb60505b",
+      "expected": 172,
+      "actual": 172,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "b78be6376a67cc64a8c54afb51f5811b1b67b32d86ad84e03d486e9c886d8952",
+      "expected": 252,
+      "actual": 252,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-vcomp140.zsig": {
+      "status": "pass",
+      "sha256": "34186941c4068a6cf7aa6a180fd13b9257745cfeab9254a256c59b562c217b8a",
+      "expected": 111,
+      "actual": 111,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2017-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "e820810dcdb2449e14e41651448b97e248dfdd1d38e5a20751acb33a663d5534",
+      "expected": 82,
+      "actual": 82,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "6d6fca22075692d46afd9166551f906e10840169f805ff928dbb72ed15e87c3c",
+      "expected": 316,
+      "actual": 316,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-mfc140.zsig": {
+      "status": "pass",
+      "sha256": "d50a16859d004896b5c16e5e1027ca5ffb3c110eddf03c2f38b97e30098254be",
+      "expected": 12825,
+      "actual": 12825,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-mfcm140.zsig": {
+      "status": "pass",
+      "sha256": "a2550875927ddc0bb9bf502e66ad99f9bd66c133448cc111e70e62a7299ec4ae",
+      "expected": 139,
+      "actual": 139,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-mfcm140u.zsig": {
+      "status": "pass",
+      "sha256": "69c603c668e7c2e96b396fd401b7d95aa57fe3e19ee85c48dca299d7ffef9abf",
+      "expected": 138,
+      "actual": 138,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "1af8a038a71673def47acdd3bad993a861a2943d01f62c246a6d27e680bb8ef2",
+      "expected": 936,
+      "actual": 936,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-msvcp140_1.zsig": {
+      "status": "pass",
+      "sha256": "b70ab15f58c1e5929b9cf9ac9932528c5f90837b40722c30b0a4fe9ebbf9e742",
+      "expected": 28,
+      "actual": 28,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-msvcp140_2.zsig": {
+      "status": "pass",
+      "sha256": "659a266e3e657620a4e394278d15071786a44ad4471cf92e669024b38e4187bb",
+      "expected": 92,
+      "actual": 92,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-msvcp140_atomic_wait.zsig": {
+      "status": "pass",
+      "sha256": "665803dcd2be753c6db7c61bb4e6afff853f5ab11704b10309a0c80563680a48",
+      "expected": 54,
+      "actual": 54,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-msvcp140_codecvt_ids.zsig": {
+      "status": "pass",
+      "sha256": "aa44a7d1c111dbec3c5bdfaeb26b02de81319ab524c3eb8024a0976fbc4e7fdb",
+      "expected": 12,
+      "actual": 12,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "d21eb360c2febb5fca3d59c5a5e74fb154fec876f510cca8d7d407051d33ee28",
+      "expected": 170,
+      "actual": 170,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "68db5f4e791107172140912cc22cb94efa96f29c17df948b12858e23435f412f",
+      "expected": 251,
+      "actual": 251,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-vcomp140.zsig": {
+      "status": "pass",
+      "sha256": "351ed774b98ee3850e734787a8b17193080110977265adc8e98b8d7eb1463812",
+      "expected": 110,
+      "actual": 110,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2019-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "2c5319d746f8afb05d9ec16fc3f9711ed98882b70418620c7a20d6ce40868296",
+      "expected": 80,
+      "actual": 80,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-concrt140.zsig": {
+      "status": "pass",
+      "sha256": "3b98a58125bca884bc239dae97b162af2743727e59eccd90e60ad12e8ca7a319",
+      "expected": 312,
+      "actual": 312,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-mfc140.zsig": {
+      "status": "pass",
+      "sha256": "514930f127a6ebcf76e78913ff65a1783ae582f2118669592ffe01feaf184803",
+      "expected": 12827,
+      "actual": 12827,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-mfc140u.zsig": {
+      "status": "pass",
+      "sha256": "bd06bf412843f51c06cba5d8e70aa12829f96eb998613f10b8bf344879c1b7e9",
+      "expected": 12899,
+      "actual": 12899,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-mfcm140.zsig": {
+      "status": "pass",
+      "sha256": "b4dd6cf58a9362df6a1e71e5bed0ba3a8b2eb56ba661d8fb55db6ef3a7b6e594",
+      "expected": 138,
+      "actual": 138,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-mfcm140u.zsig": {
+      "status": "pass",
+      "sha256": "1533d8ecfd8ffd371575ff44221505c4618f13f649953c61fa59034a29962d62",
+      "expected": 137,
+      "actual": 137,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-msvcp140.zsig": {
+      "status": "pass",
+      "sha256": "8d601854129daddca2f28668ea2515926574bc15eaff950c2d3a4bacc507ae3a",
+      "expected": 942,
+      "actual": 942,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-msvcp140_1.zsig": {
+      "status": "pass",
+      "sha256": "99acdb13ad77d7461f606f46500cebeffe9fc1e5fccc00e1db5eb07ec2fc7744",
+      "expected": 28,
+      "actual": 28,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-msvcp140_2.zsig": {
+      "status": "pass",
+      "sha256": "4a90223c63bb98489cbc7ff7896c1f53543b42d78a7b315d041f428148122d05",
+      "expected": 91,
+      "actual": 91,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-msvcp140_atomic_wait.zsig": {
+      "status": "pass",
+      "sha256": "ca1891d668cc7e3cefac5ab345b3b84fc46da9d82f8ab7e145e46a657b39fb40",
+      "expected": 54,
+      "actual": 54,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-msvcp140_codecvt_ids.zsig": {
+      "status": "pass",
+      "sha256": "ecf81b8a046bd4d14e9d4ce99c6a81c33136eca60f8b6b503f51a0a7cb3fcc33",
+      "expected": 12,
+      "actual": 12,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-vcamp140.zsig": {
+      "status": "pass",
+      "sha256": "0496a84779e6f882f47289f0291eb2d762132a1990e2125c0412bc5cffda699f",
+      "expected": 170,
+      "actual": 170,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-vccorlib140.zsig": {
+      "status": "pass",
+      "sha256": "3f6f6e02d52f28125b21be107f85a9a1e1c1fd61a5d97d16b5ef5a6f1195c666",
+      "expected": 254,
+      "actual": 254,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-vcomp140.zsig": {
+      "status": "pass",
+      "sha256": "08c9eda9acb9ab743354ab21b05dbdecf8c6c96800370f19bc18a3067db174a2",
+      "expected": 110,
+      "actual": 110,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-vcruntime140.zsig": {
+      "status": "pass",
+      "sha256": "3f080aebc77b3cfb5b503be67de252b9774bc3da8c0336bd98d7cd9e0a2cc2d1",
+      "expected": 80,
+      "actual": 80,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    },
+    "windows/x86/vs2022-vcruntime140_threads.zsig": {
+      "status": "pass",
+      "sha256": "6e08bff94c244dc49f25f1e7827ba6ab70827de8e85bd57fe682fafb9d537acd",
+      "expected": 39,
+      "actual": 39,
+      "exit_code": 0,
+      "stderr": "",
+      "pinned": null,
+      "reasons": []
+    }
+  },
+  "untested": [
+    "sessions/0d97def03812819a.zsig",
+    "sessions/18498ce90aedcd34.zsig",
+    "sessions/6351a647dd2ea8f6.zsig",
+    "sessions/8073dc82fc3f4caa.zsig",
+    "sessions/daed52b867799857.zsig",
+    "sessions/f29d5e39bd05d704.zsig",
+    "sessions/fc531267fc2f85a8.zsig"
+  ],
+  "skipped": {
+    "sessions/0d97def03812819a.zsig": "manual-review session pack",
+    "sessions/18498ce90aedcd34.zsig": "manual-review session pack",
+    "sessions/6351a647dd2ea8f6.zsig": "manual-review session pack",
+    "sessions/8073dc82fc3f4caa.zsig": "manual-review session pack",
+    "sessions/daed52b867799857.zsig": "manual-review session pack",
+    "sessions/f29d5e39bd05d704.zsig": "manual-review session pack",
+    "sessions/fc531267fc2f85a8.zsig": "manual-review session pack"
+  }
+}

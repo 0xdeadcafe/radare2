@@ -13,12 +13,9 @@ e asm.arch=x86
 e asm.bits=32
 e cfg.bigendian=false
 
-# ── PLT/GOT resolution ───────────────────────────────────────────────────────
-e bin.plt.resolve=true
-
 # ── Analysis settings ────────────────────────────────────────────────────────
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=true
 e anal.trycatch=true
@@ -31,15 +28,15 @@ e zign.mincc=1
 e zign.minsz=4
 
 # ── Load glibc type definitions ──────────────────────────────────────────────
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl.h
-to libc/errno.h
-to libc/signal.h
-to openssl/ssl.h
-to openssl/crypto.h
-to zlib/zlib.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
+to \~/.local/share/radare2/types/openssl/ssl.h
+to \~/.local/share/radare2/types/openssl/crypto.h
+to \~/.local/share/radare2/types/zlib/zlib.h
 
 # ── Load glibc / library signatures ─────────────────────────────────────────
 # zo uses dir.zigns as base (set by install.sh / .radare2rc.local)
@@ -57,7 +54,7 @@ zo debian/i386/libcurl.zsig
 # libmbedtls-dev not packaged for i386 in Ubuntu 22.04 — skipped
 zo debian/i386/libevent.zsig
 zo debian/i386/libgnutls.zsig
-zo debian/i386/libprotobuf.zsig
+zo debian/i386/libprotobuf.sdb
 zo debian/i386/libsodium.zsig
 zo debian/i386/libsqlite3.zsig
 zo debian/i386/libxml2.zsig

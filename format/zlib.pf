@@ -1,0 +1,9 @@
+# zlib memory layouts verified against the public zlib.h on Linux x86-64 and i386.
+# Use with little-endian data. Pointers are displayed as fixed-width addresses.
+# LP64 and ILP32 differ in both pointer width and zlib's uLong width.
+pf.z_stream_lp64=qd:qqd:qqqqqqd:qq next_in avail_in total_in next_out avail_out total_out msg state zalloc zfree opaque data_type adler reserved
+pf.z_stream_ilp32=dddddddddddddd next_in avail_in total_in next_out avail_out total_out msg state zalloc zfree opaque data_type adler reserved
+# Native zlib-ng 2.3.3, Linux x86-64 only: 32-bit adler follows data_type.
+pf.zng_stream_lp64=qd:qqd:qqqqqqddq next_in avail_in total_in next_out avail_out total_out msg state zalloc zfree opaque data_type adler reserved
+pf.gz_header_lp64=d:qddqddqd:qddd: text time xflags os extra extra_len extra_max name name_max comment comm_max hcrc done
+pf.gz_header_ilp32=ddddddddddddd text time xflags os extra extra_len extra_max name name_max comment comm_max hcrc done

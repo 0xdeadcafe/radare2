@@ -6,13 +6,14 @@ Type definitions for the zlib compression library.
 
 | File | Contents |
 |------|----------|
-| `zlib.h` | z_stream struct, gz_header, constants, function signatures |
+| `zlib.h` | C declarations, constants, and function prototypes |
+| [`format/zlib.pf`](../../format/zlib.pf) | Verified Linux x86-64 LP64 and i386 ILP32 memory layouts |
 
 ## Usage
 
 ```r2
 # Load zlib types
-to types/zlib/zlib.h
+to \~/.local/share/radare2/types/zlib/zlib.h
 
 # Look up flush values
 te zlib_flush
@@ -20,11 +21,10 @@ te zlib_flush
 # Look up return codes
 te zlib_error
 
-# Show z_stream structure
-ts z_stream
-
-# Apply struct to memory
-tp z_stream @ 0x1000
+# Show a little-endian z_stream in memory (select the verified ABI)
+. \~/.local/share/radare2/format/zlib.pf
+pf.z_stream_lp64 @ 0x1000
+pf.z_stream_ilp32 @ 0x1000
 
 # Show function signature
 tfc deflate
@@ -65,35 +65,44 @@ Z_FINISH = 4
 
 ## z_stream Structure
 
-The main state structure for compression/decompression:
+On radare2 6.2.7, `tp` and `tss` are not layout oracles for these declarations:
+the generated format can omit ABI padding or treat a pointer as inline text.
+Use `pf.z_stream_lp64` / `pf.gz_header_lp64` on x86-64 SysV or the `_ilp32`
+versions on i386 SysV after confirming the target ABI. See the
+[compiler-oracle layout check](../../docs/zlib-abi-smoke-test.md).
 
 ```c
 struct z_stream {
     void *next_in;      /* input buffer pointer */
     uint32_t avail_in;  /* bytes available in input */
-    uint64_t total_in;  /* total bytes read */
+    unsigned long total_in;  /* total bytes read */
     void *next_out;     /* output buffer pointer */
     uint32_t avail_out; /* space in output buffer */
-    uint64_t total_out; /* total bytes written */
+    unsigned long total_out; /* total bytes written */
     char *msg;          /* error message or NULL */
     void *state;        /* internal state */
     ...
 };
 ```
 
+## Native zlib-ng is a separate ABI
+
+For verified native `zng_*` imports, see the [zlib-ng ABI check](../../docs/zlib-ng-abi-check.md).
+Do not use the classic stream display for `zng_stream_s`. A `libz.so.1`
+SONAME alone does not distinguish classic zlib from a compatibility build.
+
 ## Combining with zsigs
 
+The amd64 zlib pack is not preloaded by generic profiles. Its exact build
+provenance is unverified; for opt-in candidate evaluation, see the
+[benchmark](../../docs/zlib-pack-provenance.md). The type header is independent
+of signature matching.
+
 ```r2
-# Load Debian amd64 zlib signatures
-zo zigns/debian/amd64/zlib.zsig
-
 # Load type information
-to types/zlib/zlib.h
+to \~/.local/share/radare2/types/zlib/zlib.h
 
-# Analyze
-aaa
-z/              # Match signatures
-
-# Annotate z_stream at function argument
-tp z_stream @ rdi
+# Print only at a verified memory address for this ABI
+. \~/.local/share/radare2/format/zlib.pf
+pf.z_stream_lp64 @ 0x1000
 ```

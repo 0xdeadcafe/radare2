@@ -11,10 +11,10 @@ e zign.mincc=1
 e zign.minsz=4
 
 zo android/arm64-v8a/ndk-r27c.zsig
-e dir.types=~/.local/share/radare2/types
-to android/jni.h
-to android/functions.h
-to android/log.h
-to android/asset.h
-to libc/functions.h
-to libc/socket.h
+to \~/.local/share/radare2/types/android/jni.h
+to \~/.local/share/radare2/types/android/functions.h
+to \~/.local/share/radare2/types/android/log.h
+to \~/.local/share/radare2/types/android/asset.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h

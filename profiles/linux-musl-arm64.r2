@@ -12,11 +12,9 @@ e cfg.bigendian=false
 # PLT→GOT resolution for AArch64 PIE
 # iij .plt field is ground truth; aaef force-renames stubs; /ad bl finds callers.
 # load_profile() in aether_r2profile.py calls aaef + resolve_aarch64_plt() automatically.
-e bin.plt.resolve=true
-
 # Analysis settings
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=true
 
@@ -27,13 +25,19 @@ e zign.refs=true
 e zign.mincc=1
 e zign.minsz=4
 
-# Load musl type definitions
-e dir.types=~/.local/share/radare2/types
-to musl/functions.h
-to musl/functions-zsig.h
-to mbedtls/mbedtls.h
+# Load public POSIX and musl-specific type definitions
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/musl/posix-io.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/musl/socket-arm64.h
+to \~/.local/share/radare2/types/musl/functions.h
+to \~/.local/share/radare2/types/musl/functions-zsig.h
+to \~/.local/share/radare2/types/mbedtls/mbedtls.h
 
 # Load musl libc signatures (zo uses dir.zigns as base; ~ is expanded by r2)
+# Architecture matches are only a starting point. On a reviewed OpenWrt build,
+# this pack gave three exact-score names across six exported sites.
+# See docs/openwrt-sectionless-elf-review.md before applying candidate labels.
 zo musl/aarch64/musl-libc.zsig
 
 # Visual settings

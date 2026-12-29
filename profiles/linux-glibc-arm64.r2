@@ -16,12 +16,9 @@ e asm.arch=arm
 e asm.bits=64
 e cfg.bigendian=false
 
-# ── PLT→GOT resolution for AArch64 PIE ──────────────────────────────────────
-e bin.plt.resolve=true
-
 # ── Analysis settings ────────────────────────────────────────────────────────
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=true
 e anal.trycatch=true
@@ -33,25 +30,25 @@ e zign.mincc=1
 e zign.minsz=4
 
 # ── Load glibc type definitions ──────────────────────────────────────────────
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl.h
-to libc/errno.h
-to libc/signal.h
-to openssl/ssl.h
-to openssl/crypto.h
-to zlib/zlib.h
-to ffmpeg/avformat.h
-to ffmpeg/avutil.h
-to ffmpeg/avcodec.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
+to \~/.local/share/radare2/types/openssl/ssl.h
+to \~/.local/share/radare2/types/openssl/crypto.h
+to \~/.local/share/radare2/types/zlib/zlib.h
+to \~/.local/share/radare2/types/ffmpeg/avformat.h
+to \~/.local/share/radare2/types/ffmpeg/avutil.h
+to \~/.local/share/radare2/types/ffmpeg/avcodec.h
 
 # ── Load glibc / library signatures ─────────────────────────────────────────
 zo debian/arm64/libc6.zsig
 zo debian/arm64/libgcc.zsig
 zo debian/arm64/libstdc++.zsig
 zo debian/arm64/libssl.zsig
-zo debian/arm64/libcrypto-static.zsig
+zo debian/arm64/libcrypto-static.sdb
 zo debian/arm64/zlib.zsig
 zo debian/arm64/libbz2.zsig
 zo debian/arm64/liblzma.zsig
@@ -60,7 +57,7 @@ zo debian/arm64/libmbedtls.zsig
 zo debian/arm64/libcurl.zsig
 zo debian/arm64/libevent.zsig
 zo debian/arm64/libgnutls.zsig
-zo debian/arm64/libprotobuf.zsig
+zo debian/arm64/libprotobuf.sdb
 zo debian/arm64/libsodium.zsig
 zo debian/arm64/libsqlite3.zsig
 zo debian/arm64/libxml2.zsig

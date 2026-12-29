@@ -248,17 +248,53 @@ python3 tool/prune-session-zsigs.py --merge BASE_HASH:ABSORB_HASH
 
 ### `validate-corpus.py`
 
-Validate the full corpus: zsig files, `index.json` consistency, profile routing
-sanity, dead type headers, orphaned zsigs.
+Check static corpus references, `index.json` consistency, dead type headers,
+and orphaned zsignatures. Routing is skipped unless a config is supplied.
+Exit status is `1` for errors; warnings alone do not fail the check.
 
-```bash
-# Run from corpus root
-cd /opt/aether/skel/.local/share/radare2
+```sh
+cd ~/.local/share/radare2
 python3 tool/validate-corpus.py
-
-# Machine-readable output
 python3 tool/validate-corpus.py --json
+python3 tool/validate-corpus.py --profiles-config /path/to/aether/scripts/profiles_config.json
 ```
+
+Run the validator's CLI regression test with `python3 tool/test_validate_corpus.py`.
+Neither command loads files in Radare2. Use the separate [profile](../docs/profile-smoke-test.md),
+[firmware](../docs/firmware-smoke-test.md), and [signature reload](../docs/debian-zsig-repair.md) checks.
+
+### `run-corpus-checks.py`
+
+Run the local baseline non-interactively from any directory. Core checks need
+Python 3, Bash and Radare2. By default, the runner also attempts optional
+compiler, zlib and pack checks. Missing optional capabilities are reported as
+`SKIP`; a broken fixture or missing core dependency is a `FAIL` and exits `1`.
+
+```sh
+python3 tool/run-corpus-checks.py --core-only
+python3 tool/run-corpus-checks.py --json
+PATH=/path/to/second-radare2/bin:"$PATH" python3 tool/run-corpus-checks.py --json
+```
+
+The report records Radare2 and compiler versions, status, and (in JSON) fixture
+diagnostics. A second installation is optional; use a PATH pointing at an
+already installed version and keep the two reports separate. Only explicitly
+marked check blocks in the listed repository docs are executed. Review changes
+to those blocks as code. The core includes a negative control that breaks a
+temporary firmware check and verifies that it fails the runner.
+
+### `verify-artifact-provenance.py`
+
+Read-only exact-build ELF preflight for address labels and session packs. See
+the [manifest fields and scope](../symbols/README.md). The runner's optional
+ELF provenance test verifies a same-layout wrong-build artifact is rejected.
+
+### Signature reload and recovery checks
+
+- `python3 tool/audit-zsig-packs.py` checks the [pinned reload sample](../docs/pack-reload-matrix.md). `--all` also checks unpinned shared packs, skips manual-review session packs, and exits nonzero if any shared pack fails.
+- `python3 tool/test_zsig_integrity.py` checks that malformed packs cannot replace published data.
+- `python3 tool/test_crossbuild_zsign.py` checks an [independent build, a near build, and byte-collision controls](../docs/crossbuild-zignature-validation.md).
+- See [coverage evidence](../docs/coverage-evidence.md) for how static claims link to these and other checks.
 
 ### `zsig_utils.py`
 

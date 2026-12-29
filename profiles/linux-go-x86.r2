@@ -12,7 +12,7 @@ e asm.bits=32
 e cfg.bigendian=false
 
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=false   # Go names are already human-readable
 
@@ -22,8 +22,7 @@ e zign.mincc=1
 e zign.minsz=4
 
 # Load Go runtime types
-e dir.types=~/.local/share/radare2/types
-to go/runtime.h
+to \~/.local/share/radare2/types/go/runtime.h
 
 # Load Go stdlib signatures (Go 1.23, x86 32-bit)
 zo go/x86/go1.23-stdlib.zsig

@@ -4,8 +4,7 @@
 #
 # Language: native r2 command language (no Python, no external tools)
 #
-# Sourced automatically by windows-x86.r2 and windows-x64.r2 profiles
-# after analysis completes (aa/aaa must have run first).
+# Optional annotation pass, run after analysis (aa/aaa must have run first).
 #
 # What this script does
 # ─────────────────────
@@ -39,10 +38,9 @@
 #
 # Usage
 # ─────
-#   Sourced automatically by the Windows profile.
 #   Manual use:
 #     aa
-#     . ~/.local/share/radare2/scripts/windows-sinks.r2
+#     . \~/.local/share/radare2/scripts/windows-sinks.r2
 #     f~sink    — list all labeled sinks
 #     f~entry   — list labeled entry points
 #     axt sink.recv    — find all recv callers

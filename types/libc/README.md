@@ -18,7 +18,7 @@ Type definitions for Linux C library functions and structures.
 # Load all libc types
 to types/libc/errno.h
 to types/libc/signal.h
-to types/libc/socket.h
+to types/libc/socket-layout.h
 to types/libc/fcntl.h
 to types/libc/functions.h
 

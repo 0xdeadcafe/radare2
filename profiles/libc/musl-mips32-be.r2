@@ -15,6 +15,5 @@ e zign.mincc=1
 e zign.minsz=4
 
 zo openwrt/mips_24kc/musl-libc.zsig
-e dir.types=~/.local/share/radare2/types
-to musl/functions.h
-to musl/functions-zsig.h
+to \~/.local/share/radare2/types/musl/functions.h
+to \~/.local/share/radare2/types/musl/functions-zsig.h

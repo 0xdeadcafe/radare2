@@ -16,7 +16,7 @@ ahb 16
 
 # Analysis settings optimized for embedded firmware
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.jmp.indir=true
 e anal.datarefs=true
 e anal.strings=true
@@ -32,11 +32,11 @@ e zign.minsz=4
 # s 0x08008000
 
 # Load DJI format definitions
-. /root/.local/share/radare2/format/firmware.pf
+. \~/.local/share/radare2/format/firmware.pf
 
 
 # Load DJI magic signatures
-/m /root/.local/share/radare2/magic/firmware.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/firmware.magic
 
 # DJI SDK cross-module signatures.
 # FreeRTOS CM3 + Newlib zsigs name RTOS kernel and libc functions.
@@ -53,9 +53,8 @@ zo embedded/arm-none-eabi/newlib-v7m.zsig
 # . ~/.local/share/radare2/symbols/dji/lightbridge/P3X_V01.11.0030.r2
 
 # Type definitions (newlib bare-metal — no POSIX socket layer on STM32)
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to embedded/arm-none-eabi/cortex-m.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/embedded/arm-none-eabi/cortex-m.h
 
 # Visual settings for firmware analysis
 e asm.describe=true

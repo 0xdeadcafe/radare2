@@ -33,15 +33,17 @@ int FindClose(long hFindFile);
  * Memory Operations
  * ============================================================================ */
 
-void *VirtualAlloc(void *lpAddress, long dwSize, int flAllocationType, int flProtect);
-int VirtualFree(void *lpAddress, long dwSize, int dwFreeType);
-int VirtualProtect(void *lpAddress, long dwSize, int flNewProtect, void *lpflOldProtect);
-long VirtualQuery(void *lpAddress, void *lpBuffer, long dwLength);
-void *VirtualAllocEx(long hProcess, void *lpAddress, long dwSize, int flAllocationType, int flProtect);
-int VirtualFreeEx(long hProcess, void *lpAddress, long dwSize, int dwFreeType);
-int VirtualProtectEx(long hProcess, void *lpAddress, long dwSize, int flNewProtect, void *lpflOldProtect);
-int ReadProcessMemory(long hProcess, void *lpBaseAddress, void *lpBuffer, long nSize, void *lpNumberOfBytesRead);
-int WriteProcessMemory(long hProcess, void *lpBaseAddress, void *lpBuffer, long nSize, void *lpNumberOfBytesWritten);
+/* Windows SIZE_T follows pointer width; long and DWORD remain 32-bit. */
+struct MEMORY_BASIC_INFORMATION;
+void *VirtualAlloc(void *lpAddress, size_t dwSize, unsigned long flAllocationType, unsigned long flProtect);
+int VirtualFree(void *lpAddress, size_t dwSize, unsigned long dwFreeType);
+int VirtualProtect(void *lpAddress, size_t dwSize, unsigned long flNewProtect, unsigned long *lpflOldProtect);
+size_t VirtualQuery(const void *lpAddress, struct MEMORY_BASIC_INFORMATION *lpBuffer, size_t dwLength);
+void *VirtualAllocEx(void *hProcess, void *lpAddress, size_t dwSize, unsigned long flAllocationType, unsigned long flProtect);
+int VirtualFreeEx(void *hProcess, void *lpAddress, size_t dwSize, unsigned long dwFreeType);
+int VirtualProtectEx(void *hProcess, void *lpAddress, size_t dwSize, unsigned long flNewProtect, unsigned long *lpflOldProtect);
+int ReadProcessMemory(void *hProcess, const void *lpBaseAddress, void *lpBuffer, size_t nSize, size_t *lpNumberOfBytesRead);
+int WriteProcessMemory(void *hProcess, void *lpBaseAddress, const void *lpBuffer, size_t nSize, size_t *lpNumberOfBytesWritten);
 
 long HeapCreate(int flOptions, long dwInitialSize, long dwMaximumSize);
 int HeapDestroy(long hHeap);
@@ -156,8 +158,8 @@ int FormatMessageA(int dwFlags, void *lpSource, int dwMessageId, int dwLanguageI
 void OutputDebugStringA(char *lpOutputString);
 int IsDebuggerPresent(void);
 void DebugBreak(void);
-int GetTickCount(void);
-long GetTickCount64(void);
+unsigned int GetTickCount(void);          /* DWORD: unsigned 32-bit */
+unsigned long long GetTickCount64(void); /* ULONGLONG: unsigned 64-bit */
 void GetSystemTime(void *lpSystemTime);
 void GetLocalTime(void *lpSystemTime);
 int QueryPerformanceCounter(void *lpPerformanceCount);
@@ -255,10 +257,6 @@ int HttpSendRequestA(void *hRequest, char *lpszHeaders, int dwHeadersLength, voi
  * Process Injection / Memory
  * ============================================================================ */
 
-void *VirtualAllocEx(void *hProcess, void *lpAddress, int dwSize, int flAllocationType, int flProtect);
-int VirtualFreeEx(void *hProcess, void *lpAddress, int dwSize, int dwFreeType);
-int WriteProcessMemory(void *hProcess, void *lpBaseAddress, void *lpBuffer, int nSize, void *lpNumberOfBytesWritten);
-int ReadProcessMemory(void *hProcess, void *lpBaseAddress, void *lpBuffer, int nSize, void *lpNumberOfBytesRead);
 void *CreateRemoteThread(void *hProcess, void *lpThreadAttributes, int dwStackSize, void *lpStartAddress, void *lpParameter, int dwCreationFlags, void *lpThreadId);
 int QueueUserAPC(void *pfnAPC, void *hThread, int dwData);
 void *OpenProcess(int dwDesiredAccess, int bInheritHandle, int dwProcessId);

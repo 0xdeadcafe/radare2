@@ -49,24 +49,24 @@ e cfg.bigendian=true
 # Analysis settings — tuned for IOS monolithic PPC image
 # =============================================================================
 e anal.hasnext=true
-e anal.jmp.tbl=true
-e anal.jmp.after=true
+e anal.jmptbl=true
 e anal.strings=true
 e anal.depth=128
 e anal.timeout=600
 e anal.imports=false
 e anal.gp=0
-e anal.maxreflines=32768
+e asm.lines.maxref=32768
 
 # =============================================================================
 # IOS Memory Map Annotations (PAGENT 12.3 / c1700)
 # =============================================================================
-f map.text    = 0x80008000
-f map.rodata  = 0x8238031C
-f map.data    = 0x8344FB60
-f map.sdata   = 0x8396ED1C
-f map.sbss    = 0x8396F028
-f map.bss     = 0x839753F8
+# Historical address labels: manual review only; see symbols/README.md.
+# f map.text    = 0x80008000
+# f map.rodata  = 0x8238031C
+# f map.data    = 0x8344FB60
+# f map.sdata   = 0x8396ED1C
+# f map.sbss    = 0x8396F028
+# f map.bss     = 0x839753F8
 
 # =============================================================================
 # PPC function prologue signatures
@@ -151,7 +151,6 @@ f map.bss     = 0x839753F8
 # =============================================================================
 e zign.graph=true
 e zign.refs=true
-e zign.minscore=0.70
 # Lower matching thresholds — default mincc=10 kills simple functions (1-3 BBs)
 e zign.mincc=1
 e zign.minsz=4
@@ -173,7 +172,6 @@ e asm.xrefs=true
 e asm.size=true
 e asm.bytes=true
 e asm.nbytes=4
-e str.limit=256
 
 # =============================================================================
 # Workflow (for c1700 PPC images):

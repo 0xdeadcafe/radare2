@@ -8,4 +8,4 @@
 #
 # Direct usage: r2 -i profiles/cisco-ios-mips32.r2 C1900-UN.BIN
 
-. /root/.local/share/radare2/profiles/cisco-ios-mips32.r2
+. \~/.local/share/radare2/profiles/cisco-ios-mips32.r2

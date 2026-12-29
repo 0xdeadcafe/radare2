@@ -2,30 +2,37 @@
 
 Radare2 configuration, signatures, type definitions, and analysis profiles for
 binary reverse engineering across firmware, desktop/server, mobile, and embedded
-targets. Deployed to `~/.local/share/radare2/` by `skel/install.sh`.
+targets. The standalone corpus runs directly from `~/.local/share/radare2/`.
 
-## Installation
+## Installation and validation
 
-```bash
-# Symlink mode (default — writes back to repo on edit)
-bash skel/install.sh
+For standalone use, check out this repository at `~/.local/share/radare2/` if
+that directory is not already populated. Select a profile manually; this repo
+does not ship an installer or automatic profile router. `zigns/tiers.json`
+describes signature groups; select only packs compatible with the artifact.
 
-# One-shot copy
-bash skel/install.sh --copy
+```sh
+cd ~/.local/share/radare2
+python3 tool/validate-corpus.py --json       # static corpus checks
+python3 tool/run-corpus-checks.py --json    # static and runtime baseline
 ```
 
-Zsig tiers are defined in `zigns/tiers.json`. The `core` tier (~46 MB) is
-required; `vendor` (~96 MB), `debian-large` (347 MB), and `windows-large`
-(349 MB) are optional and presence-checked at runtime by `check_r2_corpus.sh`.
+AETHER is a separate integration. Its checkout owns `skel/install.sh` and
+`scripts/profiles_config.json`; neither is required here. To check that routing
+file against this corpus, pass `--profiles-config /path/to/aether/scripts/profiles_config.json`.
+
+The validator checks references and metadata, not runtime loading. See the
+[profile smoke test](docs/profile-smoke-test.md), [firmware smoke test](docs/firmware-smoke-test.md),
+[stripped ELF prototype check](docs/stripped-elf-smoke-test.md),
+[signature reload check](docs/debian-zsig-repair.md), and
+[stripped ELF signature precision check](docs/stripped-elf-zignature-precision.md).
 
 ---
 
 ## Quick Start by Target
 
-### Linux — musl / uClibc / glibc (auto-profile)
+### Linux — select a musl, uClibc, or glibc profile
 ```r2
-# aether_r2profile.py selects the right profile automatically via r2_open()
-# Manual override:
 r2 -i ~/.local/share/radare2/profiles/linux-musl-arm64.r2  binary
 r2 -i ~/.local/share/radare2/profiles/linux-glibc-arm32.r2 binary
 r2 -i ~/.local/share/radare2/profiles/linux-uclibc-arm32.r2 binary
@@ -115,12 +122,14 @@ Structure definitions for parsing binary/container headers with `pf`:
 |--------|-------|-------------|
 | `pf.uimage_header` | 0x27051956 | U-Boot uImage (64 B, BE) |
 | `pf.trx_header` | "HDR0" | Broadcom TRX (28 B, LE) |
-| `pf.seama_header` | 0x5EA3A417 | SEAMA image |
+| `pf.seama_header` | 0x5EA3A417 | SEAMA fixed header prefix (12 B, BE) |
 | `pf.squashfs_super` | "hsqs"/"sqsh" | SquashFS v4 superblock |
 | `pf.ubi_ec_header` | "UBI#" | UBI erase counter (BE) |
 | `pf.jffs2_node` | 0x1985 | JFFS2 node header |
 | `pf.cpio_newc` | "070701" | CPIO newc (110 B ASCII) |
-| `pf.android_boot` | "ANDROID!" | Android boot image v0 |
+| `pf.android_boot`, `pf.android_boot_v1`–`pf.android_boot_v4` | "ANDROID!" | Android boot headers v0–v4; select by the version at `+0x28` |
+| `pf.android_vendor_boot_v3`, `pf.android_vendor_boot_v4` | "VNDRBOOT" | Android vendor boot headers v3/v4; version at `+0x08` |
+| `pf.android_vendor_ramdisk_entry_v4` | — | One entry in a v4 vendor ramdisk table |
 | `pf.dji_xv4_header` | 0x12345678 | DJI xV4 package header |
 | `pf.dji_xv4_entry` | — | DJI xV4 module entry |
 | `pf.dji_imah_header` | "IM\*H" | DJI IM\*H signed module |
@@ -135,9 +144,11 @@ Structure definitions for parsing binary/container headers with `pf`:
 
 ```r2
 . ~/.local/share/radare2/format/firmware.pf
-pf.uimage_header @ 0
+pf.uimage_header @ 0 @e:cfg.bigendian=false
 pf.dji_imah_header @ 0
 ```
+
+See [format usage](format/README.md) and the [firmware smoke test](docs/firmware-smoke-test.md).
 
 ### Zignatures (`zigns/`)
 
@@ -197,9 +208,9 @@ See `types/README.md` for usage examples and enum lookup.
 
 ### Analysis Profiles (`profiles/`)
 
-65+ pre-configured analysis scripts. Auto-profile selection via `aether_r2profile.py`
-reads `profiles_config.json` and picks the right profile from arch, vendor, and
-interpreter hints. See `profiles/README.md` for the full table and routing schema.
+Preconfigured analysis scripts for manual use with `r2 -i`. See
+[the profile index](profiles/README.md) for platform selection and the optional
+external AETHER routing integration.
 
 **Linux / embedded:**
 
@@ -311,7 +322,7 @@ Content generators. All scripts are single-file Python or shell, self-documentin
 | Script | Purpose |
 |--------|---------|
 | `prune-session-zsigs.py` | Remove `fcn.*` entries from session zsigs; merge duplicate-source pairs |
-| `validate-corpus.py` | Validate zsig files, index.json, profile routing, orphan detection |
+| `validate-corpus.py` | Check static corpus references, metadata, and optionally an external routing config |
 | `zsig_utils.py` | Shared utilities for zsig generation (not a standalone tool) |
 
 ### Documentation (`docs/`)
@@ -367,7 +378,7 @@ axt @ hit0_0
 . ~/.local/share/radare2/format/firmware.pf
 /m ~/.local/share/radare2/magic/firmware.magic
 s hit0_0
-pf.uimage_header
+pf.uimage_header @e:cfg.bigendian=false
 ```
 
 ---
@@ -375,16 +386,15 @@ pf.uimage_header
 ## Architecture
 
 ```
-~/.local/share/radare2/  (symlinks → /opt/aether/skel/.local/share/radare2/)
+~/.local/share/radare2/  (standalone corpus checkout)
 ├── magic/           file/container format + crypto + protocol magic signatures
 ├── format/          pf print-format definitions (pf.uimage_header etc.)
 ├── types/           C headers: to <file> → aaft applies to imports
 ├── zigns/           function signatures: zo <file> → z/ to match
 │   ├── tiers.json   tier taxonomy (core/vendor/debian-large/windows-large)
 │   ├── sessions/    per-binary corpus (real local dir, receives new zsigs)
-│   └── ...          core + vendor + large tiers (symlinked from skel/)
+│   └── ...          core + vendor + large signature tiers
 ├── profiles/        analysis profiles: r2 -i <profile> binary
-│   ├── profiles_config.json  auto-profile routing (arch/vendor/libc → profile)
 │   └── libc/        libc sub-profiles (musl, glibc, bionic, uclibc)
 ├── symbols/         address-based .r2 scripts per vendor/binary
 ├── scripts/         r2 automation scripts sourced by profiles

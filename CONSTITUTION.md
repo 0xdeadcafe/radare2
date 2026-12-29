@@ -8,8 +8,10 @@ Generate **content** that enriches radare2's dataset where it's missing, improvi
 
 ## Single Source of Truth
 
-`skel/.local/share/radare2/` (this directory) is the **one canonical location** for all r2 knowledge.
-There are no other copies maintained in parallel.
+This corpus repository is the **one canonical location** for reusable r2 knowledge.
+A standalone checkout lives at `~/.local/share/radare2/`. AETHER may deploy the
+corpus from its own `skel/.local/share/radare2/`; its installer and routing
+configuration are part of that integration, not this repository.
 
 | What lives here | What does NOT live here |
 |---|---|
@@ -21,17 +23,12 @@ There are no other copies maintained in parallel.
 **Vault** (`vault/`) holds target-specific knowledge (Findings, Targets, Patterns, PoCs).
 It never holds copies of r2 configuration — those live here only.
 
-**Write-back:** when a skill session discovers new named functions, struct types, or
-pf templates, `corpus_commit.py` writes them directly here. Because this directory
-is bind-mounted read-write in docker-compose, every discovery persists to the host repo
-immediately — no manual rsync needed.
+**Write-back:** verified function names, types, and print formats belong in
+this corpus. Integration-specific helpers and mount behavior are not assumed
+in a standalone checkout.
 
-**Zignatures:** corpus and session `.zsig` databases are committed to git under
-`zigns/`. The `install.sh --copy` (or `--symlink`) step deploys them to
-`~/.local/share/radare2/zigns/` where r2 can load them via `dir.zigns`.
-The `zigns/` directory here contains only a `.gitkeep` placeholder so the Docker
-bind mount path always exists. Running without external zigns is gracefully degraded
-(session-generated zigs still work).
+**Zignatures:** stored under `zigns/` and loaded by Radare2 via `dir.zigns`.
+Missing optional packs reduce coverage; they do not prevent standalone use.
 
 ## Principles
 
@@ -89,7 +86,7 @@ Keep tools simple:
 ## Structure
 
 ```
-skel/.local/share/radare2/   (deployed to ~/.local/share/radare2/ by skel/install.sh)
+~/.local/share/radare2/   (standalone corpus checkout)
 ├── magic/                 # → ~/.local/share/radare2/magic/
 ├── format/                # → ~/.local/share/radare2/format/
 ├── types/                 # → ~/.local/share/radare2/types/
@@ -111,7 +108,6 @@ skel/.local/share/radare2/   (deployed to ~/.local/share/radare2/ by skel/instal
 │   ├── windows/             # windows-large tier
 │   └── sessions/            # local only — written during analysis
 ├── profiles/              # → ~/.local/share/radare2/profiles/
-│   ├── profiles_config.json # auto-profile routing schema
 │   └── libc/                # libc sub-profiles (sourced by vendor profiles)
 ├── scripts/               # → ~/.local/share/radare2/scripts/
 │   └── windows-sinks.r2     # PE security sink labeler (sourced by windows profiles)

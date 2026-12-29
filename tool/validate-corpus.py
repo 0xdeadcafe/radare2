@@ -1,22 +1,18 @@
 #!/usr/bin/env python3
 """validate-corpus.py — Cross-check r2 corpus consistency.
 
-Verifies that every profile, zsig directory, symbol file, and
-coverage/profiles_config entry actually corresponds to a file that exists.
-Prints a structured diff and exits non-zero if anything is broken.
+Check corpus references and metadata without loading files in Radare2.
+The corpus root is detected from this script's location. Routing is external
+and checked only when an AETHER config is supplied explicitly.
 
 Usage:
     python3 tool/validate-corpus.py
-    python3 tool/validate-corpus.py --fix    # auto-remove dead symlinks (dry-run by default)
-    python3 tool/validate-corpus.py --json   # machine-readable output
-
-Run from the skel root or any directory; the corpus root is auto-detected
-from this file's location.
+    python3 tool/validate-corpus.py --json
+    python3 tool/validate-corpus.py --profiles-config /path/to/aether/scripts/profiles_config.json
 """
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -30,17 +26,6 @@ SYMBOLS_DIR  = CORPUS_ROOT / "symbols"
 TYPES_DIR    = CORPUS_ROOT / "types"
 MAGIC_DIR    = CORPUS_ROOT / "magic"
 
-# profiles_config.json normally lives in the repo's scripts/ directory next to
-# aether_r2profile.py.  Also support a local corpus copy and the container
-# install path used by AETHER images.
-_pc_candidates = [CORPUS_ROOT / "profiles_config.json"]
-for _parent in SCRIPT_DIR.parents:
-    _candidate = _parent / "scripts" / "profiles_config.json"
-    if _candidate.exists():
-        _pc_candidates.append(_candidate)
-        break
-_pc_candidates.append(Path("/aether/scripts/profiles_config.json"))
-PROFILES_CONFIG = next((p for p in _pc_candidates if p.exists()), _pc_candidates[0])
 COVERAGE_JSON   = CORPUS_ROOT / "coverage.json"
 SESSION_INDEX   = ZIGNS_DIR / "sessions" / "index.json"
 
@@ -99,20 +84,33 @@ def _forced_asm_arch(profile_path: Path) -> str | None:
     return None
 
 
-def check_profiles_config():
-    if not PROFILES_CONFIG.exists():
-        err(f"profiles_config.json missing: {PROFILES_CONFIG}")
+def check_profiles_config(config_path: Path):
+    try:
+        cfg = json.loads(config_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        err(f"Cannot read routing config {config_path}: {exc}")
+        return
+    if not isinstance(cfg, dict):
+        err(f"{config_path}: routing config must be an object")
         return
 
-    cfg = json.loads(PROFILES_CONFIG.read_text())
+    sections = ("arch_profiles", "vendor_profiles", "libc_profiles", "windows_profiles")
+    for section in sections:
+        routes = cfg.get(section, {})
+        if not isinstance(routes, dict) or any(not isinstance(v, str) or not v for v in routes.values()):
+            err(f"{config_path}: {section} must map route keys to profile filenames")
+            return
 
-    for section in ("arch_profiles", "vendor_profiles", "libc_profiles"):
+    for section in sections:
         for key, profile_file in cfg.get(section, {}).items():
-            path = PROFILES_DIR / profile_file
-            if not path.exists():
+            rel = Path(profile_file)
+            path = PROFILES_DIR / rel
+            if rel.is_absolute() or ".." in rel.parts or rel.suffix != ".r2" or not path.resolve().is_relative_to(PROFILES_DIR.resolve()):
+                err(f"profiles_config.json [{section}] {key!r} → {profile_file!r}: expected a path inside profiles/")
+                continue
+            if not path.is_file():
                 err(f"profiles_config.json [{section}] {key!r} → {profile_file!r}  ← FILE NOT FOUND")
                 continue
-            ok(f"  ✓ {section}/{key} → {profile_file}")
 
             expected_arch = key.split("/", 1)[0].lower()
             forced_arch = _forced_asm_arch(path)
@@ -122,6 +120,7 @@ def check_profiles_config():
                     f"profiles_config.json [{section}] {key!r} → {profile_file!r} "
                     f"forces asm.arch={forced_arch!r}, expected one of {sorted(allowed)!r}"
                 )
+    check_arch_defaults(cfg)
 
 
 # ── Check 2: coverage.json sanity ────────────────────────────────────────────
@@ -131,21 +130,57 @@ def check_coverage():
         warn(f"coverage.json missing: {COVERAGE_JSON}")
         return
 
-    cov = json.loads(COVERAGE_JSON.read_text())
+    try:
+        cov = json.loads(COVERAGE_JSON.read_text())
+    except (OSError, ValueError) as exc:
+        err(f"coverage.json: {exc}")
+        return
+    if not isinstance(cov, dict):
+        err("coverage.json: expected an object of coverage rows")
+        return
     for key, entry in cov.items():
+        if not isinstance(entry, dict) or not isinstance(entry.get("profile", False), bool):
+            err(f"coverage.json {key!r}: expected a row with a boolean profile field")
+            continue
         vendor   = entry.get("vendor", "")
         has_prof = entry.get("profile", False)
         has_syms = entry.get("symbols", False)
 
-        if has_prof and entry.get("note"):
-            # Has an explanatory note overriding the stale profile:true — skip
-            continue
-
+        profile = entry.get("profile_path")
         if has_prof:
-            # Check that at least one profile containing the vendor name exists
-            matches = list(PROFILES_DIR.glob(f"{vendor}*.r2"))
-            if not matches:
-                err(f"coverage.json {key!r}: profile=true but no {vendor}-*.r2 found in profiles/")
+            rel = Path(profile) if isinstance(profile, str) else Path()
+            path = PROFILES_DIR / rel
+            if (rel.is_absolute() or ".." in rel.parts or rel.suffix != ".r2"
+                    or not path.resolve().is_relative_to(PROFILES_DIR.resolve()) or not path.is_file()):
+                err(f"coverage.json {key!r}: profile=true needs an existing profile_path under profiles/")
+            if entry.get("profile_scope") not in ("direct", "fallback", "libc-layer"):
+                err(f"coverage.json {key!r}: profile=true needs a profile_scope")
+        elif profile is not None:
+            err(f"coverage.json {key!r}: profile_path is only allowed with profile=true")
+
+        evidence = entry.get("evidence", {})
+        if not isinstance(evidence, dict):
+            err(f"coverage.json {key!r}: evidence must be an object")
+            continue
+        for stage, reference in evidence.items():
+            if stage not in ("load", "semantic", "scoped"):
+                err(f"coverage.json {key!r}: unknown evidence stage {stage!r}")
+            if reference is None:
+                continue
+            filename, separator, anchor = reference.partition("#") if isinstance(reference, str) else ("", "", "")
+            rel = Path(filename)
+            path = CORPUS_ROOT / rel
+            if (not has_prof or rel.parts[:1] != ("docs",) or ".." in rel.parts
+                    or not path.resolve().is_relative_to((CORPUS_ROOT / "docs").resolve()) or not path.is_file()):
+                err(f"coverage.json {key!r}: invalid {stage} evidence reference {reference!r}")
+            elif separator:
+                # Stable explicit IDs avoid depending on a particular Markdown renderer's slug rules.
+                try:
+                    anchors = path.read_text(encoding="utf-8").splitlines()
+                except (OSError, UnicodeError):
+                    anchors = []
+                if not anchor or f'<a id="{anchor}"></a>' not in anchors:
+                    err(f"coverage.json {key!r}: missing {stage} evidence anchor {reference!r}")
 
         if has_syms:
             sym_vendor_dir = SYMBOLS_DIR / vendor
@@ -153,15 +188,26 @@ def check_coverage():
                 warn(f"coverage.json {key!r}: symbols=true but symbols/{vendor}/ does not exist")
 
 
-# ── Check 3: profile zo/to lines reference files that exist ──────────────────
+# ── Check 3: profile references resolve inside the corpus ────────────────────
+
+def _profile_type_path(command: str) -> str:
+    path = command[3:].strip().removeprefix("\\")
+    return path.removeprefix("~/.local/share/radare2/types/").removeprefix("~/.local/share/radare2/")
+
 
 def check_profile_references():
     for profile in sorted(PROFILES_DIR.rglob("*.r2")):
         for lineno, raw in enumerate(profile.read_text(errors="replace").splitlines(), 1):
             line = raw.strip()
+            if line.startswith(("f ", "afn ")):
+                err(f"{profile.relative_to(CORPUS_ROOT)}:{lineno}: keep address labels in reviewed overlays, not profiles")
+
+            setting = line.split("=", 1)[0].rstrip()
+            if setting in ("e anal.jmp.tbl", "e bin.plt.resolve"):
+                err(f"{profile.relative_to(CORPUS_ROOT)}:{lineno}: obsolete r2 setting {setting[2:]!r}")
 
             # --- zo lines ---
-            if line.startswith("zo ") and not line.startswith("# zo"):
+            if line.startswith("zo "):
                 zsig_rel = line[3:].strip()
                 # Strip leading ~/.local/share/radare2/ if present (absolute form)
                 zsig_rel = zsig_rel.replace("~/.local/share/radare2/zigns/", "")
@@ -172,13 +218,20 @@ def check_profile_references():
                     # expansions (e.g. debian/i386/ before Batch 2 generation runs).
                     warn(f"{profile.relative_to(CORPUS_ROOT)}:{lineno}: zo {zsig_rel!r} ← ZSIG NOT FOUND (run tool/generate-debian-libs-zsig.py to populate)")
 
-            # --- to lines (skip comments, skip absolute paths for types outside corpus) ---
-            elif line.startswith("to ") and not line.startswith("# to"):
-                type_rel = line[3:].strip()
-                if type_rel.startswith("~") or type_rel.startswith("/"):
-                    # Absolute path — normalise to relative
-                    type_rel = type_rel.replace("~/.local/share/radare2/types/", "")
-                    type_rel = type_rel.replace("~/.local/share/radare2/", "")
+            elif line.startswith(". "):
+                path = line[2:].strip()
+                prefix = "\\~/.local/share/radare2/"
+                rel = path.removeprefix(prefix)
+                if not path.startswith(prefix) or not rel.startswith(("profiles/", "format/")) or ".." in Path(rel).parts:
+                    err(f"{profile.relative_to(CORPUS_ROOT)}:{lineno}: include must be a portable corpus profile or format")
+                elif not (CORPUS_ROOT / rel).is_file():
+                    err(f"{profile.relative_to(CORPUS_ROOT)}:{lineno}: include {rel!r} ← FILE NOT FOUND")
+
+            # --- to lines ---
+            elif line.startswith("to "):
+                if not line[3:].strip().startswith(("\\~/", "/")):
+                    err(f"{profile.relative_to(CORPUS_ROOT)}:{lineno}: use a full path (escape ~ in home paths)")
+                type_rel = _profile_type_path(line)
                 type_path = TYPES_DIR / type_rel
                 if not type_path.exists():
                     err(f"{profile.relative_to(CORPUS_ROOT)}:{lineno}: to {type_rel!r} ← TYPES FILE NOT FOUND")
@@ -205,6 +258,11 @@ def check_session_index():
         zsig_file = sessions_dir / f"{key}.zsig"
         if not zsig_file.exists():
             err(f"index.json entry {key!r} (binary={entry.get('binary')!r}): .zsig file missing")
+        status = entry.get('provenance_status')
+        if status not in ('manual-review', 'verified'):
+            err(f"sessions/{key}: declare provenance_status as manual-review or verified")
+        elif status == 'verified' and not zsig_file.with_suffix('.provenance.json').is_file():
+            err(f"sessions/{key}: verified entry is missing its provenance sidecar")
 
     # Quality warnings for low named_pct
     for key, entry in index.items():
@@ -259,8 +317,8 @@ def check_zsig_coverage():
         # Check whether any profile loads types from this vendor
         found = False
         for profile in PROFILES_DIR.rglob("*.r2"):
-            text = profile.read_text(errors="replace")
-            if f"to {vendor}/" in text or f"to ~/.local/share/radare2/types/{vendor}/" in text:
+            commands = (raw.strip() for raw in profile.read_text(errors="replace").splitlines())
+            if any(_profile_type_path(line).startswith(f"{vendor}/") for line in commands if line.startswith("to ")):
                 found = True
                 break
         if not found:
@@ -294,12 +352,8 @@ def check_dead_types():
     for profile in PROFILES_DIR.rglob("*.r2"):
         for raw in profile.read_text(errors="replace").splitlines():
             line = raw.strip()
-            if line.startswith("to ") and not line.startswith("# to"):
-                rel = line[3:].strip()
-                if rel.startswith("~") or rel.startswith("/"):
-                    rel = rel.replace("~/.local/share/radare2/types/", "")
-                    rel = rel.replace("~/.local/share/radare2/", "")
-                referenced.add(rel)
+            if line.startswith("to "):
+                referenced.add(_profile_type_path(line))
 
     for h_file in sorted(TYPES_DIR.rglob("*.h")):
         rel = str(h_file.relative_to(TYPES_DIR))
@@ -309,7 +363,7 @@ def check_dead_types():
 
 # ── Report ────────────────────────────────────────────────────────────────────
 
-def check_arch_defaults():
+def check_arch_defaults(cfg: dict):
     """Verify profiles_config.json arch routing is sane.
 
     Guards against regressions of the Batch 1 bugs:
@@ -317,9 +371,6 @@ def check_arch_defaults():
     - Windows PE profile as arch default for a Linux/ELF arch
     - High-value libc overrides missing (arm/32/glibc, x86/32/glibc, etc.)
     """
-    if not PROFILES_CONFIG.exists():
-        return
-    cfg = json.loads(PROFILES_CONFIG.read_text())
     arch_profiles = cfg.get("arch_profiles", {})
     libc_profiles  = cfg.get("libc_profiles", {})
     windows_profiles = cfg.get("windows_profiles", {})
@@ -332,7 +383,7 @@ def check_arch_defaults():
     # Rule 2: no Linux/ELF arch default should route to a Windows PE profile
     windows_profile_names = set(windows_profiles.values())
     for key, profile_file in arch_profiles.items():
-        if profile_file in windows_profile_names:
+        if profile_file in windows_profile_names or Path(profile_file).name.startswith("windows-"):
             err(f"profiles_config.json: arch_profiles[{key!r}] = {profile_file!r} "
                 f"routes to a Windows PE profile — Linux ELF binaries get wrong analysis")
 
@@ -349,12 +400,6 @@ def check_arch_defaults():
         if key not in libc_profiles:
             err(f"profiles_config.json: libc_profiles missing {key!r} — "
                 f"{description} won't get libc zsigs loaded")
-        else:
-            profile_file = libc_profiles[key]
-            path = PROFILES_DIR / profile_file
-            if not path.exists():
-                err(f"profiles_config.json: libc_profiles[{key!r}] = {profile_file!r} "
-                    f"← FILE NOT FOUND")
 
 
 def check_orphaned_zsigs():
@@ -390,11 +435,12 @@ def check_orphaned_zsigs():
 def main():
     ap = argparse.ArgumentParser(description="Validate r2 corpus consistency")
     ap.add_argument("--json", action="store_true", help="Machine-readable JSON output")
-    ap.add_argument("--fix",  action="store_true", help="(reserved) auto-fix trivial issues")
+    ap.add_argument("--fix", action="store_true", help="Reserved; makes no changes")
+    ap.add_argument("--profiles-config", type=Path, metavar="PATH", help="Also check this AETHER routing config")
     args = ap.parse_args()
 
-    check_profiles_config()
-    check_arch_defaults()
+    if args.profiles_config is not None:
+        check_profiles_config(args.profiles_config)
     check_coverage()
     check_profile_references()
     check_session_index()
@@ -406,6 +452,8 @@ def main():
     if args.json:
         print(json.dumps({"errors": ERRORS, "warnings": WARNINGS}, indent=2))
     else:
+        if args.profiles_config is None:
+            print("Corpus references checked; AETHER routing skipped (use --profiles-config PATH).")
         width = 78
         if ERRORS:
             print(f"\n{'─'*width}")

@@ -10,9 +10,7 @@ e asm.arch=arm
 e asm.bits=64
 e cfg.bigendian=false
 
-# Type definitions
-e dir.types=~/.local/share/radare2/types
-to dji/dji-fly-android-arm64.h
+# Legacy DJI Fly header is not auto-loaded: the built-in C parser rejects it.
 
 # Zignatures — match against these binaries
 # Zignature matching thresholds
@@ -20,7 +18,7 @@ e zign.graph=true
 e zign.refs=true
 e zign.mincc=1
 e zign.minsz=4
-zo dji/libsdk_base-fly121.zsig
+# libsdk_base-fly121.zsig was retired after reload failures; see zigns/README.md.
 zo dji/libwaes-fly121.zsig
 z
 

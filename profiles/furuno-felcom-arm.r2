@@ -29,7 +29,7 @@ e anal.cc=arm               ; # ARM EABI5 calling convention
 
 # ── Analysis tuning ───────────────────────────────────────────────────────────
 e anal.hasnext=true
-e anal.jmp.tbl=true         ; # C++ vtable dispatch in ServicePathHandler and AuthController
+e anal.jmptbl=true         ; # C++ vtable dispatch in ServicePathHandler and AuthController
 e anal.strings=true
 e anal.datarefs=true
 e anal.jmp.indir=true       ; # C++ virtual dispatch via vtable function pointers
@@ -37,7 +37,7 @@ e anal.limits=false
 
 # C++ demangling (Itanium ABI — ARM Linux GCC default)
 e bin.demangle=true
-e anal.cpp.abi=itanium
+e anal.cxxabi=itanium
 
 # ── Zignature settings ────────────────────────────────────────────────────────
 e zign.graph=true
@@ -52,12 +52,12 @@ e asm.comments=true
 e asm.cmt.col=60
 
 # ── Type definitions ──────────────────────────────────────────────────────────
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl-arm32.h
-to libc/errno.h
-to libc/signal.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/socket-layout.h
+to \~/.local/share/radare2/types/libc/socket.h
+to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/errno.h
+to \~/.local/share/radare2/types/libc/signal.h
 
 # ── Zignatures ────────────────────────────────────────────────────────────────
 # This vendor profile relies on the libc auto-layer loaded by aether_r2profile.py:
@@ -68,8 +68,8 @@ to libc/signal.h
 #   . ~/.local/share/radare2/profiles/libc/musl-arm32.r2
 
 # ── Magic scans ───────────────────────────────────────────────────────────────
-/m /root/.local/share/radare2/magic/crypto_tables.magic
-/m /root/.local/share/radare2/magic/proto_fingerprint.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/crypto_tables.magic
+# Optional: /m $(%HOME)/.local/share/radare2/magic/proto_fingerprint.magic
 
 # ── Known symbols — ap_json_api (FELCOM 251/501, fw bdu_0104) ────────────────
 # Sources:
@@ -78,39 +78,40 @@ to libc/signal.h
 # All addresses are ARM32 VAs in the stripped ELF.
 
 # CMD_INJECTION: ServicePathHandler::updateOperation (at 0x82378)
-f method.ServicePathHandler.updateOperation    @ 0x82378  ; # builds system() cmd from req params
-f method.ServicePathHandler.updateOperation_rce@ 0x8242c  ; # bl sym.imp.system ← INJECTION SINK
+# Historical address labels: manual review only; see symbols/README.md.
+# f method.ServicePathHandler.updateOperation    @ 0x82378  ; # builds system() cmd from req params
+# f method.ServicePathHandler.updateOperation_rce@ 0x8242c  ; # bl sym.imp.system ← INJECTION SINK
 # Route: POST /api/service/update → ServicePathHandler::handleRequest → updateOperation
 
 # STACK_OVERFLOW: CwpFileUtil::checkFilePath (at 0x56c84)
-f method.CwpFileUtil.checkFilePath             @ 0x56c84  ; # strcpy(stack_512, user_path) — OVERFLOW
-f method.CwpFileUtil.checkFilePath_strcpy      @ 0x56cb8  ; # bl sym.imp.strcpy ← OVERFLOW SITE
-f method.CwpFileUtil.putFileChunk              @ 0x56e84  ; # caller → checkFilePath
-f method.FileHandler.fileUpload                @ 0x4e078  ; # entry → putFileChunk
-f method.FileHandler.handleRequest             @ 0x4e620  ; # route dispatch entry
-f method.FileHandler.tryFile                   @ 0x4e4d0  ; # inner file lookup
+# f method.CwpFileUtil.checkFilePath             @ 0x56c84  ; # strcpy(stack_512, user_path) — OVERFLOW
+# f method.CwpFileUtil.checkFilePath_strcpy      @ 0x56cb8  ; # bl sym.imp.strcpy ← OVERFLOW SITE
+# f method.CwpFileUtil.putFileChunk              @ 0x56e84  ; # caller → checkFilePath
+# f method.FileHandler.fileUpload                @ 0x4e078  ; # entry → putFileChunk
+# f method.FileHandler.handleRequest             @ 0x4e620  ; # route dispatch entry
+# f method.FileHandler.tryFile                   @ 0x4e4d0  ; # inner file lookup
 
 # Authentication
-f method.AuthenticationHandler.authenticate    @ 0x4e888  ; # session token validation
-f method.AuthenticationHandler.execLoginHook   @ 0x4f260  ; # login hook → system() call
-f method.AuthenticationHandler.execLogoutHook  @ 0x4f528  ; # logout hook → system() call
-f method.AuthController.authenticate           @ 0x4fb20  ; # alternative auth controller
-f method.AuthController.execLoginHook          @ 0x50308  ; # login → system()
-f method.AuthController.execLogoutHook         @ 0x506e4  ; # logout → system()
+# f method.AuthenticationHandler.authenticate    @ 0x4e888  ; # session token validation
+# f method.AuthenticationHandler.execLoginHook   @ 0x4f260  ; # login hook → system() call
+# f method.AuthenticationHandler.execLogoutHook  @ 0x4f528  ; # logout hook → system() call
+# f method.AuthController.authenticate           @ 0x4fb20  ; # alternative auth controller
+# f method.AuthController.execLoginHook          @ 0x50308  ; # login → system()
+# f method.AuthController.execLogoutHook         @ 0x506e4  ; # logout → system()
 
 # Access control / path normalisation
-f method.AccessMap.mayRead                     @ 0x4b590  ; # access check (read path)
-f sym.normalizeString                          @ 0x4c518  ; # string normalisation helper
+# f method.AccessMap.mayRead                     @ 0x4b590  ; # access check (read path)
+# f sym.normalizeString                          @ 0x4c518  ; # string normalisation helper
 
 # Process spawning infrastructure
-f method.Process.spawn                         @ 0x63798  ; # generic fork+exec wrapper
-f method.RPCSocketMonitor.listen               @ 0x63020  ; # JSON-RPC socket listener
+# f method.Process.spawn                         @ 0x63798  ; # generic fork+exec wrapper
+# f method.RPCSocketMonitor.listen               @ 0x63020  ; # JSON-RPC socket listener
 
 # Dangerous imports (PLT entries at confirmed addresses for Explorer 710 variant)
 # FELCOM addresses may differ by 1-2 KB due to binary version differences
-f sym.imp.system   @ 0x48be0   ; # from cobham-e710-api.r2 — verify with: iij~system
-f sym.imp.popen    @ 0x486c4   ; # from cobham-e710-api.r2 — verify with: iij~popen
-f sym.imp.strcpy   @ 0x0       ; # locate with: iij~strcpy
+# f sym.imp.system   @ 0x48be0   ; # from cobham-e710-api.r2 — verify with: iij~system
+# f sym.imp.popen    @ 0x486c4   ; # from cobham-e710-api.r2 — verify with: iij~popen
+# f sym.imp.strcpy   @ 0x0       ; # locate with: iij~strcpy
 
 # ── Known symbols — privcmd_api (FELCOM 251/501) ──────────────────────────────
 # Source: vault/Findings/CMD_INJECTION_privcmd_api_03.md
@@ -119,7 +120,7 @@ f sym.imp.strcpy   @ 0x0       ; # locate with: iij~strcpy
 #   iz~privcmd,exec,system,popen
 #   axt @ sym.imp.system ; axt @ sym.imp.popen
 
-f sym.privcmd_api_entry @ 0x0  ; # resolve at analysis time
+# f sym.privcmd_api_entry @ 0x0  ; # resolve at analysis time
 
 # ── Attack surface summary ────────────────────────────────────────────────────
 #

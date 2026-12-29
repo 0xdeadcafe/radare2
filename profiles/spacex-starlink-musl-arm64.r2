@@ -20,19 +20,14 @@
 e asm.arch=arm
 e asm.bits=64
 e cfg.bigendian=false
-e asm.armfeatures=pauth
-e bin.plt.resolve=true
-
 # ---------------------------------------------------------------------------
 # Analysis settings
 # ---------------------------------------------------------------------------
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e anal.calls=true
-e anal.fcn.maxref=512
 e bin.demangle=true
-e bin.demanglecmd=true
 
 # Zignature matching thresholds (must be set BEFORE z/ is run)
 e zign.graph=true
@@ -41,15 +36,12 @@ e zign.mincc=1
 e zign.minsz=4
 
 # ---------------------------------------------------------------------------
-# Type definitions — vendor-specific headers loaded AUTOMATICALLY
-# These load instantly and improve decompiler output on every pdg call.
+# Type definitions. Legacy Starlink header is not auto-loaded: the built-in C parser rejects it.
 # ---------------------------------------------------------------------------
-e dir.types=~/.local/share/radare2/types
-to musl/functions.h
-to musl/functions-zsig.h
-to spacex/starlink.h
-to go/runtime.h
-to openssl/crypto.h
+to \~/.local/share/radare2/types/musl/functions.h
+to \~/.local/share/radare2/types/musl/functions-zsig.h
+to \~/.local/share/radare2/types/go/runtime.h
+to \~/.local/share/radare2/types/openssl/crypto.h
 
 # ---------------------------------------------------------------------------
 # Musl libc signatures — loaded into the zign database but NOT applied yet.
@@ -58,21 +50,9 @@ to openssl/crypto.h
 zo musl/aarch64/musl-libc.zsig
 
 # ---------------------------------------------------------------------------
-# Session symbol files — function renames from prior analysis sessions.
-# r2 silently skips . commands for files that don't exist; safe to list all.
+# Session symbols are build-specific. The archived scripts in
+# symbols/spacex/unknown/ lack exact-build provenance and are not auto-loaded.
 # ---------------------------------------------------------------------------
-. ~/.local/share/radare2/symbols/spacex/unknown/user_terminal_frontend.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/emc_web_socket_server.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/uterm_binbox_user_terminal.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/connection_manager.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/ut_packet_pipeline.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/umac.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/user_mmut.project.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/stsafe_cli.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/mlog_service.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/user_v4_hp.project.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/user_v1.project.r2
-. ~/.local/share/radare2/symbols/spacex/unknown/libappmodules.r2
 
 # ---------------------------------------------------------------------------
 # Visual

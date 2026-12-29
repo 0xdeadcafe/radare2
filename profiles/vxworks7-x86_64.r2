@@ -35,7 +35,6 @@ e cfg.bigendian=false
 
 # Demangle C++ symbols (VxWorks 7 uses Itanium ABI via LLVM)
 e bin.demangle=true
-e bin.demanglecmd=true
 
 # =============================================================================
 # Analysis settings
@@ -43,11 +42,11 @@ e bin.demanglecmd=true
 # hasnext: continue analysis past function boundaries (VxWorks tail-call heavy)
 e anal.hasnext=true
 # Jump table analysis — VxWorks switch dispatch uses indirect jmp tables
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 # Strings inline — VxWorks error strings often inlined via MOV imm
 e anal.strings=true
 # RTTI — VxWorks 7 C++ uses standard Itanium ABI typeinfo
-e anal.cpp.abi=itanium
+e anal.cxxabi=itanium
 # Don't limit recursion depth — kernel functions chain deeply
 e anal.depth=64
 
@@ -56,8 +55,6 @@ e anal.depth=64
 # =============================================================================
 e zign.graph=true
 e zign.refs=true
-# Minimum match threshold — raise for noisy kernels, lower for sparse RTP
-e zign.minscore=0.75
 # Lower matching thresholds — default mincc=10 kills simple functions (1-3 BBs)
 e zign.mincc=1
 e zign.minsz=4
@@ -84,15 +81,13 @@ zo vxworks/x86_64/vxworks7-libcplus-krnl.zsig
 zo vxworks/x86_64/vxworks7-sqlite3.zsig
 
 # Type definitions
-e dir.types=~/.local/share/radare2/types
-to libc/functions.h
-to libc/socket.h
-to libc/fcntl.h
-to libc/signal.h
-to vxworks/vxworks.h
-to openssl/ssl.h
-to openssl/crypto.h
-to zlib/zlib.h
+to \~/.local/share/radare2/types/libc/functions.h
+to \~/.local/share/radare2/types/libc/fcntl.h
+to \~/.local/share/radare2/types/libc/signal.h
+to \~/.local/share/radare2/types/vxworks/vxworks.h
+to \~/.local/share/radare2/types/openssl/ssl.h
+to \~/.local/share/radare2/types/openssl/crypto.h
+to \~/.local/share/radare2/types/zlib/zlib.h
 
 # VxWorks MIPS/ARM zsig coverage: requires Wind River SDK variants.
 # To generate for MIPS32-BE:

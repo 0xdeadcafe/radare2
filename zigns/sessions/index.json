@@ -10,7 +10,8 @@
             "malloc",
             "duss_osal_timer_create"
         ],
-        "source_binary": "76bb8697f3c8bec8"
+        "source_binary": "76bb8697f3c8bec8",
+        "provenance_status": "manual-review"
     },
     "18498ce90aedcd34": {
         "entry_count": 716,
@@ -21,7 +22,8 @@
             "symlink",
             "LDSRLicenseItemList::getLDSRItem_unsigned_int_"
         ],
-        "source_binary": "5f4a8be1aaf9ead7"
+        "source_binary": "5f4a8be1aaf9ead7",
+        "provenance_status": "manual-review"
     },
     "6351a647dd2ea8f6": {
         "entry_count": 3180,
@@ -32,7 +34,8 @@
             "sys_mbox_post",
             "open_movidius_serial_timer"
         ],
-        "source_binary": "6351a647dd2ea8f6"
+        "source_binary": "6351a647dd2ea8f6",
+        "provenance_status": "manual-review"
     },
     "8073dc82fc3f4caa": {
         "entry_count": 4410,
@@ -46,7 +49,8 @@
             "ByteString2Hex"
         ],
         "source_binary": "193a2ccb7fa04c77",
-        "source_binary_filename": "Auth"
+        "source_binary_filename": "Auth",
+        "provenance_status": "manual-review"
     },
     "daed52b867799857": {
         "entry_count": 1354,
@@ -59,7 +63,8 @@
             "exit",
             "malloc"
         ],
-        "source_binary": "5716572fb55ea25f"
+        "source_binary": "5716572fb55ea25f",
+        "provenance_status": "manual-review"
     },
     "f29d5e39bd05d704": {
         "entry_count": 313,
@@ -71,7 +76,8 @@
             "std::basic_ifstream_char__std::char_traits_char___::close__",
             "std::__cxx11::basic_ostringstream_char__std::char_traits_char___std::allocator_char___::_basic_ostringstream__"
         ],
-        "source_binary": "IPMI_OEM_f29d5e3"
+        "source_binary": "IPMI_OEM_f29d5e3",
+        "provenance_status": "manual-review"
     },
     "fc531267fc2f85a8": {
         "entry_count": 66,
@@ -83,6 +89,7 @@
             "fcn.00401be0",
             "fseek"
         ],
-        "source_binary": "fc531267fc2f85a8"
+        "source_binary": "fc531267fc2f85a8",
+        "provenance_status": "manual-review"
     }
 }

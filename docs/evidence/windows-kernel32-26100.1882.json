@@ -1,0 +1,212 @@
+{
+  "64": {
+    "machine": "AMD64",
+    "sha256": "0ef1d5fbf26da8daa38abc232340bb8c63f370896e8b910f4eb2e6b1c9e07d4a",
+    "pdb": {
+      "PDBFileName": "kernel32.pdb",
+      "PDBGUID": "{CC04DD08-0E6D-9441-9DDD-D2F6FC4B7288}",
+      "PDBAge": "1"
+    },
+    "imports": [
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlCompareMemory",
+        "iat_rva": "0x895b8",
+        "paddr": "0x895b8"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlRaiseException",
+        "iat_rva": "0x895c0",
+        "paddr": "0x895c0"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlDeleteFunctionTable",
+        "iat_rva": "0x895c8",
+        "paddr": "0x895c8"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlUnwindEx",
+        "iat_rva": "0x895d0",
+        "paddr": "0x895d0"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlInstallFunctionTableCallback",
+        "iat_rva": "0x895d8",
+        "paddr": "0x895d8"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlCaptureContext",
+        "iat_rva": "0x895e0",
+        "paddr": "0x895e0"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlAddFunctionTable",
+        "iat_rva": "0x895e8",
+        "paddr": "0x895e8"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlVirtualUnwind",
+        "iat_rva": "0x895f0",
+        "paddr": "0x895f0"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlPcToFileHeader",
+        "iat_rva": "0x895f8",
+        "paddr": "0x895f8"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlUnwind",
+        "iat_rva": "0x89600",
+        "paddr": "0x89600"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlRestoreContext",
+        "iat_rva": "0x89608",
+        "paddr": "0x89608"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlLookupFunctionEntry",
+        "iat_rva": "0x89610",
+        "paddr": "0x89610"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-2-2.dll",
+        "name": "RtlVirtualUnwind2",
+        "iat_rva": "0x89620",
+        "paddr": "0x89620"
+      }
+    ],
+    "exports": {
+      "AcquireSRWLockExclusive": {
+        "rva": "0xa6e45",
+        "paddr": "0xa6e45",
+        "forwarded_to": "NTDLL.RtlAcquireSRWLockExclusive"
+      },
+      "AddVectoredExceptionHandler": {
+        "rva": "0xa709f",
+        "paddr": "0xa709f",
+        "forwarded_to": "NTDLL.RtlAddVectoredExceptionHandler"
+      },
+      "ReadProcessMemory": {
+        "rva": "0x3b3b0",
+        "paddr": "0x3b3b0",
+        "forwarded_to": null
+      },
+      "VirtualAlloc": {
+        "rva": "0x333c0",
+        "paddr": "0x333c0",
+        "forwarded_to": null
+      },
+      "VirtualFree": {
+        "rva": "0x35340",
+        "paddr": "0x35340",
+        "forwarded_to": null
+      },
+      "VirtualProtect": {
+        "rva": "0x37a00",
+        "paddr": "0x37a00",
+        "forwarded_to": null
+      },
+      "VirtualQuery": {
+        "rva": "0x37ff0",
+        "paddr": "0x37ff0",
+        "forwarded_to": null
+      },
+      "WriteProcessMemory": {
+        "rva": "0x41110",
+        "paddr": "0x41110",
+        "forwarded_to": null
+      }
+    },
+    "memory_prototypes": 9
+  },
+  "32": {
+    "machine": "I386",
+    "sha256": "02947a75d9a1bc642bff61e48e6cc3dd081bf687ee7971036e0eecdb3fe7202b",
+    "pdb": {
+      "PDBFileName": "wkernel32.pdb",
+      "PDBGUID": "{054E30AE-0A59-A935-8604-65DC91EDA39C}",
+      "PDBAge": "1"
+    },
+    "imports": [
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlUnwind",
+        "iat_rva": "0x8199c",
+        "paddr": "0x6d99c"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "name": "RtlCaptureContext",
+        "iat_rva": "0x819a0",
+        "paddr": "0x6d9a0"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-2-0.dll",
+        "name": "RtlPcToFileHeader",
+        "iat_rva": "0x819a8",
+        "paddr": "0x6d9a8"
+      },
+      {
+        "module": "api-ms-win-core-rtlsupport-l1-2-0.dll",
+        "name": "RtlCompareMemory",
+        "iat_rva": "0x819ac",
+        "paddr": "0x6d9ac"
+      }
+    ],
+    "exports": {
+      "AcquireSRWLockExclusive": {
+        "rva": "0x9931c",
+        "paddr": "0x8531c",
+        "forwarded_to": "NTDLL.RtlAcquireSRWLockExclusive"
+      },
+      "AddVectoredExceptionHandler": {
+        "rva": "0x99576",
+        "paddr": "0x85576",
+        "forwarded_to": "NTDLL.RtlAddVectoredExceptionHandler"
+      },
+      "ReadProcessMemory": {
+        "rva": "0x31540",
+        "paddr": "0x22540",
+        "forwarded_to": null
+      },
+      "VirtualAlloc": {
+        "rva": "0x165f0",
+        "paddr": "0x75f0",
+        "forwarded_to": null
+      },
+      "VirtualFree": {
+        "rva": "0x15010",
+        "paddr": "0x6010",
+        "forwarded_to": null
+      },
+      "VirtualProtect": {
+        "rva": "0x16b30",
+        "paddr": "0x7b30",
+        "forwarded_to": null
+      },
+      "VirtualQuery": {
+        "rva": "0x18610",
+        "paddr": "0x9610",
+        "forwarded_to": null
+      },
+      "WriteProcessMemory": {
+        "rva": "0x325b0",
+        "paddr": "0x235b0",
+        "forwarded_to": null
+      }
+    },
+    "memory_prototypes": 9
+  }
+}

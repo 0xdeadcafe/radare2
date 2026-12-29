@@ -11,9 +11,8 @@ e asm.arch=arm
 e asm.bits=64
 e cfg.bigendian=false
 
-e bin.plt.resolve=true
 e anal.hasnext=true
-e anal.jmp.tbl=true
+e anal.jmptbl=true
 e anal.strings=true
 e bin.demangle=false
 
@@ -23,8 +22,7 @@ e zign.mincc=1
 e zign.minsz=4
 
 # Load Go runtime types
-e dir.types=~/.local/share/radare2/types
-to go/runtime.h
+to \~/.local/share/radare2/types/go/runtime.h
 
 # Load Go stdlib signatures (Go 1.23, 40% named)
 zo go/arm64/go1.23-stdlib.zsig

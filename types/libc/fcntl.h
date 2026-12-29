@@ -176,19 +176,17 @@ enum linux_dtype {
 };
 
 /* File operations */
-int open(char *pathname, int flags, int mode);
-int openat(int dirfd, char *pathname, int flags, int mode);
+int open(const char *pathname, int flags, ...);
+int openat(int dirfd, const char *pathname, int flags, ...);
 int creat(char *pathname, int mode);
-int fcntl(int fd, int cmd, int arg);
+int fcntl(int fd, int cmd, ...);
 int close(int fd);
 int dup(int oldfd);
 int dup2(int oldfd, int newfd);
 int dup3(int oldfd, int newfd, int flags);
-int read(int fd, void *buf, int count);
-int write(int fd, void *buf, int count);
-int pread(int fd, void *buf, int count, long offset);
-int pwrite(int fd, void *buf, int count, long offset);
-long lseek(int fd, long offset, int whence);
+ssize_t read(int fd, void *buf, size_t count);
+ssize_t write(int fd, const void *buf, size_t count);
+/* Offset-bearing I/O is ABI-specific, not part of this overlay. */
 int access(char *pathname, int mode);
 int faccessat(int dirfd, char *pathname, int mode, int flags);
 int unlink(char *pathname);

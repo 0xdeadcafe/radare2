@@ -600,7 +600,7 @@ def generate_zsig(obj_files: list[Path], out_zsig: Path,
     r2 = r2pipe.open("malloc://1", flags=["-e", "scr.color=0", "-2"])
     r2.cmd(f"zo {out_zsig}")
     try:
-        count = int(r2.cmd("z~?").strip())
+        count = int(r2.cmd("zk~?").strip())
     except (ValueError, AttributeError):
         count = n_ok
     r2.quit()

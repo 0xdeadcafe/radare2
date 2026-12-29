@@ -1,0 +1,55 @@
+{
+  "radare2": "radare2 6.2.7 +41149 abi:214 @ linux-x86_64",
+  "pack_sha256": "82af691d2a1f8c3827276c861a56db0e643bd1de98153f57cb883635d7a92c2b",
+  "compiler": "gcc (GCC) 16.2.1 20260810",
+  "linker": "GNU ld (GNU Binutils) 2.47",
+  "reference_archive_sha256": "478ed7d354847b3df2004a638966e6288adf25dae2a38504f5a16ac82dc2a35c",
+  "address_kind": "image-va",
+  "artifacts": {
+    "reference": {
+      "sha256": "a805ae0e183ce5a7052bf08a2d53a05c0041d6d41251af82104abecaa924b70e",
+      "sites_va": {
+        "compress2": "0x40fd10",
+        "deflateEnd": "0x406350",
+        "deflateInit_": "0x406840",
+        "inflateEnd": "0x40ba60",
+        "inflateInit_": "0x409350"
+      },
+      "sites": 5,
+      "correct": 5,
+      "wrong_unique": 0,
+      "ambiguous": 0,
+      "misses": 0,
+      "no_exact_candidate": 0
+    },
+    "near": {
+      "sha256": "10f682d4122297f8ed656909307b6a2e7983c37bd2e7af049b5d08a60d3a3c8c",
+      "sites_va": {
+        "compress2": "0x40fce0",
+        "deflateEnd": "0x406350",
+        "deflateInit_": "0x406840",
+        "inflateEnd": "0x40ba30",
+        "inflateInit_": "0x409350"
+      },
+      "sites": 5,
+      "correct": 5,
+      "wrong_unique": 0,
+      "ambiguous": 0,
+      "misses": 0,
+      "no_exact_candidate": 0
+    },
+    "unrelated": {
+      "sha256": "391ee91a212ac08221f6731bc99d83095a7588a6d373bafb09aebc1cc74fc39c",
+      "sites_va": {
+        "rotate_marker": "0x401140",
+        "scale_marker": "0x401150"
+      },
+      "sites": 2,
+      "correct": 0,
+      "wrong_unique": 0,
+      "ambiguous": 0,
+      "misses": 0,
+      "no_exact_candidate": 2
+    }
+  }
+}

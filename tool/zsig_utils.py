@@ -24,6 +24,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable, Generator
 
+from zsig_integrity import merge_packs
+
 try:
     import r2pipe
 except ImportError:
@@ -116,7 +118,7 @@ def open_r2(path: str, flags: list[str] = None) -> Generator:
     Example:
         with open_r2("malloc://1") as r2:
             r2.cmd("zo signatures.zsig")
-            count = r2.cmd("z~?")
+            count = r2.cmd("zk~?")
     """
     r2 = r2pipe.open(path, flags=flags or ["-2"])
     try:
@@ -177,7 +179,7 @@ def extract_objects_from_archive(archive_path: str, work_dir: str) -> list[str]:
 def count_signatures(r2) -> int:
     """Count signatures in current r2 session.
     
-    Uses z~? which reliably counts loaded signatures.
+    Uses zk~? to count database records, not multiline display output.
     
     Args:
         r2: Open r2pipe instance
@@ -185,7 +187,7 @@ def count_signatures(r2) -> int:
     Returns:
         Number of signatures loaded
     """
-    sig_count_str = r2.cmd("z~?")
+    sig_count_str = r2.cmd("zk~?")
     try:
         return int(sig_count_str.strip()) if sig_count_str.strip() else 0
     except ValueError:
@@ -215,7 +217,7 @@ def _generate_zsig_from_object(
         timeout = DEFAULT_TIMEOUT
     
     # Use subprocess with timeout to avoid hanging on complex objects
-    r2_script = f'e zign.prefix={prefix}; aa; zg; z~?; zos {zsig_path}'
+    r2_script = f'e zign.prefix={prefix}; aa; zg; zk~?; zos {zsig_path}'
     try:
         result = subprocess.run(
             ['r2', '-q0', '-c', r2_script, obj_path],
@@ -227,7 +229,7 @@ def _generate_zsig_from_object(
         if result.returncode != 0:
             return False, 0
         
-        # Parse signature count from output (z~? prints count)
+        # zk~? prints the number of records before saving the pack.
         lines = result.stdout.strip().split('\n')
         sig_count = 0
         for line in lines:
@@ -270,47 +272,9 @@ def merge_zsigs(
     """
     if not zsig_files:
         return False, 0
-    
-    os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
-    
-    if len(zsig_files) == 1:
-        shutil.copy(zsig_files[0], output_path)
-        # verify_zsig: simple existence + size check
-        exists = os.path.exists(output_path) and os.path.getsize(output_path) > 0
-        sig_count = 0
-        if exists:
-            try:
-                with open_r2("malloc://1") as r2:
-                    r2.cmd(f"zo {output_path}")
-                    sig_count = count_signatures(r2)
-            except Exception:
-                sig_count = 1  # file exists, count unknown
-        return exists, sig_count
-    
-    return _merge_zsigs_simple(zsig_files, output_path, log)
-
-
-def _merge_zsigs_simple(
-    zsig_files: list[str], 
-    output_path: str,
-    log: Callable[[str], None] = None
-) -> tuple[bool, int]:
-    """Simple merge - load all zsigs in one r2 session and save.
-    
-    This can fail silently for very large signature sets (>100k).
-    """
     try:
-        with open_r2("malloc://1") as r2:
-            for zsig in zsig_files:
-                r2.cmd(f"zo {zsig}")
-            
-            sig_count = count_signatures(r2)
-            r2.cmd(f"zos {output_path}")
-            
-            if os.path.exists(output_path):
-                return True, sig_count
-            return False, 0
-    except Exception as e:
+        return True, merge_packs(zsig_files, output_path)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
         if log:
             log(f"Merge failed: {type(e).__name__}: {e}")
         return False, 0
@@ -453,7 +417,7 @@ def generate_zsig_from_dll(
         prefix = dll_name.lower().replace("-", "_")
     
     # Use subprocess with timeout to avoid hanging on complex PEs
-    r2_script = f'e zign.prefix={prefix}; aaa; zg; z~?; zos {zsig_path}'
+    r2_script = f'e zign.prefix={prefix}; aaa; zg; zk~?; zos {zsig_path}'
     try:
         result = subprocess.run(
             ['r2', '-q0', '-c', r2_script, dll_path],
@@ -467,7 +431,7 @@ def generate_zsig_from_dll(
                 log(f"r2 analysis failed for {dll_name}: {result.stderr[:200]}")
             return False, 0
         
-        # Parse signature count from output (z~? prints count)
+        # Parse the database record count printed by zk~?.
         lines = result.stdout.strip().split('\n')
         sig_count = 0
         for line in lines:
