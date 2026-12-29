@@ -28,13 +28,17 @@ def compile_header(body, cc=('cc','-m64')):
                           capture_output=True, timeout=15)
 
 
-for overlay in ('fcntl.h','fcntl-arm32.h'):
-    # Recheck declarations that would otherwise overwrite a verified type in a full profile.
-    common = decls(BASE/'functions.h',COMMON)
-    extra = decls(BASE/overlay,'open openat fcntl read write'.split())
-    tail = decls(BASE/'glibc-lp64-io.h',LP64)
-    result = compile_header('\n'.join((common,extra,tail)))
-    assert not result.returncode, result.stderr
+common = decls(BASE/'functions.h',COMMON)
+tail = decls(BASE/'glibc-lp64-io.h',LP64)
+result = compile_header('\n'.join((common,tail)))
+assert not result.returncode, result.stderr
+fcntl = (BASE/'fcntl.h').read_text()
+assert not re.search(r'^\s*(struct|typedef|int|long)\b',fcntl,re.M)
+assert 'SEEK_END = 2' in fcntl and 'S_IFREG = 32768' in fcntl
+assert 'MAP_ANONYMOUS' not in fcntl and 'O_DIRECTORY' not in fcntl
+constants = subprocess.run(['r2','-NN','-nq','-c',f'to {BASE}/fcntl.h;te linux_seek 2;te linux_mode 32768','-'],
+                           text=True,capture_output=True,check=True,timeout=15)
+assert not constants.stderr and constants.stdout.splitlines()==['SEEK_END','S_IFREG']
 
 for original, bad, name in (
     ('int open(const char *pathname, int flags, ...);','int open(const char *pathname, int flags);','open'),
@@ -56,9 +60,9 @@ def views(bits, files, names, arch='x86'):
     return {r['name']:r for r in map(json.loads,a.stdout.splitlines())}
 
 
-for bits, overlay in ((64,'fcntl.h'), (32,'fcntl-arm32.h')):
+for bits in (64,32):
     scanned = 'open openat fcntl read send recv accept snprintf'.split()
-    records = views(bits,[BASE/'functions.h',BASE/overlay],scanned)
+    records = views(bits,[BASE/'functions.h',BASE/'fcntl.h'],scanned)
     assert set(records) == set(scanned)
     for name in ('open','openat','fcntl','snprintf'):
         assert records[name]['args'][-1]['type'] == '...'

@@ -20,6 +20,7 @@ CORE = (
 OPTIONAL = (
     ('firmware-cpio', 'cpio-initramfs-check.md', ('r2', 'cpio')),
     ('firmware-tar-recognition', 'firmware-recognition-check.md', ('r2', 'tar')),
+    ('firmware-ubi-layout', 'ubi-volume-validation.md', ('r2',)),
     ('firmware-initramfs-transitions', 'initramfs-transitions-check.md', ('r2', 'cpio', 'gzip')),
     ('firmware-fit-external', 'fit-external-data-check.md', ('r2', 'mkimage', 'dumpimage', 'dtc', 'fdtget')),
     ('profiles-x86', 'profile-smoke-test.md', ('r2', 'cc')),

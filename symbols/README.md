@@ -10,7 +10,34 @@ as reference rather than guessing full hashes or mappings.
 
 ## Verify before loading
 
-For a reviewed exact ELF overlay, keep a `<asset-stem>.provenance.json` sidecar.
+Keep a `<asset-stem>.provenance.json` sidecar. Use schema 2 for new
+file-backed flag-only ELF or PE overlays. Schema 1 remains an ELF identity
+check for legacy overlays and reviewed session packs; it does not check
+individual label spans.
+
+### Schema 2: file-backed flags
+
+In addition to the full `artifact_sha256`, `asset_sha256` and independent
+`evidence`, set `schema: 2`, `status: "verified"`, `kind: "address-labels"`,
+`address_kind: "image-va"`, and the integer `image_base`. Use `format: "elf"`
+with `machine: "x86_64"` (ELF64 LE), or `format: "pe"` with `machine: "i386"`
+or `"x86_64"`. Only literal flags with explicit positive decimal lengths and
+absolute hexadecimal image VAs are accepted, for example:
+
+```r2
+f code.reviewed_entry 1 @ 0x1800333c0
+```
+
+Use `code.*` only on executable file-backed bytes, and `data.*` only on
+non-executable file-backed bytes. PE input uses preferred image VAs, **not**
+RVAs. ELF uses linked image VAs, **not** a runtime load bias. The gate prints
+checked file offsets without sourcing the asset. Review coordinates and names
+independently before any manual application. See the
+[live and synthetic checks](../docs/exact-label-spans-validation.md).
+
+### Schema 1: ELF identity only
+
+For a reviewed exact ELF overlay or session pack:
 For a sectionless ELF, use program headers (`readelf -lW`, Radare2 `iSSj`)
 for mappings and dynamic metadata (`readelf -sWD`) for the export oracle.
 Do not convert a zero-filled `LOAD` tail to a file offset. The
@@ -52,5 +79,6 @@ that every signature match or inferred prototype is correct.
 `python3 tool/test_artifact_provenance.py` generates two harmless ELFs with the
 same segment mapping but different bytes. It verifies a label overlay and a
 session pack on the approved build and rejects the near build, a wrong mapping,
-a short digest, a changed pack, and incompatible address metadata. Only ELF
-image VAs are covered; raw and PE overlays still need independent review.
+a short digest, a changed pack, and incompatible address metadata. It also
+checks schema-2 span rejection on sectionless ELF and synthetic PE. Raw
+images and arbitrary scripts do not have a span gate.

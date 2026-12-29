@@ -1,0 +1,11 @@
+# libc byte views, NOT kernel stat/dirent/getdents layouts. Load explicitly.
+# Explicit little endian for x86-64/AArch64 and big endian for checked MIPS o32.
+# stat views show selected fields only. musl o32 applies to *_time64, not legacy stat.
+pf.stat_glibc_x64=::::qd:::::q::::::::qq nlink mode size mtime_sec mtime_nsec
+pf.stat_musl_aarch64=::::dd::::::q::::::::qq mode nlink size mtime_sec mtime_nsec
+pf.stat_musl_o32_time64=::::::dd::::::q::::::::::::::q:d mode nlink size mtime_sec mtime_nsec
+# The common dirent prefix is 19 bytes. Bound d_name separately by d_reclen.
+pf.libc_dirent_prefix=qqwb ino off reclen type
+pf.libc_timeval_64=qq sec usec
+pf.libc_timespec_lp64=qq sec nsec
+pf.libc_timespec_musl_o32_be=q:d sec nsec

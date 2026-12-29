@@ -285,9 +285,11 @@ temporary firmware check and verifies that it fails the runner.
 
 ### `verify-artifact-provenance.py`
 
-Read-only exact-build ELF preflight for address labels and session packs. See
-the [manifest fields and scope](../symbols/README.md). The runner's optional
-ELF provenance test verifies a same-layout wrong-build artifact is rejected.
+Read-only exact-build preflight. Schema 1 checks ELF identity for legacy
+labels and session packs; schema 2 checks file-backed literal flag spans in
+x86-64 ELF and AMD64/I386 PE. See the [manifest fields](../symbols/README.md)
+and [release checks](../docs/exact-label-spans-validation.md). The baseline
+includes a same-layout wrong-build artifact and both ELF/PE span controls.
 
 ### Signature reload and recovery checks
 

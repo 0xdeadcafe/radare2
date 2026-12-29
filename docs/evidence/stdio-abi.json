@@ -1,0 +1,65 @@
+{
+  "glibc_lp64": {
+    "prototypes": 8,
+    "wrong_declarations_rejected": 3,
+    "withheld": [
+      "vprintf",
+      "vfprintf",
+      "vsprintf",
+      "vsnprintf",
+      "vasprintf"
+    ],
+    "exports": {
+      "snprintf": 400080,
+      "asprintf": 371264,
+      "fread": 533200,
+      "strtol": 327696,
+      "fopen": 531984,
+      "fclose": 528736,
+      "strtoul": 342496,
+      "fwrite": 534608
+    }
+  },
+  "musl_o32": {
+    "prototypes": 8,
+    "wrong_declarations_rejected": 3,
+    "withheld": [
+      "vprintf",
+      "vfprintf",
+      "vsprintf",
+      "vsnprintf",
+      "vasprintf"
+    ],
+    "exports": {
+      "snprintf": 512384,
+      "strtoul": 544884,
+      "strtol": 545080,
+      "fread": 500732,
+      "fopen": 497764,
+      "fclose": 492596,
+      "asprintf": 492008,
+      "fwrite": 504020
+    }
+  },
+  "musl_arm64": {
+    "prototypes": 8,
+    "wrong_declarations_rejected": 3,
+    "withheld": [
+      "vprintf",
+      "vfprintf",
+      "vsprintf",
+      "vsnprintf",
+      "vasprintf"
+    ],
+    "exports": {
+      "fopen": 360924,
+      "asprintf": 356484,
+      "snprintf": 372188,
+      "strtoul": 400512,
+      "strtol": 400648,
+      "fread": 363288,
+      "fclose": 357100,
+      "fwrite": 365692
+    }
+  }
+}

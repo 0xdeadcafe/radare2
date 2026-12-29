@@ -27,7 +27,7 @@ e zign.minsz=4
 to \~/.local/share/radare2/types/libc/functions.h
 to \~/.local/share/radare2/types/libc/socket-layout.h
 to \~/.local/share/radare2/types/libc/socket.h
-to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/fcntl.h
 to \~/.local/share/radare2/types/libc/errno.h
 to \~/.local/share/radare2/types/libc/signal.h
 to \~/.local/share/radare2/types/openssl/ssl.h

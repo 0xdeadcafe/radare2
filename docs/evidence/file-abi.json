@@ -1,0 +1,302 @@
+{
+  "glibc_lp64": {
+    "layouts": {
+      "stat_glibc_x64": {
+        "size": 144,
+        "field_offsets": [
+          24,
+          16,
+          48,
+          88,
+          96
+        ],
+        "field_widths": [
+          4,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "libc_dirent_prefix": {
+        "size": 280,
+        "field_offsets": [
+          0,
+          8,
+          16,
+          18,
+          19
+        ],
+        "field_widths": [
+          8,
+          8,
+          2,
+          1,
+          256
+        ]
+      },
+      "libc_timeval_64": {
+        "size": 16,
+        "field_offsets": [
+          0,
+          8
+        ],
+        "field_widths": [
+          8,
+          8
+        ]
+      },
+      "libc_timespec_lp64": {
+        "size": 16,
+        "field_offsets": [
+          0,
+          8
+        ],
+        "field_widths": [
+          8,
+          8
+        ]
+      }
+    },
+    "feature_exports": {
+      "default": {
+        "lstat": 1118640,
+        "clock_gettime": 936272,
+        "stat": 1122320,
+        "closedir": 938976,
+        "gettimeofday": 886432,
+        "readdir": 940048,
+        "opendir": 939760,
+        "fstat": 1096304
+      },
+      "file64": {
+        "clock_gettime": 936272,
+        "readdir64": 940048,
+        "closedir": 938976,
+        "gettimeofday": 886432,
+        "lstat64": 1118640,
+        "fstat64": 1096304,
+        "opendir": 939760,
+        "stat64": 1122320
+      },
+      "time64": "rejected by glibc headers",
+      "file64_time64": {
+        "clock_gettime": 936272,
+        "readdir64": 940048,
+        "closedir": 938976,
+        "gettimeofday": 886432,
+        "lstat64": 1118640,
+        "fstat64": 1096304,
+        "opendir": 939760,
+        "stat64": 1122320
+      }
+    },
+    "common_constants": 65
+  },
+  "musl_o32": {
+    "layouts": {
+      "stat_musl_o32_time64": {
+        "size": 160,
+        "field_offsets": [
+          24,
+          28,
+          56,
+          120,
+          132
+        ],
+        "field_widths": [
+          4,
+          4,
+          8,
+          8,
+          4
+        ]
+      },
+      "libc_dirent_prefix": {
+        "size": 280,
+        "field_offsets": [
+          0,
+          8,
+          16,
+          18,
+          19
+        ],
+        "field_widths": [
+          8,
+          8,
+          2,
+          1,
+          256
+        ]
+      },
+      "libc_timeval_64": {
+        "size": 16,
+        "field_offsets": [
+          0,
+          8
+        ],
+        "field_widths": [
+          8,
+          8
+        ]
+      },
+      "libc_timespec_musl_o32_be": {
+        "size": 16,
+        "field_offsets": [
+          0,
+          12
+        ],
+        "field_widths": [
+          8,
+          4
+        ]
+      }
+    },
+    "feature_exports": {
+      "default": {
+        "__lstat_time64": 486756,
+        "readdir": 149768,
+        "__gettimeofday_time64": 601552,
+        "__fstat_time64": 484992,
+        "__stat_time64": 487104,
+        "opendir": 149648,
+        "closedir": 149324,
+        "__clock_gettime64": 599720
+      },
+      "file64": {
+        "__lstat_time64": 486756,
+        "readdir": 149768,
+        "__gettimeofday_time64": 601552,
+        "__fstat_time64": 484992,
+        "__stat_time64": 487104,
+        "opendir": 149648,
+        "closedir": 149324,
+        "__clock_gettime64": 599720
+      },
+      "time64": {
+        "__lstat_time64": 486756,
+        "readdir": 149768,
+        "__gettimeofday_time64": 601552,
+        "__fstat_time64": 484992,
+        "__stat_time64": 487104,
+        "opendir": 149648,
+        "closedir": 149324,
+        "__clock_gettime64": 599720
+      },
+      "file64_time64": {
+        "__lstat_time64": 486756,
+        "readdir": 149768,
+        "__gettimeofday_time64": 601552,
+        "__fstat_time64": 484992,
+        "__stat_time64": 487104,
+        "opendir": 149648,
+        "closedir": 149324,
+        "__clock_gettime64": 599720
+      }
+    },
+    "common_constants": 65
+  },
+  "musl_arm64": {
+    "layouts": {
+      "stat_musl_aarch64": {
+        "size": 128,
+        "field_offsets": [
+          16,
+          20,
+          48,
+          88,
+          96
+        ],
+        "field_widths": [
+          4,
+          4,
+          8,
+          8,
+          8
+        ]
+      },
+      "libc_dirent_prefix": {
+        "size": 280,
+        "field_offsets": [
+          0,
+          8,
+          16,
+          18,
+          19
+        ],
+        "field_widths": [
+          8,
+          8,
+          2,
+          1,
+          256
+        ]
+      },
+      "libc_timeval_64": {
+        "size": 16,
+        "field_offsets": [
+          0,
+          8
+        ],
+        "field_widths": [
+          8,
+          8
+        ]
+      },
+      "libc_timespec_lp64": {
+        "size": 16,
+        "field_offsets": [
+          0,
+          8
+        ],
+        "field_widths": [
+          8,
+          8
+        ]
+      }
+    },
+    "feature_exports": {
+      "default": {
+        "closedir": 128568,
+        "clock_gettime": 438916,
+        "lstat": 353308,
+        "opendir": 128844,
+        "readdir": 128948,
+        "fstat": 352704,
+        "gettimeofday": 439876,
+        "stat": 353536
+      },
+      "file64": {
+        "closedir": 128568,
+        "clock_gettime": 438916,
+        "lstat": 353308,
+        "opendir": 128844,
+        "readdir": 128948,
+        "fstat": 352704,
+        "gettimeofday": 439876,
+        "stat": 353536
+      },
+      "time64": {
+        "closedir": 128568,
+        "clock_gettime": 438916,
+        "lstat": 353308,
+        "opendir": 128844,
+        "readdir": 128948,
+        "fstat": 352704,
+        "gettimeofday": 439876,
+        "stat": 353536
+      },
+      "file64_time64": {
+        "closedir": 128568,
+        "clock_gettime": 438916,
+        "lstat": 353308,
+        "opendir": 128844,
+        "readdir": 128948,
+        "fstat": 352704,
+        "gettimeofday": 439876,
+        "stat": 353536
+      }
+    },
+    "common_constants": 65
+  }
+}

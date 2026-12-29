@@ -42,18 +42,20 @@ void *memchr(void *s, int c, int n);
 void *memmem(void *haystack, int haystacklen, void *needle, int needlelen);
 
 /* File system operations */
-int stat(char *pathname, void *statbuf);
-int lstat(char *pathname, void *statbuf);
-int fstat(int fd, void *statbuf);
+int stat(const char *pathname, struct stat *statbuf);
+int lstat(const char *pathname, struct stat *statbuf);
+int fstat(int fd, struct stat *statbuf);
 int access(char *pathname, int mode);
 int rename(char *oldpath, char *newpath);
 int unlink(char *pathname);
 int remove(char *pathname);
 int mkdir(char *pathname, int mode);
 int rmdir(char *pathname);
-void *opendir(char *name);
-void *readdir(void *dirp);
-int closedir(void *dirp);
+typedef struct corpus_DIR DIR;
+typedef struct dirent corpus_dirent;
+DIR *opendir(const char *name);
+corpus_dirent *readdir(DIR *dirp);
+int closedir(DIR *dirp);
 int chdir(char *path);
 char *getcwd(char *buf, int size);
 char *realpath(char *path, char *resolved_path);
@@ -73,11 +75,12 @@ int pipe(void *pipefd);
 int fcntl(int fd, int cmd, ...);
 /* ioctl request type differs across libc families; see glibc-lp64-io.h. */
 
-/* Standard I/O */
-void *fopen(char *pathname, char *mode);
-int fclose(void *stream);
-int fread(void *ptr, int size, int nmemb, void *stream);
-int fwrite(void *ptr, int size, int nmemb, void *stream);
+/* Standard I/O: FILE is opaque; its layout is libc-specific. */
+typedef struct corpus_FILE FILE;
+FILE *fopen(const char *pathname, const char *mode);
+int fclose(FILE *stream);
+size_t fread(void *ptr, size_t size, size_t nmemb, FILE *stream);
+size_t fwrite(const void *ptr, size_t size, size_t nmemb, FILE *stream);
 int fseek(void *stream, long offset, int whence);
 long ftell(void *stream);
 void rewind(void *stream);
@@ -104,10 +107,7 @@ int snprintf(char *str, size_t size, const char *format, ...);
 int scanf(const char *format, ...);
 int fscanf(void *stream, const char *format, ...);
 int sscanf(const char *str, const char *format, ...);
-int vprintf(char *format, void *ap);
-int vfprintf(void *stream, char *format, void *ap);
-int vsprintf(char *str, char *format, void *ap);
-int vsnprintf(char *str, int size, char *format, void *ap);
+/* vprintf/vfprintf/vsprintf/vsnprintf need an ABI-specific va_list. */
 int dprintf(int fd, const char *format, ...);
 void *popen(char *command, char *type);
 int pclose(void *stream);
@@ -242,8 +242,8 @@ int rand(void);
 void srand(int seed);
 int atoi(char *nptr);
 long atol(char *nptr);
-long strtol(char *nptr, void *endptr, int base);
-long strtoul(char *nptr, void *endptr, int base);
+long strtol(const char *nptr, char **endptr, int base);
+unsigned long strtoul(const char *nptr, char **endptr, int base);
 void qsort(void *base, int nmemb, int size, void *compar);
 void *bsearch(void *key, void *base, int nmemb, int size, void *compar);
 
@@ -291,8 +291,8 @@ int strcasecmp(char *s1, char *s2);
 int strncasecmp(char *s1, char *s2, int n);
 char *strcasestr(char *haystack, char *needle);
 char *strndup(char *s, int n);
-int vasprintf(void *strp, char *fmt, void *ap);
-int asprintf(void *strp, char *fmt);
+/* GNU extension; vasprintf needs an ABI-specific va_list. */
+int asprintf(char **strp, const char *fmt, ...);
 
 /* Dynamic linking */
 void *dlopen(char *filename, int flags);

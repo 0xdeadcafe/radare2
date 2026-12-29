@@ -55,7 +55,7 @@ to \~/.local/share/radare2/types/musl/functions.h
 to \~/.local/share/radare2/types/musl/functions-zsig.h
 to \~/.local/share/radare2/types/libc/socket-layout.h
 to \~/.local/share/radare2/types/libc/socket.h
-to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/fcntl.h
 to \~/.local/share/radare2/types/libc/errno.h
 
 # =============================================================================

@@ -32,7 +32,10 @@ separately verified prototype with `afs`. See the
 The [reload matrix](../docs/pack-reload-matrix.md) checks a pinned subset of
 packs and explicitly lists failures and unsampled files. The
 [cross-build fixture](../docs/crossbuild-zignature-validation.md) measures label
-and prototype recovery separately from pack loading.
+and prototype recovery separately from pack loading. Use `.sdb` for new
+binary packs after a clean reload; keep working published names. The
+[byte-identical suffix comparison](../docs/signature-suffix-compatibility.md)
+shows why the exit code alone cannot certify a load.
 
 ## Tier Layout
 

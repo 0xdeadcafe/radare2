@@ -1,0 +1,30 @@
+{
+  "ubi_base": 2097152,
+  "peb_size": 131072,
+  "pebs": 106,
+  "vid_offset": 2048,
+  "data_offset": 4096,
+  "volume": {
+    "id": 4,
+    "lebs": 93,
+    "first_peb": 3801088,
+    "last_peb": 15859712,
+    "leb_size": 126976,
+    "bytes": 11808768,
+    "sha256": "53a4c59b15f20b1ad2b8c8b941dcca51e034209b912751c03c7c92cd96a57a59"
+  },
+  "fit": {
+    "size": 11796798,
+    "sha256": "baf01b44788b0668c26319603fb31982732c9c011d5032ce0ae612267cc4eff7",
+    "erased_tail": 11970
+  },
+  "rootfs": {
+    "fit_offset": 5689344,
+    "first_leb": 44,
+    "last_leb": 91,
+    "first_file_offset": 9674752,
+    "size": 5988352,
+    "bytes_used": 5986912,
+    "sha256": "61564dcf30090b29598bc39b4b01849d87e1a2435cf75163679401468756e142"
+  }
+}

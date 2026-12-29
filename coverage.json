@@ -47,12 +47,15 @@
   },
   "aarch64-macos": {
     "arch": "aarch64",
-    "note": "macos-arm64.r2; Apple Silicon Mach-O settings and Apple-candidate libSystem/libm packs; no native release evidence linked",
+    "note": "macos-arm64.r2; live ARM64 Mach-O coordinate evidence only; profile loading and Apple-candidate pack precision not checked",
     "profile": true,
     "vendor": "generic",
     "zsigs": true,
     "profile_path": "macos-arm64.r2",
-    "profile_scope": "direct"
+    "profile_scope": "direct",
+    "evidence": {
+      "scoped": "docs/coverage-evidence.md#macos-arm64"
+    }
   },
   "aarch64-musl-generic": {
     "arch": "aarch64",

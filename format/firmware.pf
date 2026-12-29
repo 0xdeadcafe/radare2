@@ -29,6 +29,8 @@ pf.seama_header=edwwd magic reserved metasize imagesize
 # Magic: "hsqs" for v4 LE. Legacy "sqsh" layout not verified here.
 # Layout: 5×dword, 6×word, 8×qword = 20+12+64 = 96 bytes
 pf.squashfs_super=dddddwwwwwwqqqqqqqq magic inodes mkfs_time blksz fragments compression block_log flags no_ids vers_major vers_minor root_inode bytes_used id_table xattr_table inode_table dir_table frag_table export_table
+# SquashFS metadata block: low 15 bits are stored length. Bit 15 set means uncompressed.
+pf.squashfs_meta=w size_flags
 
 # ============================================================================
 # UBI EC (Erase Counter) header (64 bytes, big-endian)
@@ -37,6 +39,8 @@ pf.squashfs_super=dddddwwwwwwqqqqqqqq magic inodes mkfs_time blksz fragments com
 # Real layout: magic(4) version(1) pad(3) ec(8) vid_hdr_offs(4) data_offs(4) img_seq(4) pad(32) hdr_crc(4) = 64 bytes
 # Leading e flips a little-endian baseline to decode this big-endian header.
 pf.ubi_ec_header=e[4]zb[3]bqddd[32]bd magic version padding1 ec vid_hdr_offset data_offset image_seq padding2 hdr_crc
+# Volume identifier header at PEB base + EC.vid_hdr_offset (64 bytes, big-endian).
+pf.ubi_vid_header=e[4]zbbbbdd[4]bdddd[4]bq[12]bd magic version vol_type copy_flag compat vol_id lnum padding1 data_size used_ebs data_pad data_crc padding2 sqnum padding3 hdr_crc
 
 # ============================================================================  
 # JFFS2 node header (12 bytes, little-endian by default)

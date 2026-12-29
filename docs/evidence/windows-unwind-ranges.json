@@ -1,0 +1,96 @@
+{
+  "live": {
+    "directory_rva": "0xbf000",
+    "directory_offset": "0xbe000",
+    "entries": 1519,
+    "nested": 43,
+    "samples": [
+      {
+        "rva": "0x1008",
+        "unwind_range": 79,
+        "size": 78,
+        "realsz": 78
+      },
+      {
+        "rva": "0x108c",
+        "unwind_range": 158,
+        "size": 157,
+        "realsz": 157
+      },
+      {
+        "rva": "0x1130",
+        "unwind_range": 116,
+        "size": 115,
+        "realsz": 115
+      },
+      {
+        "rva": "0x1220",
+        "unwind_range": 529,
+        "size": 529,
+        "realsz": 528
+      },
+      {
+        "rva": "0x1440",
+        "unwind_range": 45,
+        "size": 240,
+        "realsz": 238
+      },
+      {
+        "rva": "0x146d",
+        "unwind_range": 120,
+        "size": 195,
+        "realsz": 161
+      },
+      {
+        "rva": "0x14e5",
+        "unwind_range": 43,
+        "size": 9,
+        "realsz": 9
+      },
+      {
+        "rva": "0x1510",
+        "unwind_range": 32,
+        "size": 160,
+        "realsz": 126
+      },
+      {
+        "rva": "0x1538",
+        "unwind_range": 3412,
+        "size": 3412,
+        "realsz": 3411
+      },
+      {
+        "rva": "0x2294",
+        "unwind_range": 470,
+        "size": 470,
+        "realsz": 469
+      },
+      {
+        "rva": "0x2520",
+        "unwind_range": 134,
+        "size": 3305,
+        "realsz": 3304
+      },
+      {
+        "rva": "0x25a6",
+        "unwind_range": 1276,
+        "size": 3171,
+        "realsz": 3143
+      }
+    ],
+    "exports_without_exact_unwind_start": [
+      "VirtualAlloc",
+      "VirtualFree",
+      "VirtualProtect",
+      "VirtualQuery",
+      "ReadProcessMemory",
+      "WriteProcessMemory"
+    ]
+  },
+  "fixture": {
+    "sha256": "673059ef528259d6e9d52ecfce8e6fdf250b7fb11e0ccfd2046f44ad80996a19",
+    "leaf_rva": "0x1000",
+    "nonleaf_rva": "0x1010",
+    "unwind_range": 14
+  }
+}

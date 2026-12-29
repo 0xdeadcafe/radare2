@@ -1,0 +1,287 @@
+{
+  "roots": {
+    "bpi-r3-sd": {
+      "bytes_used": 5951388,
+      "blocks": {
+        "root_inode": {
+          "header": 5933056,
+          "end": 5933822,
+          "header_word": 764,
+          "stored": 764,
+          "decoded": 2908
+        },
+        "fragment": {
+          "header": 5949084,
+          "end": 5949502,
+          "header_word": 416,
+          "stored": 416,
+          "decoded": 928
+        },
+        "root_directory": {
+          "header": 5947966,
+          "end": 5949084,
+          "header_word": 1116,
+          "stored": 1116,
+          "decoded": 1768
+        },
+        "id": {
+          "header": 5951374,
+          "end": 5951380,
+          "header_word": 32772,
+          "stored": 4,
+          "decoded": 4
+        },
+        "export": {
+          "header": 5950712,
+          "end": 5951358,
+          "header_word": 644,
+          "stored": 644,
+          "decoded": 4368
+        }
+      },
+      "indices": {
+        "id": {
+          "index_start": 5951380,
+          "index_end": 5951388,
+          "pointers": [
+            5951374
+          ]
+        },
+        "export": {
+          "index_start": 5951358,
+          "index_end": 5951374,
+          "pointers": [
+            5949510,
+            5950712
+          ]
+        },
+        "fragment": {
+          "index_start": 5949502,
+          "index_end": 5949510,
+          "pointers": [
+            5949084
+          ]
+        }
+      },
+      "root": {
+        "reference": 633080636,
+        "inode": 1570,
+        "parent": 1571,
+        "mode": "drwxr-xr-x",
+        "uid": 0,
+        "gid": 0,
+        "directory_size": 248,
+        "entries": [
+          "bin",
+          "dev",
+          "etc",
+          "lib",
+          "lib64",
+          "mnt",
+          "overlay",
+          "proc",
+          "rom",
+          "root",
+          "sbin",
+          "sys",
+          "tmp",
+          "usr",
+          "var",
+          "www"
+        ]
+      },
+      "wrapper_first_file_offset": 72818688,
+      "payload_size": 5951488,
+      "sha256": "56ac69e2401bd1e024d0a765fa80d4dd8f2feac4f162486ead4fcada6dae8287"
+    },
+    "bpi-r3-mini-nand": {
+      "bytes_used": 5986912,
+      "blocks": {
+        "root_inode": {
+          "header": 5968700,
+          "end": 5969390,
+          "header_word": 688,
+          "stored": 688,
+          "decoded": 2509
+        },
+        "fragment": {
+          "header": 5984584,
+          "end": 5985006,
+          "header_word": 420,
+          "stored": 420,
+          "decoded": 944
+        },
+        "root_directory": {
+          "header": 5983554,
+          "end": 5984584,
+          "header_word": 1028,
+          "stored": 1028,
+          "decoded": 1580
+        },
+        "id": {
+          "header": 5986898,
+          "end": 5986904,
+          "header_word": 32772,
+          "stored": 4,
+          "decoded": 4
+        },
+        "export": {
+          "header": 5986224,
+          "end": 5986882,
+          "header_word": 656,
+          "stored": 656,
+          "decoded": 4264
+        }
+      },
+      "indices": {
+        "id": {
+          "index_start": 5986904,
+          "index_end": 5986912,
+          "pointers": [
+            5986898
+          ]
+        },
+        "export": {
+          "index_start": 5986882,
+          "index_end": 5986898,
+          "pointers": [
+            5985014,
+            5986224
+          ]
+        },
+        "fragment": {
+          "index_start": 5985006,
+          "index_end": 5985014,
+          "pointers": [
+            5984584
+          ]
+        }
+      },
+      "root": {
+        "reference": 637798829,
+        "inode": 1557,
+        "parent": 1558,
+        "mode": "drwxr-xr-x",
+        "uid": 0,
+        "gid": 0,
+        "directory_size": 248,
+        "entries": [
+          "bin",
+          "dev",
+          "etc",
+          "lib",
+          "lib64",
+          "mnt",
+          "overlay",
+          "proc",
+          "rom",
+          "root",
+          "sbin",
+          "sys",
+          "tmp",
+          "usr",
+          "var",
+          "www"
+        ]
+      },
+      "wrapper_first_file_offset": 9674752,
+      "payload_size": 5988352,
+      "sha256": "61564dcf30090b29598bc39b4b01849d87e1a2435cf75163679401468756e142"
+    },
+    "acer-w6": {
+      "bytes_used": 6520980,
+      "blocks": {
+        "root_inode": {
+          "header": 6503084,
+          "end": 6503698,
+          "header_word": 612,
+          "stored": 612,
+          "decoded": 2159
+        },
+        "fragment": {
+          "header": 6518664,
+          "end": 6519082,
+          "header_word": 416,
+          "stored": 416,
+          "decoded": 928
+        },
+        "root_directory": {
+          "header": 6517826,
+          "end": 6518664,
+          "header_word": 836,
+          "stored": 836,
+          "decoded": 1231
+        },
+        "id": {
+          "header": 6520966,
+          "end": 6520972,
+          "header_word": 32772,
+          "stored": 4,
+          "decoded": 4
+        },
+        "export": {
+          "header": 6520300,
+          "end": 6520950,
+          "header_word": 648,
+          "stored": 648,
+          "decoded": 4176
+        }
+      },
+      "indices": {
+        "id": {
+          "index_start": 6520972,
+          "index_end": 6520980,
+          "pointers": [
+            6520966
+          ]
+        },
+        "export": {
+          "index_start": 6520950,
+          "index_end": 6520966,
+          "pointers": [
+            6519090,
+            6520300
+          ]
+        },
+        "fragment": {
+          "index_start": 6519082,
+          "index_end": 6519090,
+          "pointers": [
+            6518664
+          ]
+        }
+      },
+      "root": {
+        "reference": 641468495,
+        "inode": 1546,
+        "parent": 1547,
+        "mode": "drwxr-xr-x",
+        "uid": 0,
+        "gid": 0,
+        "directory_size": 248,
+        "entries": [
+          "bin",
+          "dev",
+          "etc",
+          "lib",
+          "lib64",
+          "mnt",
+          "overlay",
+          "proc",
+          "rom",
+          "root",
+          "sbin",
+          "sys",
+          "tmp",
+          "usr",
+          "var",
+          "www"
+        ]
+      },
+      "wrapper_first_file_offset": 4165120,
+      "payload_size": 6521856,
+      "sha256": "379bb33b0f88113c49098021120ef93b37ee76d69523ce5fed03f1bf6482587d"
+    }
+  },
+  "negative_controls": 3
+}

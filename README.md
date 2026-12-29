@@ -184,8 +184,7 @@ C headers loaded with `to <file>` then `aaft`:
 
 | Directory | Target | Key Types |
 |-----------|--------|-----------|
-| `libc/` | POSIX | `linux_errno`, `linux_signal`, `sockaddr_in`, `stat`, `dirent`, open/mmap flags |
-| `libc/fcntl-arm32.h` | ARM32 Linux | ARM32-correct `struct stat` (120 bytes), `struct dirent` |
+| `libc/` | POSIX/Linux | `linux_errno`, `linux_signal`, file constants and scoped socket types. Use [verified file byte views](docs/file-abi-validation.md) for `stat`, `dirent`, and time fields. |
 | `musl/` | musl libc | function signatures + zsig-name variants |
 | `vxworks/` | VxWorks 7 | `STATUS`, `SEM_ID`, `TASK_ID`, task/semaphore/socket APIs |
 | `android/` | Android | JNI, bionic, logcat, asset manager |

@@ -1,0 +1,59 @@
+{
+  "x64": {
+    "thin": {
+      "slice_base": 0,
+      "entry_slice_offset": 1052544,
+      "entry_file": 1052544,
+      "entry_va": 4296019840,
+      "export_name": "__mh_execute_header",
+      "export_file": 0,
+      "export_va": 4294967296,
+      "trie_slice_offset": 4429392,
+      "trie_size": 1856,
+      "segment_count": 4,
+      "file_backed_segment_count": 3
+    },
+    "fat": {
+      "slice_base": 4096,
+      "entry_slice_offset": 1052544,
+      "entry_file": 1056640,
+      "entry_va": 4296019840,
+      "export_name": "__mh_execute_header",
+      "export_file": 4096,
+      "export_va": 4294967296,
+      "trie_slice_offset": 4429392,
+      "trie_size": 1856,
+      "segment_count": 4,
+      "file_backed_segment_count": 3
+    }
+  },
+  "arm64": {
+    "thin": {
+      "slice_base": 0,
+      "entry_slice_offset": 1107744,
+      "entry_file": 1107744,
+      "entry_va": 4296075040,
+      "export_name": "__mh_execute_header",
+      "export_file": 0,
+      "export_va": 4294967296,
+      "trie_slice_offset": 4003224,
+      "trie_size": 1856,
+      "segment_count": 5,
+      "file_backed_segment_count": 4
+    },
+    "fat": {
+      "slice_base": 4456448,
+      "entry_slice_offset": 1107744,
+      "entry_file": 5564192,
+      "entry_va": 4296075040,
+      "export_name": "__mh_execute_header",
+      "export_file": 4456448,
+      "export_va": 4294967296,
+      "trie_slice_offset": 4003224,
+      "trie_size": 1856,
+      "segment_count": 5,
+      "file_backed_segment_count": 4
+    }
+  },
+  "negative_controls": 6
+}

@@ -40,7 +40,8 @@ booted. Pack counts are inventory, not recognition rates.
 **Semantic:** compiler headers and checked r2 byte views agree on eight
 socket layouts; a wrong `int` length declaration is rejected. Do not use
 r2 `tss`/`tsj` as a size/offset oracle for these structures. See
-[socket layout evidence](socket-layout-validation.md) and the separate
+[socket layout evidence](socket-layout-validation.md),
+[file ABI validation](file-abi-validation.md), and the separate
 [ELF version/relocation comparison](live-elf-views.md). The libc sublayer's
 `load` link covers only its documented synthetic fixture.
 
@@ -54,8 +55,8 @@ r2 `tss`/`tsj` as a size/offset oracle for these structures. See
 fails the MIPS gate, and zero of six foreign-build ranking sites were exact.
 **Semantic:** pinned SDK headers, Clang and r2 confirm the eight socket
 layouts and the `mmap` offset/`ioctl` request widths; wrong-width controls
-failed. See [live POSIX checks](live-posix-profile-check.md) and
-[socket layouts](socket-layout-validation.md).
+failed. See [live POSIX checks](live-posix-profile-check.md),
+[socket layouts](socket-layout-validation.md), and [file ABI layouts](file-abi-validation.md).
 
 <a id="openwrt-musl-aarch64"></a>
 ### Linux AArch64 musl, OpenWrt canary
@@ -66,8 +67,8 @@ failed. See [live POSIX checks](live-posix-profile-check.md) and
 27 dynamic export VAs and their first 16 file-backed bytes, not the whole
 file. **Semantic:** SDK headers and r2 agree on the AArch64 musl padding
 and 32-bit length fields. Clang rejected the wrong `size_t` iovec-count control. See
-[live POSIX checks](live-posix-profile-check.md), [socket layouts](socket-layout-validation.md)
-and [sectionless relocation views](live-elf-views.md). No general musl pack
+[live POSIX checks](live-posix-profile-check.md), [socket layouts](socket-layout-validation.md),
+[file ABI layouts](file-abi-validation.md), and [sectionless relocation views](live-elf-views.md). No general musl pack
 precision claim follows from these results.
 
 <a id="go-amd64"></a>
@@ -110,8 +111,21 @@ layouts were not certified.
 **Scoped:** LLVM confirmed x86-64 Mach-O and `LC_VERSION_MIN_MACOSX`, and the
 profile loaded 1,329 Apple-candidate records. An iOS ARM64 object is rejected
 by platform metadata despite sharing a format and CPU with a macOS ARM64
-object. See the [preflight check](bsd-macos-preflight-check.md). No real
-macOS ARM64 coverage or pack matching is inferred.
+object. See the [preflight check](bsd-macos-preflight-check.md) and the
+[Mach-O coordinate comparison](macho-coordinate-validation.md). Loading
+candidate packs does not measure their matching accuracy.
+
+<a id="macos-arm64"></a>
+### macOS ARM64 loader coordinates
+
+Release ripgrep 15.1.0, SHA-256
+`4fdf1d8365af224bc70e3c1490d8461d859c37cc70e739a11e987af0215f3e94`.
+**Scoped:** raw Mach-O, LLVM and r2 agreed on the ARM64 entrypoint, segment
+ranges and sole header export both standalone and in a universal-file
+control. An iOS object and the wrong slice failed the raw gate. See the
+[Mach-O coordinate comparison](macho-coordinate-validation.md). This is a
+loader check only; `macos-arm64.r2` profile loading and pack matching were
+not tested.
 
 <a id="windows-x64"></a>
 ### Windows x64

@@ -27,11 +27,11 @@ e zign.mincc=1
 e zign.minsz=4
 
 # Load uClibc + POSIX type definitions
-# fcntl-arm32.h: ARM32-correct struct stat (120 bytes, 64-bit dev/ino via long long)
+# fcntl.h: shared Linux file constants, not an ARM32 layout
 to \~/.local/share/radare2/types/libc/functions.h
 to \~/.local/share/radare2/types/libc/socket-layout.h
 to \~/.local/share/radare2/types/libc/socket.h
-to \~/.local/share/radare2/types/libc/fcntl-arm32.h
+to \~/.local/share/radare2/types/libc/fcntl.h
 to \~/.local/share/radare2/types/libc/errno.h
 to \~/.local/share/radare2/types/libc/signal.h
 

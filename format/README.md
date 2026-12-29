@@ -24,15 +24,16 @@ baseline; it does not set big-endian unconditionally.
 
 | Template | Scoped value |
 | --- | --- |
-| `uimage_header`, `seama_header`, `ubi_ec_header`, `fit_header` (leading `e`, big-endian data) | `@e:cfg.bigendian=false` |
+| `uimage_header`, `seama_header`, `ubi_ec_header`, `ubi_vid_header`, `fit_header` (leading `e`, big-endian data) | `@e:cfg.bigendian=false` |
 | LE templates with no flip, including TRX, SquashFS v4, Android and vendor boot | `@e:cfg.bigendian=false` |
 | JFFS2 node or dirent (no flip) | `false` for LE magic bytes `85 19`, `true` for BE bytes `19 85` |
 | ASCII-only formats such as CPIO newc | No endian setting needed |
 
 Scope data-header decoding separately from code analysis. The
 [synthetic smoke test](../docs/firmware-smoke-test.md) checks asymmetric fields
-and file offsets for every toggling format plus LE and BE controls, starting
-from both ambient modes. It does not certify the remaining vendor layouts.
+and file offsets for its toggling formats and LE/BE controls, starting from
+both ambient modes. The separate [UBI layout check](../docs/ubi-volume-validation.md)
+exercises EC/VID coordinates. These fixtures do not certify field layouts.
 
 ## Quick Triage Workflow
 
@@ -58,7 +59,9 @@ pf.uimage_header @e:cfg.bigendian=false
 | `pf.trx_header` | "HDR0" | 28 B | Broadcom TRX firmware |
 | `pf.seama_header` | 0x5EA3A417 | 12 B | SEAMA fixed prefix (BE); an image entity's 16 B digest follows |
 | `pf.squashfs_super` | "hsqs" | 96 B | SquashFS v4 LE superblock; legacy `sqsh` layout not verified |
+| `pf.squashfs_meta` | None | 2 B | LE metadata header at a verified block start; mask with `0x7fff` for stored length. See [nested metadata validation](../docs/squashfs-metadata-validation.md). |
 | `pf.ubi_ec_header` | "UBI#" | 64 B | UBI erase counter (big-endian) |
+| `pf.ubi_vid_header` | "UBI!" | 64 B | UBI volume ID, at `PEB base + vid_hdr_offset` (big-endian) |
 | `pf.jffs2_node` | 0x1985 | 12 B | JFFS2 node header |
 | `pf.cpio_newc` | `070701` / `070702` | 110 B | CPIO newc/CRC ASCII header, including `check` at +102 |
 | `pf.android_boot` | "ANDROID!" | 1632 B | Android boot v0 (LE, legacy name) |

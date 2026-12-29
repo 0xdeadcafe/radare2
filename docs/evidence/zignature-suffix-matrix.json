@@ -1,0 +1,68 @@
+[
+  {
+    "radare2": "radare2 6.2.7 +41149 abi:214 @ linux-x86_64",
+    "packs": {
+      "go1.23-stdlib.zsig": {
+        "sha256": "b498de7168d3d41b8b65f6f38b89a028b477be4666780708da32cd0b05d0d231",
+        "expected": 3450,
+        "actual": 3450,
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "go1.23-stdlib.sdb": {
+        "sha256": "b498de7168d3d41b8b65f6f38b89a028b477be4666780708da32cd0b05d0d231",
+        "expected": 3450,
+        "actual": 3450,
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "vs2012-vcruntime.zsig": {
+        "sha256": "7651f63e72d0e3505f65b993bf6cd3d0626f5a6610f8327426433a009af8b59f",
+        "expected": 46638,
+        "actual": 0,
+        "exit_code": 0,
+        "stderr": "ERROR: Unsupported signature file format"
+      },
+      "vs2012-vcruntime.sdb": {
+        "sha256": "7651f63e72d0e3505f65b993bf6cd3d0626f5a6610f8327426433a009af8b59f",
+        "expected": 46638,
+        "actual": 46638,
+        "exit_code": 0,
+        "stderr": ""
+      }
+    }
+  },
+  {
+    "radare2": "radare2 6.2.6 +1 abi:174 @ linux-x86_64",
+    "packs": {
+      "go1.23-stdlib.zsig": {
+        "sha256": "b498de7168d3d41b8b65f6f38b89a028b477be4666780708da32cd0b05d0d231",
+        "expected": 3450,
+        "actual": 3450,
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "go1.23-stdlib.sdb": {
+        "sha256": "b498de7168d3d41b8b65f6f38b89a028b477be4666780708da32cd0b05d0d231",
+        "expected": 3450,
+        "actual": 3450,
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "vs2012-vcruntime.zsig": {
+        "sha256": "7651f63e72d0e3505f65b993bf6cd3d0626f5a6610f8327426433a009af8b59f",
+        "expected": 46638,
+        "actual": 0,
+        "exit_code": 0,
+        "stderr": "ERROR: Unsupported signature file format"
+      },
+      "vs2012-vcruntime.sdb": {
+        "sha256": "7651f63e72d0e3505f65b993bf6cd3d0626f5a6610f8327426433a009af8b59f",
+        "expected": 46638,
+        "actual": 46638,
+        "exit_code": 0,
+        "stderr": ""
+      }
+    }
+  }
+]

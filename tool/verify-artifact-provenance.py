@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only preflight for a reviewed exact-build ELF label or session pack."""
+"""Read-only exact-build preflight for ELF or reviewed PE/ELF label spans."""
 
 import argparse
 import hashlib
@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 import subprocess
+
+from label_spans import verify_spans
 
 
 def digest(path):
@@ -52,11 +54,11 @@ def inspect_elf(path):
 
 def verify(manifest, artifact, asset):
     record = json.loads(manifest.read_text(encoding='utf-8'))
-    if (not isinstance(record, dict) or type(record.get('schema')) is not int or record['schema'] != 1
-            or record.get('status') != 'verified'
+    if (not isinstance(record, dict) or type(record.get('schema')) is not int or record['schema'] not in (1,2)
+            or record.get('status') != 'verified' or record.get('address_kind') != 'image-va'
             or record.get('kind') not in ('address-labels', 'session-signatures')
-            or record.get('address_kind') != 'image-va'):
-        raise ValueError('expected a verified schema-1 record for an ELF image VA')
+            or (record['schema']==2 and record['kind']!='address-labels')):
+        raise ValueError('expected a verified schema-1 ELF or schema-2 label record for an image VA')
     if not isinstance(record.get('evidence'), str) or not record['evidence'].strip():
         raise ValueError('missing independent provenance evidence')
     suffixes = ('.r2',) if record['kind'] == 'address-labels' else ('.zsig', '.sdb')
@@ -70,6 +72,8 @@ def verify(manifest, artifact, asset):
             raise ValueError(f'{key} must be a full lowercase SHA-256')
         if digest(path) != expected:
             raise ValueError(f'{key} mismatch')
+    if record['schema']==2:
+        return verify_spans(record,artifact,asset)
     for key, actual in inspect_elf(artifact).items():
         if record.get(key) != actual:
             raise ValueError(f'{key} mismatch')
@@ -81,10 +85,13 @@ def main():
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
     try:
-        verify(args.manifest, args.artifact.resolve(), args.asset.resolve())
+        spans = verify(args.manifest, args.artifact.resolve(), args.asset.resolve())
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         parser.exit(1, f'Provenance rejected: {exc}\n')
-    print('Exact ELF provenance verified (image VA); no asset was loaded.')
+    if spans is None:
+        print('Exact ELF identity verified (schema 1); label spans not checked; no asset was loaded.')
+    else:
+        print(json.dumps(dict(spans=spans,asset_loaded=False),indent=2))
 
 
 if __name__ == '__main__':

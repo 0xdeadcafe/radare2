@@ -51,11 +51,11 @@ def unpack(data, mode):
     return out
 
 
-def exports(path, wanted=POSIX):
+def exports(path, wanted=POSIX, symbol_types=('FUNC',)):
     rows = {}
     for line in run('readelf', '-sWD', path).decode().splitlines():
         p = line.split()
-        if len(p) >= 8 and p[3] == 'FUNC' and p[6] != 'UND' and p[7].split('@')[0] in wanted:
+        if len(p) >= 8 and p[3] in symbol_types and p[6] != 'UND' and p[7].split('@')[0] in wanted:
             rows[p[7].split('@')[0]] = int(p[1], 16)
     return rows
 
@@ -99,7 +99,8 @@ def elf_info(path):
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--toolchain-libc', nargs=2, type=Path, metavar=('MIPS_LIBC','AARCH64_LIBC'))
-parser.add_argument('--socket-headers', nargs=2, type=Path, metavar=('MIPS_INCLUDE','AARCH64_INCLUDE'))
+parser.add_argument('--abi-headers', '--socket-headers', nargs=2, type=Path,
+                    metavar=('MIPS_INCLUDE','AARCH64_INCLUDE'))
 args = parser.parse_args()
 runc = Path('/runc')
 runc_bytes = pinned(runc, 32 << 20, 'cafd4ebcc13a2efc27004673e688f9caa8aabeed724244f0cb0a6be7b748eb0d')
@@ -181,16 +182,21 @@ if args.toolchain_libc:
         comparison[script] = len(field_exports)
 mips_exports = exports(mips)
 mips_sites = {name: mips_exports[name] for name in ('open','read','mmap','accept','send','snprintf')}
-sockets = {}
-if args.socket_headers:
+sockets, stdio, files = {}, {}, {}
+if args.abi_headers:
+    from check_file_abi import check_file_abi
     from check_socket_layouts import check_sockets
-    for image, profile_name, abi, includes in (
-        (glibc, 'linux-glibc-x64.r2', 'glibc_lp64', None),
-        (mips, 'openwrt-mips_24kc.r2', 'musl_o32', args.socket_headers[0]),
-        (arm, 'linux-musl-arm64.r2', 'musl_arm64', args.socket_headers[1]),
+    from check_stdio_abi import check_stdio
+    mips_sdk, arm_sdk = args.toolchain_libc or (None,None)
+    for image, profile_name, abi, includes, sdk in (
+        (glibc, 'linux-glibc-x64.r2', 'glibc_lp64', None, None),
+        (mips, 'openwrt-mips_24kc.r2', 'musl_o32', args.abi_headers[0], mips_sdk),
+        (arm, 'linux-musl-arm64.r2', 'musl_arm64', args.abi_headers[1], arm_sdk),
     ):
         sockets[abi] = check_sockets(ROOT,image,profile_name,abi,includes,r2,exports)
-print(json.dumps(dict(socket_layouts=sockets, go_sites=go_sites, go_candidates=go_out, non_go_rank_control=c_out,
+        stdio[abi] = check_stdio(ROOT,image,profile_name,abi,includes,r2,exports)
+        files[abi] = check_file_abi(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
+print(json.dumps(dict(socket_layouts=sockets, stdio=stdio, file_abi=files, go_sites=go_sites, go_candidates=go_out, non_go_rank_control=c_out,
                       glibc_exports=len(POSIX), rg_profile_control='rejected before load (not Go)',
                       mips_sites=mips_sites, mips_candidates=rank(mips, profile, POSIX, mips_sites),
                       mips_profile_settings=settings, aarch64_profile_control='rejected before load (ELF64 LE ARM)',

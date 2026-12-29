@@ -100,8 +100,10 @@ bwrap --unshare-net --ro-bind /usr /usr \
   --ro-bind "$sdk" /sdk \
   --chdir /tmp python3 /home/corpus/.local/share/radare2/tool/check_live_posix_profiles.py \
   --toolchain-libc /sdk/mips/lib/libc.so /sdk/arm/lib/libc.so \
-  --socket-headers /sdk/mips/include /sdk/arm/include
+  --abi-headers /sdk/mips/include /sdk/arm/include
 ```
 
-The optional `--socket-headers` check uses Clang and adds the
-[24 measured socket layout cases](socket-layout-validation.md).
+The optional `--abi-headers` check uses Clang and adds the
+[24 measured socket layout cases](socket-layout-validation.md) and
+[24 checked stdio and conversion declarations](stdio-abi-validation.md).
+`--socket-headers` remains an alias.

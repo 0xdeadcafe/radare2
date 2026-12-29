@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -94,6 +95,79 @@ int main(void) {{ return reviewed_code(); }}
             wrong = subprocess.run([*verifier, str(near), str(asset)], capture_output=True, text=True, timeout=30)
             self.assertEqual(wrong.returncode, 1, wrong.stdout)
             self.assertIn('artifact_sha256 mismatch', wrong.stderr)
+            self.assertIn('label spans not checked', ok)
+
+            # Schema 2 checks every literal flag's full span and cannot source a script.
+            record.update(schema=2, format='elf', machine='x86_64')
+            code_va, code_size = syms['reviewed_code']
+            data_va, data_size = syms['reviewed_data']
+            bss_va, bss_size = syms['reviewed_bss']
+            code_flag = f'f code.reviewed {code_size} @ {code_va:#x}\n'
+            data_flag = f'f data.reviewed {data_size} @ {data_va:#x}\n'
+
+            def check_flags(text, artifact=exact, **override):
+                asset.write_text(text)
+                manifest.write_text(json.dumps(record | dict(asset_sha256=hashlib.sha256(asset.read_bytes()).hexdigest()) | override))
+                return subprocess.run([*verifier, str(artifact), str(asset)], capture_output=True, text=True, timeout=30)
+
+            result = check_flags(code_flag + data_flag)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout), dict(asset_loaded=False, spans={
+                'code.reviewed':dict(image_va=code_va,file_offset=oracle['reviewed_code'][1],size=code_size),
+                'data.reviewed':dict(image_va=data_va,file_offset=oracle['reviewed_data'][1],size=data_size),
+            }))
+            tail = next(s['vaddr']+s['size']-1 for s in mapping if s['size']<s['vsize'])
+            for result,reason in (
+                (check_flags(code_flag,near),'artifact_sha256 mismatch'),
+                (check_flags(code_flag,asset_sha256='0'*64),'asset_sha256 mismatch'),
+                (check_flags(f'f data.bss {bss_size} @ {bss_va:#x}\n'),'not wholly file-backed'),
+                (check_flags(f'f data.cross 2 @ {tail:#x}\n'),'not wholly file-backed'),
+                (check_flags(f'f code.offset 1 @ {oracle["reviewed_code"][1]:#x}\n'),'unmapped'),
+                (check_flags(code_flag.replace('code.','data.')),'executable mapping'),
+                (check_flags(code_flag+code_flag),'duplicate flag'),
+                (check_flags(code_flag+'?e SHOULD_NOT_LOAD\n'),'only literal flag lines'),
+                (check_flags(code_flag,address_kind='file-offset'),'image VA'),
+                (check_flags(code_flag,format='raw'),'expected elf or pe'),
+            ):
+                self.assertEqual(result.returncode,1,result.stdout)
+                self.assertIn(reason,result.stderr)
+                self.assertNotIn('SHOULD_NOT_LOAD',result.stdout)
+
+    def test_pe_virtual_extent_and_export_role(self):
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            artifact,asset,manifest = (root/name for name in ('control.dll','control.r2','record.json'))
+            # Synthetic PE header/section mapping: 0x20 loaded bytes, 0x200 stored bytes.
+            b = bytearray(0x400)
+            b[:2] = b'MZ'
+            struct.pack_into('<I',b,60,64)
+            struct.pack_into('<4sHHIIIHH',b,64,b'PE\0\0',0x8664,1,0,0,0,240,0x2000)
+            base = 0x180000000
+            opt = 88
+            struct.pack_into('<H',b,opt,0x20b)
+            struct.pack_into('<Q',b,opt+24,base)
+            struct.pack_into('<II',b,opt+56,0x2000,0x200)
+            struct.pack_into('<III',b,opt+108,1,0x1010,0x10)  # Directory declared in executable section.
+            struct.pack_into('<8s6I2HI',b,opt+240,b'.text',0x20,0x1000,0x200,0x200,0,0,0,0,0x60000020)
+            artifact.write_bytes(b)
+            record = dict(schema=2,status='verified',kind='address-labels',address_kind='image-va',
+                          evidence='Synthetic PE metadata control',format='pe',machine='x86_64',image_base=base,
+                          artifact_sha256=hashlib.sha256(b).hexdigest())
+
+            def check(rva,size):
+                asset.write_text(f'f code.synthetic {size} @ {base+rva:#x}\n')
+                manifest.write_text(json.dumps(record | dict(asset_sha256=hashlib.sha256(asset.read_bytes()).hexdigest())))
+                return subprocess.run([sys.executable,str(ROOT/'tool/verify-artifact-provenance.py'),manifest,artifact,asset],
+                                      text=True,capture_output=True,timeout=30)
+
+            ok = check(0x1000,1)
+            self.assertEqual(ok.returncode,0,ok.stderr)
+            self.assertEqual(json.loads(ok.stdout)['spans']['code.synthetic']['file_offset'],0x200)
+            for result,reason in ((check(0x100f,2),'overlaps the PE export directory'),
+                                  (check(0x101f,2),'not wholly file-backed'),
+                                  (check(0x1020,1),'unmapped')):
+                self.assertEqual(result.returncode,1,result.stdout)
+                self.assertIn(reason,result.stderr)
 
     def test_identity_mapping_and_asset(self):
         with TemporaryDirectory(prefix='.provenance-test.', dir=ROOT) as work:

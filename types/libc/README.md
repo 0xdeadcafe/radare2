@@ -9,7 +9,7 @@ Type definitions for Linux C library functions and structures.
 | `errno.h` | Linux errno values (EPERM, ENOENT, etc.) |
 | `signal.h` | Signal numbers (SIGKILL, SIGSEGV, etc.) |
 | `socket.h` | Socket types, address families, sockaddr structs |
-| `fcntl.h` | File operations, open flags, stat struct, mmap flags |
+| `fcntl.h` | Shared Linux file constants, not libc layouts or complete flag sets |
 | `functions.h` | Common libc function signatures |
 
 ## Usage
@@ -39,9 +39,9 @@ te linux_open_flags
 tfc malloc
 tfc socket
 
-# Apply struct to memory
-tp sockaddr_in @ 0x1000
-tp stat @ 0x2000
+# Select a verified byte layout after confirming the libc and ABI
+. format/linux-file.pf
+pfj.stat_glibc_x64 @ 0x2000 @e:cfg.bigendian=false
 ```
 
 ## Quick Reference
@@ -89,21 +89,17 @@ SOCK_RAW = 3    - Raw socket
 O_RDONLY = 0
 O_WRONLY = 1
 O_RDWR = 2
-O_CREAT = 64
 O_TRUNC = 512
-O_APPEND = 1024
 ```
 
 ## Architecture Notes
 
-The struct definitions (stat, sockaddr) are for **x86_64 Linux**.
-ARM and 32-bit systems have different layouts due to:
-- Different type sizes (long is 4 bytes on 32-bit)
-- Different struct padding
-- Different field order in some cases
-
-For architecture-specific analysis, verify struct layouts against
-the target system's headers.
+`fcntl-arm32.h` remains a compatibility name for `fcntl.h`, not an ARM32
+layout. The common flag set omits values that varied across the tested
+headers. `stat` and `dirent` declarations leave pointed-to data opaque.
+See the [file ABI evidence](../../docs/file-abi-validation.md) and
+[socket ABI evidence](../../docs/socket-layout-validation.md) for usable
+`pf` views and their precise scope.
 
 ## Combining with zsigs
 

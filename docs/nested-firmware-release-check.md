@@ -38,7 +38,8 @@ start with CPIO newc; inner files were not extracted. Outputs are 46,846,208
 bytes (`30f4ddba9bd35ee1576f3a03508e781b0e637bf60e98d7ed5d88a98f7e88f44c`)
 and 21,363,456 bytes (`ce7f38ce350ff24e79f71e4a9556719895a02fca70cc01db8d692b9fc92b5bac`).
 AOSP's declared input lengths were verified; LZ4 internal input consumption
-was not separately instrumented.
+was not separately instrumented. The [DTB sequence and bootconfig follow-up](vendor-boot-dtb-sequence-check.md)
+checks both blobs in the DTB range and the separate bootconfig bounds.
 
 ## OpenWrt 24.10.5 BPI-R3 Mini recovery FIT
 

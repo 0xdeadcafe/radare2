@@ -1,0 +1,55 @@
+{
+  "amd64": {
+    "sha256": "0ef1d5fbf26da8daa38abc232340bb8c63f370896e8b910f4eb2e6b1c9e07d4a",
+    "image_base": 6442450944,
+    "code_rva": 209856,
+    "forwarder_rva": 683589,
+    "forwarder": "NTDLL.RtlAcquireSRWLockExclusive",
+    "spans": {
+      "code.VirtualAlloc": {
+        "image_va": 6442660800,
+        "file_offset": 209856,
+        "size": 1
+      },
+      "data.AcquireSRWLockExclusive": {
+        "image_va": 6443134533,
+        "file_offset": 683589,
+        "size": 33
+      }
+    },
+    "negative_controls": 4
+  },
+  "i386": {
+    "sha256": "02947a75d9a1bc642bff61e48e6cc3dd081bf687ee7971036e0eecdb3fe7202b",
+    "image_base": 1803550720,
+    "code_rva": 91632,
+    "forwarder_rva": 627484,
+    "forwarder": "NTDLL.RtlAcquireSRWLockExclusive",
+    "spans": {
+      "code.VirtualAlloc": {
+        "image_va": 1803642352,
+        "file_offset": 30192,
+        "size": 1
+      },
+      "data.AcquireSRWLockExclusive": {
+        "image_va": 1804178204,
+        "file_offset": 545564,
+        "size": 33
+      }
+    },
+    "negative_controls": 4
+  },
+  "elf": {
+    "sha256": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+    "code_getpid": {
+      "image_va": 972096,
+      "file_offset": 972096,
+      "size": 12
+    },
+    "bss_environ": {
+      "image_va": 2231784,
+      "size": 8
+    },
+    "negative_controls": 2
+  }
+}

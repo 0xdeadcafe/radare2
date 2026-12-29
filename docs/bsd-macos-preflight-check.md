@@ -48,8 +48,9 @@ before their profiles loaded. No executable was run and no labels were applied.
 
 The pinned Linux `rg` was rejected at preflight and the FreeBSD-branded
 relocatable control stayed unverified; neither received a profile in this
-comparison. This is not a native arm64 macOS release check or a signature
-precision benchmark. The arm64 platform distinction is synthetic only.
+comparison. This preflight's arm64 platform distinction was synthetic.
+The separate [release coordinate check](macho-coordinate-validation.md)
+now covers real ARM64 Mach-O metadata, not profile or signature precision.
 
 Reproduce from the corpus root after verifying the archive hashes above:
 

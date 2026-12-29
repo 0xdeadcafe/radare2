@@ -82,7 +82,6 @@ zo vxworks/x86_64/vxworks7-sqlite3.zsig
 
 # Type definitions
 to \~/.local/share/radare2/types/libc/functions.h
-to \~/.local/share/radare2/types/libc/fcntl.h
 to \~/.local/share/radare2/types/libc/signal.h
 to \~/.local/share/radare2/types/vxworks/vxworks.h
 to \~/.local/share/radare2/types/openssl/ssl.h

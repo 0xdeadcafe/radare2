@@ -54,7 +54,9 @@ raw reads yield LLVM's NTDLL forwarder strings even though Radare2 calls
 them `FUNC`. The nine memory API declarations also render with the SDK
 parameter widths under both profiles. [Scoped JSON evidence](evidence/windows-kernel32-26100.1882.json).
 No DLL or forwarder target ran. This is not proof of CRT signature-pack
-precision, binary authenticity, or runtime binding.
+precision, binary authenticity, or runtime binding. See the [unwind range
+follow-up](windows-unwind-ranges-check.md) for why `.pdata` spans do not
+necessarily match Radare2's inferred function size.
 
 Reproduce from the corpus root with the pinned inputs:
 

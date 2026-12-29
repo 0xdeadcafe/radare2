@@ -1,0 +1,21 @@
+{
+  "dtbs": [
+    {
+      "span_offset": 0,
+      "file_offset": 29022208,
+      "size": 268095,
+      "sha256": "457dd9bc5a286b8d7948318c594a6d08d9ed7e8db6cab1f60444ea663dc1c3a4"
+    },
+    {
+      "span_offset": 268095,
+      "file_offset": 29290303,
+      "size": 268081,
+      "sha256": "51ade8d1c5cd89ba84c846e01874ab6c891a8dc553e855333408d32f07b1a762"
+    }
+  ],
+  "bootconfig": {
+    "file_offset": 29560832,
+    "size": 77,
+    "stored_trailer": false
+  }
+}
