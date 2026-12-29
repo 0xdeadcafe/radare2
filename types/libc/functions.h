@@ -166,10 +166,8 @@ int inet_pton(int af, char *src, void *dst);
 char *inet_ntop(int af, void *src, char *dst, int size);
 int socketpair(int domain, int type, int protocol, void *sv);
 int select(int nfds, void *readfds, void *writefds, void *exceptfds, void *timeout);
-int poll(void *fds, int nfds, int timeout);
+/* Checked poll/epoll declarations are scoped in readiness.h. */
 int epoll_create(int size);
-int epoll_ctl(int epfd, int op, int fd, void *event);
-int epoll_wait(int epfd, void *events, int maxevents, int timeout);
 unsigned int htons(unsigned int hostshort);
 unsigned int htonl(unsigned int hostlong);
 unsigned int ntohs(unsigned int netshort);
@@ -187,14 +185,9 @@ char *getenv(char *name);
 int setenv(char *name, char *value, int overwrite);
 int unsetenv(char *name);
 
-/* POSIX threads */
-int pthread_create(void *thread, void *attr, void *start_routine, void *arg);
-int pthread_join(void *thread, void *retval);
+/* Selected verified thread declarations live in threads.h with a provider handle. */
 void pthread_exit(void *retval);
-int pthread_cancel(void *thread);
-void *pthread_self(void);
 int pthread_once(void *once_control, void *init_routine);
-int pthread_getspecific(int key);
 int pthread_setspecific(int key, void *value);
 int pthread_mutex_init(void *mutex, void *attr);
 int pthread_mutex_destroy(void *mutex);
@@ -206,7 +199,6 @@ int pthread_cond_destroy(void *cond);
 int pthread_cond_wait(void *cond, void *mutex);
 int pthread_cond_signal(void *cond);
 int pthread_cond_broadcast(void *cond);
-int pthread_cond_timedwait(void *cond, void *mutex, void *abstime);
 int pthread_rwlock_init(void *rwlock, void *attr);
 int pthread_rwlock_destroy(void *rwlock);
 int pthread_rwlock_rdlock(void *rwlock);
@@ -216,7 +208,6 @@ int pthread_rwlock_tryrdlock(void *rwlock);
 int pthread_rwlock_trywrlock(void *rwlock);
 
 /* POSIX semaphores */
-int sem_init(void *sem, int pshared, int value);
 int sem_wait(void *sem);
 int sem_trywait(void *sem);
 int sem_post(void *sem);

@@ -1,0 +1,5 @@
+# Explicit byte views. Set cfg.bigendian for the checked target ABI.
+# The epoll data union is shown as bits, not assumed to be a pointer.
+pf.linux_pollfd=dww fd events revents
+pf.linux_epoll_event_x64=dq events data
+pf.linux_epoll_event_musl_aligned=d:q events data

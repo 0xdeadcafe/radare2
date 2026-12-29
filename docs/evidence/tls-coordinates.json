@@ -1,0 +1,70 @@
+{
+  "fixture": {
+    "sha256": "6bdd0022c0671b0542abaad8b6cc6c2cf5604a084597f123083cce10901ae76e",
+    "template": {
+      "file_offset": 8012,
+      "image_va": 12108,
+      "filesz": 4,
+      "memsz": 8
+    },
+    "symbols": {
+      "fixture_init": {
+        "module_offset": 0,
+        "size": 4,
+        "template_file_offset": 8012,
+        "r2_paddr": 18446744073709551615
+      },
+      "fixture_zero": {
+        "module_offset": 4,
+        "size": 4,
+        "template_file_offset": null,
+        "r2_paddr": 18446744073709551615
+      }
+    },
+    "negative_controls": 2
+  },
+  "glibc_lp64": {
+    "sha256": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+    "template": {
+      "file_offset": 2182040,
+      "image_va": 2186136,
+      "filesz": 48,
+      "memsz": 128
+    },
+    "symbols": {
+      "__resp": {
+        "module_offset": 40,
+        "size": 8,
+        "template_file_offset": 2182080,
+        "r2_paddr": 18446744073709551615
+      },
+      "errno": {
+        "module_offset": 48,
+        "size": 4,
+        "template_file_offset": null,
+        "r2_paddr": 18446744073709551615
+      },
+      "__libc_dlerror_result": {
+        "module_offset": 72,
+        "size": 8,
+        "template_file_offset": null,
+        "r2_paddr": 18446744073709551615
+      },
+      "__h_errno": {
+        "module_offset": 88,
+        "size": 4,
+        "template_file_offset": null,
+        "r2_paddr": 18446744073709551615
+      }
+    },
+    "negative_controls": 2
+  },
+  "musl_o32": {
+    "sha256": "ef143152643796cebb1826de3a1ebaf70e0b8050d0b958a827077a8b6f8e813b",
+    "status": "skipped: no PT_TLS in this release libc"
+  },
+  "musl_arm64": {
+    "sha256": "0b969c17c907ade793c1c78027ebbde89147f11ca1b72c237cbc11280d1f2ecb",
+    "status": "skipped: no PT_TLS in this release libc"
+  }
+}

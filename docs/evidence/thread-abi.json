@@ -1,0 +1,67 @@
+{
+  "glibc_lp64": {
+    "exports": {
+      "sem_init": 654496,
+      "pthread_self": 650928,
+      "pthread_join": 630272,
+      "pthread_cond_timedwait": 619904,
+      "pthread_create": 623264,
+      "pthread_getspecific": 630112,
+      "pthread_cancel": 616576
+    },
+    "glibc_versions": {
+      "sem_init@@GLIBC_2.34": 654496,
+      "sem_init@GLIBC_2.2.5": 654496,
+      "pthread_self@@GLIBC_2.2.5": 650928,
+      "pthread_join@@GLIBC_2.34": 630272,
+      "pthread_join@GLIBC_2.2.5": 630272,
+      "pthread_cond_timedwait@GLIBC_2.2.5": 613360,
+      "pthread_cond_timedwait@@GLIBC_2.3.2": 619904,
+      "pthread_create@GLIBC_2.2.5": 623264,
+      "pthread_create@@GLIBC_2.34": 623264,
+      "pthread_getspecific@@GLIBC_2.34": 630112,
+      "pthread_getspecific@GLIBC_2.2.5": 630112,
+      "pthread_cancel@GLIBC_2.2.5": 616576,
+      "pthread_cancel@@GLIBC_2.34": 616576
+    },
+    "handle_bytes": 8,
+    "handle_kind": "integer",
+    "both_feature_modes": true,
+    "wrong_types_rejected": 4,
+    "r2_prototypes": 7
+  },
+  "musl_o32": {
+    "exports": {
+      "pthread_create": 574056,
+      "pthread_getspecific": 577212,
+      "pthread_cancel": 568236,
+      "__pthread_cond_timedwait_time64": 569352,
+      "sem_init": 585888,
+      "pthread_self": 584000,
+      "pthread_join": 577660
+    },
+    "glibc_versions": {},
+    "handle_bytes": 4,
+    "handle_kind": "pointer",
+    "both_feature_modes": true,
+    "wrong_types_rejected": 4,
+    "r2_prototypes": 8
+  },
+  "musl_arm64": {
+    "exports": {
+      "sem_init": 428940,
+      "pthread_cancel": 416840,
+      "pthread_create": 420832,
+      "pthread_cond_timedwait": 417572,
+      "pthread_join": 423436,
+      "pthread_self": 427544,
+      "pthread_getspecific": 423184
+    },
+    "glibc_versions": {},
+    "handle_bytes": 8,
+    "handle_kind": "pointer",
+    "both_feature_modes": true,
+    "wrong_types_rejected": 4,
+    "r2_prototypes": 7
+  }
+}

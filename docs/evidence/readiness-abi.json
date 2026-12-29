@@ -1,0 +1,38 @@
+{
+  "glibc_lp64": {
+    "exports": {
+      "epoll_ctl": 1187216,
+      "poll": 1119904,
+      "epoll_wait": 1183600,
+      "ppoll": 1121648
+    },
+    "count_bytes": 8,
+    "epoll_stride": 12,
+    "epoll_data_offset": 4,
+    "negatives": 3
+  },
+  "musl_o32": {
+    "exports": {
+      "epoll_wait": 179312,
+      "epoll_ctl": 179032,
+      "poll": 477620,
+      "__ppoll_time64": 477704
+    },
+    "count_bytes": 4,
+    "epoll_stride": 16,
+    "epoll_data_offset": 8,
+    "negatives": 3
+  },
+  "musl_arm64": {
+    "exports": {
+      "poll": 347992,
+      "epoll_wait": 149420,
+      "ppoll": 348112,
+      "epoll_ctl": 149320
+    },
+    "count_bytes": 8,
+    "epoll_stride": 16,
+    "epoll_data_offset": 8,
+    "negatives": 3
+  }
+}

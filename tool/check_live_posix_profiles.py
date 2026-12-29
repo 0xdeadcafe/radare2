@@ -182,11 +182,15 @@ if args.toolchain_libc:
         comparison[script] = len(field_exports)
 mips_exports = exports(mips)
 mips_sites = {name: mips_exports[name] for name in ('open','read','mmap','accept','send','snprintf')}
-sockets, stdio, files = {}, {}, {}
+sockets, stdio, files, threads, tls, readiness = {}, {}, {}, {}, {}, {}
 if args.abi_headers:
     from check_file_abi import check_file_abi
     from check_socket_layouts import check_sockets
     from check_stdio_abi import check_stdio
+    from check_thread_abi import check_threads
+    from check_readiness_abi import check_readiness
+    from check_tls_coordinates import inspect_tls, tls_fixture
+    tls['fixture'] = tls_fixture(r2)
     mips_sdk, arm_sdk = args.toolchain_libc or (None,None)
     for image, profile_name, abi, includes, sdk in (
         (glibc, 'linux-glibc-x64.r2', 'glibc_lp64', None, None),
@@ -196,7 +200,10 @@ if args.abi_headers:
         sockets[abi] = check_sockets(ROOT,image,profile_name,abi,includes,r2,exports)
         stdio[abi] = check_stdio(ROOT,image,profile_name,abi,includes,r2,exports)
         files[abi] = check_file_abi(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
-print(json.dumps(dict(socket_layouts=sockets, stdio=stdio, file_abi=files, go_sites=go_sites, go_candidates=go_out, non_go_rank_control=c_out,
+        threads[abi] = check_threads(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
+        tls[abi] = inspect_tls(image,r2)
+        readiness[abi] = check_readiness(ROOT,image,profile_name,abi,includes,r2,exports,code_at,sdk)
+print(json.dumps(dict(socket_layouts=sockets, stdio=stdio, file_abi=files, thread_abi=threads, tls=tls, readiness=readiness, go_sites=go_sites, go_candidates=go_out, non_go_rank_control=c_out,
                       glibc_exports=len(POSIX), rg_profile_control='rejected before load (not Go)',
                       mips_sites=mips_sites, mips_candidates=rank(mips, profile, POSIX, mips_sites),
                       mips_profile_settings=settings, aarch64_profile_control='rejected before load (ELF64 LE ARM)',

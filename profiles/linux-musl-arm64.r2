@@ -28,6 +28,9 @@ e zign.minsz=4
 # Load public POSIX and musl-specific type definitions
 to \~/.local/share/radare2/types/libc/functions.h
 to \~/.local/share/radare2/types/musl/posix-io.h
+to \~/.local/share/radare2/types/musl/thread-handle.h
+to \~/.local/share/radare2/types/libc/threads.h
+to \~/.local/share/radare2/types/libc/readiness.h
 to \~/.local/share/radare2/types/libc/socket-layout.h
 to \~/.local/share/radare2/types/musl/socket-arm64.h
 to \~/.local/share/radare2/types/musl/functions.h

@@ -1,0 +1,31 @@
+{
+  "openwrt": {
+    "text_offset": 0,
+    "image_size": 12976128,
+    "flags": 10,
+    "page_bytes": 4096,
+    "endianness": "little",
+    "efi_pe_offset": null,
+    "wrapper_payload_offset": 232,
+    "stored_bytes": 4136083,
+    "stored_sha256": "8bcf0d34a77e831fba0a75e56ca37680e4df0ff47773a18fbb3993f98d517a6b",
+    "decoded_bytes": 12625928,
+    "decoded_sha256": "4599d3956cfaad8cd736e532c8ffd1bc8ee74248657546f1c84be0b7c09ba1d7",
+    "negative_controls": 3
+  },
+  "bluejay": {
+    "text_offset": 0,
+    "image_size": 36372480,
+    "flags": 10,
+    "page_bytes": 4096,
+    "endianness": "little",
+    "efi_pe_offset": 64,
+    "wrapper_payload_offset": 4096,
+    "stored_bytes": 16646044,
+    "stored_sha256": "567bb743a7d43f6dd10fbf5bcc2f468491bdc4cae6978ef2757305a6e5466bad",
+    "decoded_bytes": 35707392,
+    "decoded_sha256": "db494fcbbe96b4e6695c0691001251c8e0c7018cad4b806fecaf8eac43702962",
+    "negative_controls": 3
+  },
+  "synthetic_negative_controls": 2
+}

@@ -9,10 +9,12 @@ bd list --status open
 ```
 
 The database is workspace-local. It is separate from any AETHER or vault tracker.
-The completed [semantic validation pass](docs/semantic-validation-plan.md)
-(`r2corpus-88p`) records the latest ABI, Mach-O, filesystem and exact-build
-checks. The [previous deep validation pass](docs/deep-validation-next.md)
-(`r2corpus-ds8`) is complete. Start with the
+The completed [readiness, unwind, and kernel Image pass](docs/readiness-unwind-image-validation.md)
+(`r2corpus-svy`) records the latest verified binary and firmware results. The completed
+[thread, TLS, and device-tree pass](docs/thread-tls-fdt-validation.md)
+(`r2corpus-lll`) records the previous binary and firmware validation. The completed
+[semantic validation pass](docs/semantic-validation-plan.md) (`r2corpus-88p`)
+records the preceding ABI, Mach-O, filesystem, and exact-build checks. Start with the
 [coverage evidence index](docs/coverage-evidence.md) for claim scope and
 with the [original roadmap](docs/validation-roadmap.md) for baseline history. Run
 `python3 tool/run-corpus-checks.py --json` for the baseline or see the

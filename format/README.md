@@ -25,7 +25,7 @@ baseline; it does not set big-endian unconditionally.
 | Template | Scoped value |
 | --- | --- |
 | `uimage_header`, `seama_header`, `ubi_ec_header`, `ubi_vid_header`, `fit_header` (leading `e`, big-endian data) | `@e:cfg.bigendian=false` |
-| LE templates with no flip, including TRX, SquashFS v4, Android and vendor boot | `@e:cfg.bigendian=false` |
+| LE templates with no flip, including TRX, SquashFS v4, Android and decoded ARM64 Linux Image | `@e:cfg.bigendian=false` |
 | JFFS2 node or dirent (no flip) | `false` for LE magic bytes `85 19`, `true` for BE bytes `19 85` |
 | ASCII-only formats such as CPIO newc | No endian setting needed |
 
@@ -56,6 +56,7 @@ pf.uimage_header @e:cfg.bigendian=false
 | Format | Magic | Size | Description |
 |--------|-------|------|-------------|
 | `pf.uimage_header` | 0x27051956 | 64 B | U-Boot image header (big-endian) |
+| `pf.arm64_linux_image` | `ARMd` at +56 | 64 B | Modern decoded ARM64 Linux Image (LE). `image_size` is not a readable file bound. See [validation](../docs/readiness-unwind-image-validation.md#decoded-arm64-linux-images). |
 | `pf.trx_header` | "HDR0" | 28 B | Broadcom TRX firmware |
 | `pf.seama_header` | 0x5EA3A417 | 12 B | SEAMA fixed prefix (BE); an image entity's 16 B digest follows |
 | `pf.squashfs_super` | "hsqs" | 96 B | SquashFS v4 LE superblock; legacy `sqsh` layout not verified |

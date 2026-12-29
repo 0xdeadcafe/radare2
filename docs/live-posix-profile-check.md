@@ -103,7 +103,9 @@ bwrap --unshare-net --ro-bind /usr /usr \
   --abi-headers /sdk/mips/include /sdk/arm/include
 ```
 
-The optional `--abi-headers` check uses Clang and adds the
-[24 measured socket layout cases](socket-layout-validation.md) and
-[24 checked stdio and conversion declarations](stdio-abi-validation.md).
+The optional `--abi-headers` lane checks [socket layouts](socket-layout-validation.md),
+[stdio declarations](stdio-abi-validation.md), [file ABI](file-abi-validation.md),
+[thread ABI and ELF TLS](thread-tls-fdt-validation.md), and
+[poll/epoll ABI](readiness-unwind-image-validation.md#poll-and-epoll). It uses Clang;
+the TLS comparison additionally uses `cc` and `llvm-readelf`.
 `--socket-headers` remains an alias.

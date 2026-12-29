@@ -1,0 +1,108 @@
+{
+  "glibc": {
+    "sha256": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+    "header_file_offset": 1854464,
+    "header_image_va": 1854464,
+    "header_bytes": 31596,
+    "eh_frame_va": 1886064,
+    "count": 3948,
+    "first_pairs": [
+      [
+        147456,
+        1886088
+      ],
+      [
+        147936,
+        1886128
+      ],
+      [
+        148416,
+        1886276
+      ]
+    ],
+    "sample_ranges": [
+      [
+        147456,
+        1886088,
+        147936
+      ],
+      [
+        147936,
+        1886128,
+        148400
+      ],
+      [
+        148416,
+        1886276,
+        148429
+      ],
+      [
+        148429,
+        1887992,
+        148654
+      ],
+      [
+        148654,
+        1888128,
+        148883
+      ],
+      [
+        148883,
+        1888248,
+        149108
+      ]
+    ],
+    "section_oracles": "GNU/LLVM"
+  },
+  "fixture": {
+    "sha256": "60c2ae5114d5e8e84a5a3a0486e96126fb946c2664381360401f69adc3c2ba97",
+    "header_file_offset": 8192,
+    "header_image_va": 8192,
+    "header_bytes": 28,
+    "eh_frame_va": 8224,
+    "count": 2,
+    "first_pairs": [
+      [
+        4096,
+        8248
+      ],
+      [
+        4111,
+        8280
+      ]
+    ],
+    "sample_ranges": [
+      [
+        4096,
+        8248,
+        4111
+      ],
+      [
+        4111,
+        8280,
+        4126
+      ]
+    ],
+    "section_oracles": "GNU/LLVM"
+  },
+  "sectionless": {
+    "sha256": "369956aae61551ee85c13b0ea32cd43de59547eb85e05ee4d8d2fae4ac8534fa",
+    "header_file_offset": 8192,
+    "header_image_va": 8192,
+    "header_bytes": 28,
+    "eh_frame_va": 8224,
+    "count": 2,
+    "first_pairs": [
+      [
+        4096,
+        8248
+      ],
+      [
+        4111,
+        8280
+      ]
+    ],
+    "sample_ranges": [],
+    "section_oracles": "skipped on sectionless fixture"
+  }
+}

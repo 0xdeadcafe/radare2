@@ -32,6 +32,9 @@ pf.squashfs_super=dddddwwwwwwqqqqqqqq magic inodes mkfs_time blksz fragments com
 # SquashFS metadata block: low 15 bits are stored length. Bit 15 set means uncompressed.
 pf.squashfs_meta=w size_flags
 
+# Decoded ARM64 Linux Image (modern header, little-endian). Not a wrapper or file bound.
+pf.arm64_linux_image=ddqqqqqqdd code0 code1 text_offset image_size flags reserved2 reserved3 reserved4 magic reserved5
+
 # ============================================================================
 # UBI EC (Erase Counter) header (64 bytes, big-endian)
 # ============================================================================

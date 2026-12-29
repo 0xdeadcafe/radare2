@@ -34,6 +34,9 @@ to \~/.local/share/radare2/types/libc/socket.h
 to \~/.local/share/radare2/types/libc/socket-glibc-lp64.h
 to \~/.local/share/radare2/types/libc/fcntl.h
 to \~/.local/share/radare2/types/libc/glibc-lp64-io.h
+to \~/.local/share/radare2/types/libc/thread-handle-glibc-x64.h
+to \~/.local/share/radare2/types/libc/threads.h
+to \~/.local/share/radare2/types/libc/readiness.h
 to \~/.local/share/radare2/types/libc/errno.h
 to \~/.local/share/radare2/types/libc/signal.h
 to \~/.local/share/radare2/types/openssl/ssl.h
